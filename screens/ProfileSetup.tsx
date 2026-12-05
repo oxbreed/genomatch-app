@@ -17,11 +17,15 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { GenoPremiumChrome, GenoGlassSurface } from '../src/brand/graphics';
 import GenoFormCard from '../src/components/shell/GenoFormCard';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
+import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
+import { GENOTYPE_IDS, preferredGenotypesForStorage } from '../src/lib/genotypePreferences';
+import type { Genotype } from '../src/types/database';
+import KnowYourGenotype from './KnowYourGenotype';
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import AvatarPhotoPicker from '../src/components/AvatarPhotoPicker';
 
-const STEPS = ['Basic Info', 'About You', 'Your Goal'];
+const STEPS = ['Basic Info', 'About You', 'Your Goal', 'Preferences'];
 const TOTAL_STEPS = STEPS.length;
 
 const INTERESTS = [
@@ -101,8 +105,10 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
   const [bio, setBio] = useState('');
   const [interests, setInterests] = useState<string[]>([]);
   const [relationshipGoal, setRelationshipGoal] = useState('');
+  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([...GENOTYPE_IDS]);
+  const [showEducation, setShowEducation] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [avatarGradient, setAvatarGradient] = useState<[string, string]>(['#0B0C0E', '#C99A4B']);
+  const [avatarGradient, setAvatarGradient] = useState<[string, string]>([COLORS.brandBlack, COLORS.gold]);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -232,6 +238,9 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
     if (step === 2) {
       if (!relationshipGoal) return 'Please select your relationship goal.';
     }
+    if (step === 3 && preferredGenotypes.length === 0) {
+      return 'Choose at least one genotype you would like to meet.';
+    }
     return null;
   };
 
@@ -283,6 +292,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
         gender,
         interests,
         relationship_goal: relationshipGoal,
+        preferred_genotypes: preferredGenotypesForStorage(preferredGenotypes),
         onboarding_completed: true,
         ...(avatarUrl ? { avatar_url: avatarUrl } : {}),
       };
@@ -555,10 +565,25 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
           </View>
         );
 
+      case 3:
+        return (
+          <View style={styles.stepContent}>
+            <GenotypePreferencePicker
+              selected={preferredGenotypes}
+              onChange={setPreferredGenotypes}
+              onGetTested={() => setShowEducation(true)}
+            />
+          </View>
+        );
+
       default:
         return null;
     }
   };
+
+  if (showEducation) {
+    return <KnowYourGenotype onBack={() => setShowEducation(false)} />;
+  }
 
   return (
     <View style={styles.container}>
@@ -826,7 +851,7 @@ const styles = StyleSheet.create({
     backgroundColor: GLASS.insetFill,
     paddingHorizontal: 14,
     fontSize: 16,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontWeight: '500',
   },
   cityRow: {
@@ -897,7 +922,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     lineHeight: 24,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontWeight: '500',
   },
   chipGrid: {

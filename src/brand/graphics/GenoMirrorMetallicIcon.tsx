@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import {
+  BRAND_BLACK,
   LOGO_GOLD,
   LOGO_GOLD_BRIGHT,
   LOGO_GOLD_DEEP,
@@ -100,7 +101,7 @@ export function GenoMirrorMetallicIcon({ name, size = 22, tone = 'gold' }: Props
         style={box}
         maskElement={
           <View style={[styles.maskCenter, box]}>
-            <Ionicons name={resolvedName} size={maskSize} color="#000" />
+            <Ionicons name={resolvedName} size={maskSize} color={BRAND_BLACK} />
           </View>
         }
       >

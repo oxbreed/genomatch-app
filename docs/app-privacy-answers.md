@@ -19,15 +19,16 @@ Collect data: **Yes**. All items below are **linked to the user’s identity**. 
 | Contact Info → Name | Display name | Yes | No | App Functionality |
 | Identifiers → User ID | Account / profile ID | Yes | No | App Functionality |
 | Identifiers → Device ID | Expo push token, only if notification permission is granted | Yes | No | App Functionality |
-| Location → Coarse Location | City, country, and rounded approximate coordinates (not a precise live trail). Precise Location should be **No**. | Yes | No | App Functionality |
-| Sensitive Info | Date of birth, gender, and self-reported genotype (AA, AS, SS, AC, or SC). Treat genotype as sensitive, health-adjacent data. | Yes | No | App Functionality |
+| Location → Coarse Location | City and country. | Yes | No | App Functionality |
+| Location → Precise Location | **Yes.** The app requests location while in use (balanced GPS) and reads device latitude and longitude to set the city. The server stores rounded coordinates for nearby matching, not a continuous trail. | Yes | No | App Functionality |
+| Sensitive Info | Date of birth, gender, who you want to meet (`interested_in`), religion, and self-reported genotype (AA, AS, SS, AC, or SC). | Yes | No | App Functionality |
 | Health & Fitness → Health | Optional extra declaration for genotype, if App Store Connect still lists Health separately. Used only to show the value on the member’s profile for dating compatibility, not for diagnosis or treatment. | Yes | No | App Functionality |
 | User Content → Photos or Videos | Profile photos and the identity-review selfie (the selfie is for review, not the public profile photo) | Yes | No | App Functionality |
 | User Content → Other User Content | Bio, interests, relationship goals, chat messages | Yes | No | App Functionality |
 | Usage Data → Product Interaction | Basic app usage needed to run the service (for example last active time) | Yes | No | App Functionality |
 | Diagnostics → Crash Data / Performance Data | Error and crash reports if a diagnostics SDK is enabled in the binary you submit. If none is present in the submitted build, omit this row. | If collected, yes | No | App Functionality |
 
-Do **not** declare: Purchases, Financial Info, Precise Location, Advertising Data, Search History, Browsing History, Contacts, or Other Diagnostic Data unless a later build adds them.
+Do **not** declare: Purchases, Financial Info, Advertising Data, Search History, Browsing History, or Contacts. Declare Precise Location as **Yes**. Do not tick Health while the app is positioned as dating; genotype stays under Sensitive Info.
 
 ## Third parties
 

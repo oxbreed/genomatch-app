@@ -74,18 +74,10 @@ export async function recordLike(likedId: string): Promise<LikeResult> {
     matchId = created.id;
   }
 
-  const { data: profile } = await supabase
-    .from('public_profiles')
-    .select('display_name')
-    .eq('id', likedId)
-    .maybeSingle();
-
-  const name = profile?.display_name?.trim().split(/\s+/)[0] || 'Someone';
-
   try {
     await sendLocalNotification(
-      "It's a Match! 💚",
-      `You and ${name} liked each other. Start a conversation!`,
+      'New match',
+      'New match',
       { kind: 'match', data: { type: 'match', matchId } }
     );
   } catch {

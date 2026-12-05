@@ -20,7 +20,6 @@ type Props = {
 export default function ConversationListCard({ item, onOpenProfile, onOpenChat }: Props) {
   const { profile } = item;
   const timeLabel = item.lastMessageAt ? formatMessageTime(item.lastMessageAt) : 'New';
-  const compatHigh = profile.lifestyleMatch >= 80;
   const isFresh = !item.lastMessage;
 
   return (
@@ -49,18 +48,6 @@ export default function ConversationListCard({ item, onOpenProfile, onOpenChat }
               </View>
             ) : null}
             {profile.genotypeVerified ? <VerifiedBadge compact /> : null}
-            <LinearGradient
-              colors={
-                compatHigh
-                  ? ['rgba(201, 154, 75, 0.35)', 'rgba(201, 154, 75, 0.12)']
-                  : ['rgba(255, 255, 255, 0.65)', 'rgba(255, 255, 255, 0.35)']
-              }
-              style={styles.compatPill}
-            >
-              <Text style={[styles.pct, compatHigh && styles.pctHigh]}>
-                {profile.lifestyleMatch}%
-              </Text>
-            </LinearGradient>
             <Text style={styles.time}>{timeLabel}</Text>
           </View>
           <Text

@@ -41,6 +41,8 @@ const RED_RGB = '198, 34, 34';
 const GOLD_RGB = '201, 154, 75';
 const SILVER_RGB = '184, 188, 196';
 const CHROME_RGB = '212, 216, 224';
+/** Logo dark. Never use rgb(0, 0, 0) for ink, shadows, or overlays. */
+const BRAND_BLACK_RGB = '11, 12, 14';
 
 export function redAlpha(opacity: number): string {
   return `rgba(${RED_RGB}, ${opacity})`;
@@ -62,12 +64,18 @@ export function chromeAlpha(opacity: number): string {
   return `rgba(${CHROME_RGB}, ${opacity})`;
 }
 
+export function inkAlpha(opacity: number): string {
+  return `rgba(${BRAND_BLACK_RGB}, ${opacity})`;
+}
+
 /** Semantic color tokens — use these in UI code */
 export const COLORS = {
   // Brand
   logoRed: LOGO_RED,
   logoGold: LOGO_GOLD,
   brandBlack: BRAND_BLACK,
+  /** Lighter than the logo dark. Chips, avatar fills, and secondary dark surfaces. */
+  blackSoft: BRAND_BLACK_SOFT,
   metallicSilver: METALLIC_SILVER,
   metallicChrome: METALLIC_CHROME,
   metallicGraphite: BRAND_BLACK_SOFT,
@@ -103,21 +111,21 @@ export const COLORS = {
   // drawn on brand black or on a photo must ask for the onDark variants; the
   // default reading cream is how detail rows went invisible on cream cards.
   text: BRAND_BLACK,
-  textMuted: 'rgba(11, 12, 14, 0.62)',
-  textSubtle: 'rgba(11, 12, 14, 0.42)',
+  textMuted: inkAlpha(0.62),
+  textSubtle: inkAlpha(0.42),
 
   /**
    * Secondary copy and section labels on paper. Metallic silver is a chrome
    * colour, not a text colour: at 1.8:1 on cream it reads as blank space.
    */
-  label: 'rgba(11, 12, 14, 0.68)',
+  label: inkAlpha(0.68),
 
   textOnDark: CREAM,
   textOnInk: CREAM,
   textMutedOnDark: 'rgba(250, 248, 245, 0.72)',
   textSubtleOnDark: 'rgba(250, 248, 245, 0.45)',
 
-  border: 'rgba(11, 12, 14, 0.08)',
+  border: inkAlpha(0.08),
   borderLight: 'rgba(184, 188, 196, 0.4)',
   borderOnDark: 'rgba(250, 248, 245, 0.12)',
 
@@ -125,8 +133,8 @@ export const COLORS = {
   chipSolid: BRAND_BLACK_SOFT,
   chipFill: 'rgba(240, 241, 243, 0.85)',
   cta: LOGO_GOLD,
-  overlay: 'rgba(11, 12, 14, 0.72)',
-  overlayLight: 'rgba(11, 12, 14, 0.45)',
+  overlay: inkAlpha(0.72),
+  overlayLight: inkAlpha(0.45),
 
   verified: LOGO_GOLD,
   error: '#A32D2D',
@@ -151,7 +159,7 @@ export const GLASS = {
     string,
   ],
 
-  darkTint: 'rgba(11, 12, 14, 0.44)',
+  darkTint: inkAlpha(0.44),
   darkBorder: 'rgba(250, 248, 245, 0.22)',
   darkSheen: ['rgba(201, 154, 75, 0.38)', 'rgba(255, 255, 255, 0.12)', 'transparent'] as [
     string,
@@ -162,7 +170,7 @@ export const GLASS = {
   sheetTint: 'rgba(250, 248, 245, 0.58)',
   sheetBorder: 'rgba(201, 154, 75, 0.48)',
 
-  backdropDark: 'rgba(11, 12, 14, 0.28)',
+  backdropDark: inkAlpha(0.28),
   backdropLight: 'rgba(250, 248, 245, 0.18)',
 
   topRule: ['transparent', 'rgba(201, 154, 75, 0.85)', 'transparent'] as [string, string, string],

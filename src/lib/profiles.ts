@@ -10,12 +10,13 @@ import { supabase } from './supabase';
 import { sanitizeText } from './validation';
 import type { DiscoveryInterest } from './discoveryInterest';
 import { orderDiscoveryInterests } from './discoveryInterest';
+import { preferredGenotypesForStorage } from './genotypePreferences';
 
 const CORE_PROFILE_FIELDS =
   'id, email, genotype, display_name, avatar_url, photos, bio, date_of_birth, city, country, gender, interests, relationship_goal, onboarding_completed, verification_status, genotype_verified, created_at, updated_at';
 
 const EXTENDED_PROFILE_FIELDS =
-  'height_cm, religion, drinking_status, smoking_status, education_status, last_active_at, city_updated_at, interested_in';
+  'height_cm, religion, drinking_status, smoking_status, education_status, last_active_at, city_updated_at, interested_in, preferred_genotypes';
 
 const PROFILE_FIELDS = `${CORE_PROFILE_FIELDS}, ${EXTENDED_PROFILE_FIELDS}`;
 
@@ -83,6 +84,7 @@ function normalizeProfileRow(row: Record<string, unknown>): ProfileRow {
     education_status: null,
     last_active_at: null,
     interested_in: null,
+    preferred_genotypes: null,
     ...row,
   } as ProfileRow;
 }
@@ -314,6 +316,21 @@ export type DiscoveryDeckStats = {
   blocked: number;
 };
 
+export async function savePreferredGenotypes(selected: Genotype[]): Promise<void> {
+  const userId = await getCurrentUserId();
+  if (!userId) throw new Error('Not signed in');
+  const preferred_genotypes = preferredGenotypesForStorage(selected);
+  const { error } = await supabase.from('profiles').update({ preferred_genotypes }).eq('id', userId);
+  if (error) throw error;
+}
+
+export type DiscoveryQuery = {
+  genotypes?: Genotype[] | null;
+  verifiedOnly?: boolean;
+  offset?: number;
+  maxRows?: number;
+};
+
 export async function fetchDiscoveryDeckStats(): Promise<DiscoveryDeckStats | null> {
   const { data, error } = await supabase.rpc('get_my_discovery_deck_stats');
 
@@ -331,7 +348,7 @@ export async function fetchDiscoveryDeckStats(): Promise<DiscoveryDeckStats | nu
   };
 }
 
-export async function fetchDiscoveryProfiles(): Promise<{
+export async function fetchDiscoveryProfiles(query: DiscoveryQuery = {}): Promise<{
   profiles: DiscoveryProfile[];
   viewerGenotype: Genotype | null;
   deckStats: DiscoveryDeckStats | null;
@@ -362,34 +379,24 @@ export async function fetchDiscoveryProfiles(): Promise<{
 
   const blockedSet = await getBlockedUserIds(userId);
 
-  const rpcResult = await supabase.rpc('discovery_profiles_for_viewer', { max_rows: 50 });
+  const rpcResult = await supabase.rpc('discovery_profiles_for_viewer', {
+    max_rows: query.maxRows ?? 100,
+    p_genotypes: query.genotypes && query.genotypes.length > 0 ? query.genotypes : null,
+    p_verified_only: query.verifiedOnly ?? false,
+    p_offset: query.offset ?? 0,
+  });
 
-  let rows: { row: ProfileRow; distanceBand: DistanceBand | null }[] = [];
-  let rpcFailure: PostgrestError | null = null;
-
-  if (!rpcResult.error && rpcResult.data) {
-    rows = (rpcResult.data as Record<string, unknown>[]).map((raw) => {
-      const { distance_band: distanceBandRaw, ...rest } = raw;
-      return {
-        row: normalizeProfileRow(rest),
-        distanceBand: parseDistanceBand(distanceBandRaw),
-      };
-    });
-  } else if (rpcResult.error && isMissingRpcError(rpcResult.error)) {
-    const { data, error } = await fetchPublicProfilesWithFallback((fields) =>
-      supabase
-        .from('public_profiles')
-        .select(fields)
-        .neq('id', userId)
-        .order('created_at', { ascending: false })
-        .limit(50)
-    );
-
-    if (error) throw error;
-    rows = data.map((row) => ({ row, distanceBand: null }));
-  } else if (rpcResult.error) {
-    rpcFailure = rpcResult.error;
+  if (rpcResult.error) {
+    throw rpcResult.error;
   }
+
+  const rows = ((rpcResult.data ?? []) as Record<string, unknown>[]).map((raw) => {
+    const { distance_band: distanceBandRaw, ...rest } = raw;
+    return {
+      row: normalizeProfileRow(rest),
+      distanceBand: parseDistanceBand(distanceBandRaw),
+    };
+  });
 
   const toCards = (source: { row: ProfileRow; distanceBand: DistanceBand | null }[]) =>
     source
@@ -402,38 +409,8 @@ export async function fetchDiscoveryProfiles(): Promise<{
         })
       );
 
-  let profiles = toCards(rows);
-  let deckStats: DiscoveryDeckStats | null = null;
-
-  // The ranked query can return nobody while other named profiles still exist
-  // (null account status, or the query itself erroring). The public directory
-  // still lists them. Likes, passes, and blocks stay hidden.
-  if (profiles.length === 0) {
-    deckStats = await fetchDiscoveryDeckStats().catch(() => null);
-    const { data, error } = await fetchPublicProfilesWithFallback((fields) =>
-      supabase
-        .from('public_profiles')
-        .select(fields)
-        .neq('id', userId)
-        .order('created_at', { ascending: false })
-        .limit(50)
-    );
-
-    if (!error) {
-      const recovered = data
-        .filter((row) => Boolean(row.display_name?.trim()))
-        .map((row) => ({ row, distanceBand: null as DistanceBand | null }));
-      const recoveredCards = toCards(recovered);
-      if (recoveredCards.length > 0) {
-        profiles = recoveredCards;
-        deckStats = null;
-      }
-    }
-
-    if (profiles.length === 0 && rpcFailure) {
-      throw rpcFailure;
-    }
-  }
+  const profiles = toCards(rows);
+  const deckStats = profiles.length === 0 ? await fetchDiscoveryDeckStats().catch(() => null) : null;
 
   return { profiles, viewerGenotype, deckStats };
 }

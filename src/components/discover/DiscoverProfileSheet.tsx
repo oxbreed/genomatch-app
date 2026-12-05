@@ -15,7 +15,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { GenoBondMark } from '../../brand';
-import GenoCompatRing from '../genomatch/GenoCompatRing';
+import ChatPromptChips from '../messages/ChatPromptChips';
 import DiscoverActionDock from './DiscoverActionDock';
 import DiscoverDetailRows from './DiscoverDetailRows';
 import DiscoverInterestChips from './DiscoverInterestChips';
@@ -245,7 +245,7 @@ export default function DiscoverProfileSheet({
                 </ScrollView>
               ) : (
                 <LinearGradient
-                  colors={[COLORS.ink, COLORS.hero, '#20222A']}
+                  colors={[COLORS.brandBlack, COLORS.blackSoft, COLORS.hero]}
                   style={styles.heroPhoto}
                 >
                   <View style={styles.noPhotoCircle}>
@@ -310,11 +310,12 @@ export default function DiscoverProfileSheet({
               <View style={styles.bondPanel}>
                 <View style={styles.bondHeader}>
                   <GenoBondMark size={18} opacity={0.75} />
-                  <Text style={styles.bondKicker}>
-                    {hideGenotype ? 'Lifestyle match' : 'Genotype compatibility'}
-                  </Text>
+                  <Text style={styles.bondKicker}>Genotypes you each entered</Text>
                 </View>
-                <GenoCompatRing percent={profile.lifestyleMatch} size={96} />
+                <ChatPromptChips
+                  caption="Start with a genotype question"
+                  onPick={() => {}}
+                />
               </View>
 
               {!hideGenotype ? (

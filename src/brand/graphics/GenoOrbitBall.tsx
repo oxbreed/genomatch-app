@@ -53,7 +53,7 @@ export function GenoOrbitBall({ size, variant, style }: Props) {
 const styles = StyleSheet.create({
   shell: {
     position: 'absolute',
-    shadowColor: '#000',
+    shadowColor: COLORS.brandBlack,
     shadowOpacity: 0.4,
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 2 },

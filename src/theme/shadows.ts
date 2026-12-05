@@ -39,7 +39,7 @@ export const SHADOWS = {
     elevation: 8,
   } satisfies ViewStyle,
   glassElevated: {
-    shadowColor: '#0B1F13',
+    shadowColor: COLORS.brandBlack,
     shadowOpacity: 0.22,
     shadowRadius: 28,
     shadowOffset: { width: 0, height: 14 },

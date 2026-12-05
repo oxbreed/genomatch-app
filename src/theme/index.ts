@@ -1,10 +1,13 @@
 import {
-  Montserrat_400Regular,
-  Montserrat_500Medium,
-  Montserrat_600SemiBold,
-  Montserrat_700Bold,
-  Montserrat_800ExtraBold,
-} from '@expo-google-fonts/montserrat';
+  InstrumentSerif_400Regular,
+  InstrumentSerif_400Regular_Italic,
+} from '@expo-google-fonts/instrument-serif';
+import {
+  InterTight_400Regular,
+  InterTight_500Medium,
+  InterTight_600SemiBold,
+  InterTight_700Bold,
+} from '@expo-google-fonts/inter-tight';
 
 export {
   COLORS,
@@ -13,6 +16,7 @@ export {
   MIRROR_RED_TEXT,
   ACCENT_GOLD_TEXT,
   redAlpha,
+  inkAlpha,
   goldAlpha,
   creamAlpha,
   silverAlpha,
@@ -45,6 +49,7 @@ export {
 } from './colors';
 export { TYPOGRAPHY, FONT_FAMILY, FONT_ROLE, SYSTEM_FONT } from './typography';
 export { RADIUS, SHADOWS } from './shadows';
+export { SPACING } from './spacing';
 export { SCENE } from './sceneLayout';
 export { MOTION } from './motion';
 export type { MirrorActionKind, MirrorIconTone } from './mirrorActions';
@@ -54,16 +59,15 @@ export { MIRROR_ACTION, mirrorActionShadow } from './mirrorActions';
  * Load with `useFonts(FONTS_TO_LOAD)` in App.tsx before rendering UI.
  *
  * Typography hierarchy:
- * - Gotham Rounded (Montserrat stand-in) — primary UI
- * - Proxima Nova (Montserrat ExtraBold stand-in) — marketing / editorial
- * - Helvetica / Roboto — system nav (no load required)
- *
- * Replace stand-ins with licensed files — see assets/fonts/README.md.
+ * - Instrument Serif — editorial headlines
+ * - Inter Tight — interface and body
+ * - Helvetica / Roboto — system fallback if a face fails to load
  */
 export const FONTS_TO_LOAD = {
-  Montserrat_400Regular,
-  Montserrat_500Medium,
-  Montserrat_600SemiBold,
-  Montserrat_700Bold,
-  Montserrat_800ExtraBold,
+  InstrumentSerif_400Regular,
+  InstrumentSerif_400Regular_Italic,
+  InterTight_400Regular,
+  InterTight_500Medium,
+  InterTight_600SemiBold,
+  InterTight_700Bold,
 } as const;

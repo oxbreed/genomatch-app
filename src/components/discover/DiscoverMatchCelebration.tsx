@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics';
 import { GenoBondMark, GenoSignaturePattern } from '../../brand';
 import MatchCardActions from './MatchCardActions';
 import ProfileAvatar from '../ProfileAvatar';
-import { FONT_FAMILY, COLORS } from '../../theme';
+import { FONT_FAMILY, COLORS, inkAlpha } from '../../theme';
 import type { DiscoveryProfile } from '../../types/database';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -243,7 +243,7 @@ export default function DiscoverMatchCelebration({
     <Modal visible={visible} transparent animationType="none" statusBarTranslucent>
       <Animated.View style={[styles.backdrop, { opacity: backdrop }]}>
         <LinearGradient
-          colors={['#061810', 'rgba(11, 12, 14, 0.96)', COLORS.ink]}
+          colors={[COLORS.brandBlack, inkAlpha(0.96), COLORS.brandBlack]}
           locations={[0, 0.45, 1]}
           style={StyleSheet.absoluteFill}
         />

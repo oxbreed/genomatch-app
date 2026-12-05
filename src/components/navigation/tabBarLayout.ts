@@ -2,9 +2,9 @@ import { Platform } from 'react-native';
 
 /** Gap between tab pill and screen bottom (home indicator zone). */
 export const GENO_TAB_BAR_BOTTOM_MARGIN = Platform.select({
-  ios: 10,
-  android: 8,
-  default: 10,
+  ios: 18,
+  android: 14,
+  default: 16,
 }) as number;
 
 /** Visual height of the floating tab pill itself. */

@@ -10,7 +10,8 @@ const profile: DiscoveryProfile = {
   lifestyleMatch: 90,
   bio: 'Bio',
   interests: [],
-  gradient: ['#000', '#111'],
+  // Same values as COLORS.brandBlack and COLORS.blackSoft. Kept literal so this test does not load React Native.
+  gradient: ['#0B0C0E', '#15171A'],
   avatarUrl: null,
   photos: [],
   genotypeVerified: false,

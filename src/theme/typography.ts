@@ -17,26 +17,28 @@ export const SYSTEM_FONT = Platform.select({
  * Drop in real files via FONTS_TO_LOAD when you have them — see assets/fonts/README.md.
  */
 export const FONT_FAMILY = {
-  /** Primary app interface — Gotham Rounded */
-  gothamBold: 'Montserrat_700Bold',
-  gothamSemiBold: 'Montserrat_600SemiBold',
-  gothamMedium: 'Montserrat_500Medium',
-  gothamBook: 'Montserrat_400Regular',
+  /** UI sans — Inter Tight */
+  gothamBold: 'InterTight_700Bold',
+  gothamSemiBold: 'InterTight_600SemiBold',
+  gothamMedium: 'InterTight_500Medium',
+  gothamBook: 'InterTight_400Regular',
 
-  /** Marketing & editorial — Proxima Nova */
-  marketingExtrabold: 'Montserrat_800ExtraBold',
-  marketingBold: 'Montserrat_700Bold',
+  /** Editorial serif — Instrument Serif */
+  marketingExtrabold: 'InstrumentSerif_400Regular',
+  marketingBold: 'InstrumentSerif_400Regular',
+  serif: 'InstrumentSerif_400Regular',
+  serifItalic: 'InstrumentSerif_400Regular_Italic',
 
   /** Technical / system layout */
   system: SYSTEM_FONT,
 
   /** @deprecated Prefer gotham* — aliases preserve existing imports */
-  clashSemibold: 'Montserrat_700Bold',
-  clashMedium: 'Montserrat_600SemiBold',
-  clashRegular: 'Montserrat_400Regular',
-  satoshiRegular: 'Montserrat_400Regular',
-  satoshiMedium: 'Montserrat_500Medium',
-  satoshiBold: 'Montserrat_700Bold',
+  clashSemibold: 'InterTight_700Bold',
+  clashMedium: 'InterTight_600SemiBold',
+  clashRegular: 'InterTight_400Regular',
+  satoshiRegular: 'InterTight_400Regular',
+  satoshiMedium: 'InterTight_500Medium',
+  satoshiBold: 'InterTight_700Bold',
 } as const;
 
 function gothamBold(extra?: TextStyle): TextStyle {
@@ -189,18 +191,17 @@ export const TYPOGRAPHY = {
 
   /** Tab bar, system nav */
   navLabel: {
-    ...systemRegular(),
-    fontSize: 10,
-    letterSpacing: 0.12,
-    color: 'rgba(11, 12, 14, 0.42)',
+    ...gothamMedium(),
+    fontSize: 12,
+    letterSpacing: 0.1,
+    color: COLORS.textMutedOnDark,
   } satisfies TextStyle,
 
   navLabelActive: {
-    ...systemRegular(),
-    fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 0.12,
-    color: COLORS.ink,
+    ...gothamMedium(),
+    fontSize: 12,
+    letterSpacing: 0.1,
+    color: COLORS.cream,
   } satisfies TextStyle,
 
   /** Backup mirror-chrome aliases */

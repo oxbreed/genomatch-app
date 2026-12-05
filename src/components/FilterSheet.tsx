@@ -152,8 +152,8 @@ export default function FilterSheet({
               >
                 <Text style={styles.sectionLabel}>Genotype compatibility</Text>
                 <Text style={styles.distanceHint}>
-                  Every Discover card shows the genotype that member entered. Limit the deck to
-                  specific letters if you want to.
+                  Every profile shows the genotype that member entered. Narrow the list to
+                  specific letters if you want to. This is your choice, not a recommendation.
                 </Text>
                 <View style={styles.toggleRow}>
                   {GENOTYPE_FILTER_OPTIONS.map((genotype) => {
@@ -182,7 +182,7 @@ export default function FilterSheet({
 
                 <View style={styles.verifyRow}>
                   <View style={styles.verifyCopy}>
-                    <Text style={styles.sectionLabel}>Self-verified members only</Text>
+                    <Text style={styles.sectionLabel}>Genotype declared only</Text>
                     <Text style={styles.verifyHint}>
                       Show profiles that confirmed their genotype
                     </Text>

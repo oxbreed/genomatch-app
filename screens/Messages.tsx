@@ -146,7 +146,7 @@ export default function Messages({
         if (row.sender_id !== userId && getOpenChatMatchId() !== row.match_id) {
           const conversation = conversationsRef.current.find((c) => c.matchId === row.match_id);
           const senderName = conversation?.profile.name?.trim() || 'New message';
-          void sendLocalNotification(senderName, row.body, {
+          void sendLocalNotification('New message', 'New message', {
             kind: 'message',
             data: { type: 'message', matchId: row.match_id },
           }).catch(() => {});

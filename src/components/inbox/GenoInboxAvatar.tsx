@@ -9,8 +9,8 @@ import { INBOX } from './inboxTokens';
 
 function brandGradient(name: string): [string, string] {
   const pairs: [string, string][] = [
-    [COLORS.hero, COLORS.ink],
-    [COLORS.ink, '#0B0C0E'],
+    [COLORS.blackSoft, COLORS.brandBlack],
+    [COLORS.brandBlack, COLORS.blackSoft],
   ];
   return pairs[name.charCodeAt(0) % pairs.length]!;
 }
