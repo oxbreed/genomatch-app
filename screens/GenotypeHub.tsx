@@ -181,13 +181,14 @@ const styles = StyleSheet.create({
   },
   letterCopy: { flex: 1, gap: 4 },
   cardLabel: {
-    fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 13,
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 19,
     color: COLORS.text,
   },
   declared: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 16,
+    fontSize: 19,
+    lineHeight: 24,
     color: COLORS.text,
   },
   editBtn: {
@@ -274,7 +275,8 @@ const styles = StyleSheet.create({
   },
   learnNum: {
     fontFamily: FONT_FAMILY.serif,
-    fontSize: 16,
+    fontSize: 19,
+    lineHeight: 22,
     color: COLORS.text,
   },
   teaserTitle: {

@@ -7,8 +7,8 @@ export const LOGO_RED = '#C62222';
 export const LOGO_RED_HOT = '#E85050';
 export const LOGO_GOLD = '#C99A4B';
 export const LOGO_GOLD_BRIGHT = '#F3DC95';
-/** Gold card, pill, number well, and highlighted-row fill. One-line swap. */
-export const GOLD_SURFACE = '#EBC66E';
+/** Gold card, pill, number well, and highlighted-row fill. Flat logo gold; shine sits on top. */
+export const GOLD_SURFACE = LOGO_GOLD;
 /** Former dark fills. Black and brown-red are gone; slick logo red takes that role. */
 export const BRAND_BLACK = LOGO_RED;
 export const BRAND_BLACK_SOFT = LOGO_RED;

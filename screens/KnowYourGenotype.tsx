@@ -137,7 +137,8 @@ const styles = StyleSheet.create({
   },
   num: {
     fontFamily: FONT_FAMILY.serif,
-    fontSize: 16,
+    fontSize: 19,
+    lineHeight: 22,
     color: COLORS.text,
   },
   rowTitle: {

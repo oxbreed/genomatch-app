@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   },
   toggleOnText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 16,
+    fontSize: 19,
     color: COLORS.text,
   },
   toggleOffText: {

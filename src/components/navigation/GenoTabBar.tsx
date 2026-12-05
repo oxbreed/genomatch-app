@@ -168,12 +168,12 @@ const styles = StyleSheet.create({
   barInner: {
     paddingVertical: 6,
     paddingHorizontal: 4,
-    minHeight: 56,
+    minHeight: 72,
   },
   tabsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44,
+    minHeight: 60,
     position: 'relative',
   },
   indicator: {
@@ -229,6 +229,8 @@ const styles = StyleSheet.create({
   tabLabelActive: {
     ...TYPOGRAPHY.navLabelActive,
     fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 19,
+    lineHeight: 22,
     color: COLORS.text,
   },
 });
