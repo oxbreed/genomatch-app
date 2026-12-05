@@ -8,7 +8,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** Pale yellow #F3DC95 with a white shine on the top half and a bright rim. */
+/** Gold surface fill with a white shine on the top half and a bright rim. */
 export default function PaleGoldSurface({ children, style }: Props) {
   return (
     <View style={[styles.wrap, style]}>
@@ -27,7 +27,7 @@ export default function PaleGoldSurface({ children, style }: Props) {
 
 const styles = StyleSheet.create({
   wrap: {
-    backgroundColor: COLORS.goldBright,
+    backgroundColor: COLORS.goldSurface,
     overflow: 'hidden',
     position: 'relative',
   },
