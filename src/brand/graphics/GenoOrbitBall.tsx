@@ -1,6 +1,6 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { LOGO_GOLD, LOGO_GOLD_DEEP, MIRROR_GRADIENTS, COLORS } from '../../theme';
+import { LOGO_GOLD, MIRROR_GRADIENTS, COLORS } from '../../theme';
 
 type Variant = 'red' | 'gold';
 
@@ -15,7 +15,7 @@ export function GenoOrbitBall({ size, variant, style }: Props) {
   const colors =
     variant === 'red'
       ? MIRROR_GRADIENTS.cta
-      : ([LOGO_GOLD, LOGO_GOLD_DEEP] as const);
+      : ([LOGO_GOLD, LOGO_GOLD] as const);
 
   return (
     <View style={[styles.shell, { width: size, height: size, borderRadius: size / 2 }, style]}>

@@ -35,7 +35,7 @@ export default function FamilyPlanningCard({
   const textPrimary = dark ? COLORS.linen : COLORS.ink;
   // Metallic silver disappears into a cream card, so light surfaces get ink.
   const textSecondary = dark ? 'rgba(250, 248, 245, 0.82)' : COLORS.textMuted;
-  const kickerColor = dark ? COLORS.gold : COLORS.goldDeep;
+  const kickerColor = dark ? COLORS.cream : COLORS.text;
   const lockedBg = dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(240, 241, 243, 0.95)';
   const lockedBorder = dark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(184, 188, 196, 0.45)';
 

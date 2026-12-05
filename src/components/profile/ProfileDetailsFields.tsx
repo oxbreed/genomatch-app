@@ -58,7 +58,7 @@ function HabitSection({
               onPress={() => onSelect(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (
@@ -116,7 +116,7 @@ export default function ProfileDetailsFields({
           return (
             <Pressable key={cm} onPress={() => onSelectHeight(active ? null : cm)}>
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.heightChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.heightChipActive}>
                   <Text style={styles.heightChipTextActive}>{label}</Text>
                 </LinearGradient>
               ) : (
@@ -170,7 +170,7 @@ export default function ProfileDetailsFields({
               onPress={() => onSelectReligion(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (
@@ -219,7 +219,7 @@ export default function ProfileDetailsFields({
               onPress={() => onSelectEducation(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (

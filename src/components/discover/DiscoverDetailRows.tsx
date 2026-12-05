@@ -22,7 +22,7 @@ export default function DiscoverDetailRows({ rows }: Props) {
         return (
           <View key={`${row.icon}-${row.label}`} style={[styles.row, !isLast && styles.rowBorder]}>
             <View style={styles.iconRing}>
-              <Ionicons name={row.icon} size={17} color={COLORS.goldDeep} />
+              <Ionicons name={row.icon} size={17} color={COLORS.text} />
             </View>
             <Text style={styles.label}>{row.label}</Text>
           </View>

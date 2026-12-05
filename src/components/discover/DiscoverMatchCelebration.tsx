@@ -278,7 +278,7 @@ export default function DiscoverMatchCelebration({
           >
             <View style={styles.cardInner}>
               <LinearGradient
-                colors={['#C62222', '#8A0B0C', COLORS.ink]}
+                colors={['#C62222', '#C62222', COLORS.ink]}
                 start={{ x: 0.2, y: 0 }}
                 end={{ x: 0.8, y: 1 }}
                 style={styles.cardGradient}

@@ -25,7 +25,7 @@ export const INBOX = {
       'rgba(198, 34, 34, 0.28)',
       'rgba(201, 154, 75, 0.35)',
     ] as [string, string, string],
-    goldBtn: [COLORS.gold, '#96651F'] as [string, string],
+    goldBtn: [COLORS.glossyRedHot, COLORS.logoRed] as [string, string],
     inkBtn: [COLORS.ink, COLORS.hero] as [string, string],
   },
 } as const;

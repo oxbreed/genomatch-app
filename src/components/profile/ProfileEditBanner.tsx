@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 9,
     letterSpacing: 2,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   title: {
     fontFamily: FONT_FAMILY.gothamBold,

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { COLORS, FONT_FAMILY, LOGO_RED_DEEP, METALLIC_GRAPHITE, METALLIC_SLATE, MIRROR_GRADIENTS, MIRROR_RED_TEXT, inkAlpha, silverAlpha } from '../../theme';
+import { COLORS, FONT_FAMILY, LOGO_RED, METALLIC_GRAPHITE, METALLIC_SLATE, MIRROR_GRADIENTS, MIRROR_RED_TEXT, inkAlpha, silverAlpha } from '../../theme';
 
 type FillProps = {
   children?: ReactNode;
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 1,
     left: 0.5,
-    color: LOGO_RED_DEEP,
+    color: LOGO_RED,
     opacity: 0.5,
   },
   textHighlight: {

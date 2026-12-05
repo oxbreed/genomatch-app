@@ -2,7 +2,7 @@ import { resolveDistanceBandFromCities } from '../lib/distanceBands';
 import type { DiscoveryProfile } from '../types/database';
 
 export { COLORS, TYPOGRAPHY, RADIUS, SHADOWS } from '../theme';
-import { COLORS, LOGO_RED, LOGO_RED_DEEP, inkAlpha } from '../theme';
+import { COLORS, LOGO_RED, inkAlpha } from '../theme';
 
 const GENOTYPE_BADGE_STYLE = {
   bg: COLORS.mint,
@@ -60,7 +60,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 87,
     bio: 'Fitness coach and foodie. I value honesty, good conversation, and building a future with the right person.',
     interests: ['Fitness', 'Food', 'Sports', 'Movies'],
-    gradient: [LOGO_RED, LOGO_RED_DEEP],
+    gradient: [LOGO_RED, LOGO_RED],
     photoUrl: 'https://genomatch.app/demo/demo-kwame.png',
     lastMessageAt: 'Yesterday',
   },
@@ -73,7 +73,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 78,
     bio: 'Medical student and book lover. Building a life filled with purpose, laughter, and deep connection.',
     interests: ['Reading', 'Movies', 'Nature', 'Food'],
-    gradient: [COLORS.error, LOGO_RED_DEEP],
+    gradient: [COLORS.error, LOGO_RED],
     photoUrl: 'https://genomatch.app/demo/demo-zainab.png',
     lastMessageAt: 'Mon',
   },

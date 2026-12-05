@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   percent: {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 18,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   track: {
     height: 10,

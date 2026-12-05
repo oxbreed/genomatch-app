@@ -85,7 +85,7 @@ export default function ProfileEditFields({
                 <Pressable key={item} onPress={() => onToggleInterest(item)}>
                   {active ? (
                     <LinearGradient
-                      colors={[COLORS.gold, '#96651F']}
+                      colors={[COLORS.glossyRedHot, COLORS.logoRed]}
                       style={styles.chipActive}
                     >
                       <Text style={styles.chipTextActive}>{item}</Text>
@@ -111,7 +111,7 @@ export default function ProfileEditFields({
               return (
                 <Pressable key={g.id} onPress={() => onSelectGoal(g.id)}>
                   {selected ? (
-                    <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.goalChipActive}>
+                    <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.goalChipActive}>
                       <Text style={styles.goalTextActive}>{g.label}</Text>
                     </LinearGradient>
                   ) : (
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     color: COLORS.label,
   },
   counterWarn: {
-    color: COLORS.goldDeep,
+    color: COLORS.text,
     fontFamily: FONT_FAMILY.gothamBold,
   },
   labelSpaced: { marginTop: 14, marginBottom: 8 },

@@ -8,7 +8,6 @@ import {
   BRAND_BLACK,
   LOGO_GOLD,
   LOGO_GOLD_BRIGHT,
-  LOGO_GOLD_DEEP,
   METALLIC_CHROME,
   METALLIC_GRAPHITE,
   METALLIC_SILVER,
@@ -43,7 +42,7 @@ type Props = {
 };
 
 const GRADIENTS: Record<MirrorIconTone, readonly [string, string, string]> = {
-  gold: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD_DEEP],
+  gold: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD],
   steel: [METALLIC_CHROME, METALLIC_SILVER, METALLIC_STEEL],
   chrome: ['#FFFFFF', METALLIC_CHROME, '#E8E6E2'],
 };

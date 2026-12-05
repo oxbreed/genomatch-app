@@ -33,7 +33,7 @@ export default function AuthPrimaryButton({
         disabled={loading || disabled}
       >
         <LinearGradient
-          colors={[COLORS.gold, '#F3DC95', '#96651F']}
+          colors={[COLORS.glossyRedHot, COLORS.logoRed, COLORS.logoRed]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.gradient}
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 17,
-    color: COLORS.ink,
+    color: COLORS.white,
     letterSpacing: 0.2,
   },
 });

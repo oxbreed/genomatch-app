@@ -126,7 +126,7 @@ export default function InterestedInGate({ onComplete }: Props) {
               onPress={() => void handleContinue()}
             >
               <LinearGradient
-                colors={[COLORS.gold, COLORS.goldDeep]}
+                colors={[COLORS.glossyRedHot, COLORS.logoRed]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.ctaBtn}

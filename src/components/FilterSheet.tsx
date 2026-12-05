@@ -350,7 +350,7 @@ export default function FilterSheet({
                   onClose();
                 }}
               >
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.applyBtn}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.applyBtn}>
                   <Text style={styles.applyBtnText}>Apply filters</Text>
                 </LinearGradient>
               </Pressable>

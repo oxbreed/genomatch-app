@@ -36,7 +36,7 @@ export default function GenotypePreferencePicker({ selected, onChange, onGetTest
       </View>
       {onGetTested ? (
         <Pressable onPress={onGetTested} accessibilityRole="link">
-          <Text style={styles.link}>Not sure of my genotype? Get tested</Text>
+          <Text style={styles.link}>Not sure of my genotype? Get tested →</Text>
         </Pressable>
       ) : null}
     </View>
@@ -93,6 +93,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: COLORS.logoRed,
-    textDecorationLine: 'underline',
   },
 });

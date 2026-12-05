@@ -69,7 +69,7 @@ export default function TestingCentres({ onBack }: Props) {
       <StatusBar style="dark" />
       <View style={styles.header}>
         <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Hub" style={styles.back}>
-          <Ionicons name="chevron-back" size={22} color={COLORS.goldDeep} />
+          <Ionicons name="chevron-back" size={22} color={COLORS.text} />
           <Text style={styles.backLabel}>Back to Hub</Text>
         </Pressable>
       </View>
@@ -91,11 +91,14 @@ export default function TestingCentres({ onBack }: Props) {
         {error ? <Text style={styles.error}>{error}</Text> : null}
         {!loading && !error && visible.length === 0 ? (
           <Text style={styles.empty}>
-            No centres listed yet for your city. Ask your GP or a hospital haematology unit.
+            Not listed? Ask your GP or a haematology unit.
           </Text>
         ) : null}
         {visible.map((centre) => (
           <View key={centre.id} style={styles.card}>
+            <View style={styles.pin} accessibilityElementsHidden>
+              <View style={styles.pinDot} />
+            </View>
             <Text style={styles.name}>{centre.name}</Text>
             <Text style={styles.meta}>
               {centre.city}
@@ -106,16 +109,16 @@ export default function TestingCentres({ onBack }: Props) {
             <Text style={styles.checked}>{formatLastChecked(centre.last_verified_at)}</Text>
             {centre.website ? (
               <Pressable onPress={() => void Linking.openURL(centre.website!)} accessibilityRole="link">
-                <Text style={styles.link}>Official page</Text>
+                <Text style={styles.link}>Official page →</Text>
               </Pressable>
             ) : null}
             <Pressable onPress={() => void Linking.openURL(centre.source_url)} accessibilityRole="link">
-              <Text style={styles.link}>Source</Text>
+              <Text style={styles.link}>Source →</Text>
             </Pressable>
           </View>
         ))}
         <Pressable onPress={() => void Linking.openURL(REPORT_URL)} accessibilityRole="link">
-          <Text style={styles.report}>Report an error</Text>
+          <Text style={styles.report}>Report an error →</Text>
         </Pressable>
       </ScrollView>
     </View>
@@ -141,7 +144,7 @@ const styles = StyleSheet.create({
   backLabel: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   kicker: {
     fontFamily: FONT_FAMILY.gothamMedium,
@@ -182,6 +185,22 @@ const styles = StyleSheet.create({
     color: COLORS.ink,
   },
   error: { fontFamily: FONT_FAMILY.gothamBook, color: COLORS.logoRed, fontSize: 15 },
+  pin: {
+    width: 28,
+    height: 36,
+    borderWidth: 1.5,
+    borderColor: COLORS.gold,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACING.sm,
+  },
+  pinDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: COLORS.logoRed,
+  },
   card: {
     backgroundColor: COLORS.white,
     borderRadius: 12,
@@ -198,13 +217,11 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
     color: COLORS.logoRed,
-    textDecorationLine: 'underline',
     marginTop: SPACING.xs,
   },
   report: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
     color: COLORS.logoRed,
-    textDecorationLine: 'underline',
   },
 });

@@ -277,7 +277,7 @@ export default function SignIn({
                   disabled={loading}
                 >
                   <LinearGradient
-                    colors={[COLORS.gold, '#F3DC95', '#96651F']}
+                    colors={[COLORS.glossyRedHot, COLORS.logoRed, COLORS.logoRed]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.submitGradient}
@@ -306,14 +306,14 @@ export default function SignIn({
                   style={styles.legalLink}
                   onPress={() => setLegalDoc('terms')}
                 >
-                  Terms of Service
+                  Terms of Service →
                 </Text>
                 {' '}and{' '}
                 <Text
                   style={styles.legalLink}
                   onPress={() => setLegalDoc('privacy')}
                 >
-                  Privacy Policy
+                  Privacy Policy →
                 </Text>
               </Text>
         </AuthFormCard>
@@ -538,7 +538,6 @@ const styles = StyleSheet.create({
   },
   legalLink: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
-    textDecorationLine: 'underline',
+    color: COLORS.logoRed,
   },
 });

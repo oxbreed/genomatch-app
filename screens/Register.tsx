@@ -403,7 +403,7 @@ export default function Register({
                   disabled={loading || !!successMessage}
                 >
                   <LinearGradient
-                    colors={[COLORS.gold, '#F3DC95', '#96651F']}
+                    colors={[COLORS.glossyRedHot, COLORS.logoRed, COLORS.logoRed]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.submitGradient}
@@ -445,21 +445,21 @@ export default function Register({
                     style={styles.legalLink}
                     onPress={() => setLegalDoc('terms')}
                   >
-                    Terms of Service
+                    Terms of Service →
                   </Text>
                   {', '}
                   <Text
                     style={styles.legalLink}
                     onPress={() => setLegalDoc('privacy')}
                   >
-                    Privacy Policy
+                    Privacy Policy →
                   </Text>
                   {', and '}
                   <Text
                     style={styles.legalLink}
                     onPress={() => setLegalDoc('guidelines')}
                   >
-                    Community Guidelines
+                    Community Guidelines →
                   </Text>
                   , including a zero-tolerance policy for objectionable content.
                 </Text>
@@ -820,7 +820,6 @@ const styles = StyleSheet.create({
   },
   legalLink: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
-    textDecorationLine: 'underline',
+    color: COLORS.logoRed,
   },
 });

@@ -26,12 +26,15 @@ export default function KnowYourGenotype({ onBack, initialCardId }: Props) {
       <StatusBar style="dark" />
       <View style={styles.header}>
         <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Hub" style={styles.back}>
-          <Ionicons name="chevron-back" size={22} color={COLORS.goldDeep} />
+          <Ionicons name="chevron-back" size={22} color={COLORS.text} />
           <Text style={styles.backLabel}>Back to Hub</Text>
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Text style={styles.title}>Learn the letters, then ask a clinician</Text>
+        <Text style={styles.kicker}>Know your genotype</Text>
+        <Text style={styles.title}>
+          Plain-language <Text style={styles.titleEm}>education</Text>, with sources
+        </Text>
         <Text style={styles.intro}>
           These notes are general and cite a public health source. They are not about your result,
           and they are not a reason to avoid anyone.
@@ -55,7 +58,7 @@ function EducationBlock({ card, lead }: { card: EducationCard; lead?: boolean })
         accessibilityRole="link"
         accessibilityLabel={card.sourceLabel}
       >
-        <Text style={[styles.source, lead && styles.leadSource]}>{card.sourceLabel}</Text>
+        <Text style={[styles.source, lead && styles.leadSource]}>{card.sourceLabel} →</Text>
       </Pressable>
     </View>
   );
@@ -84,7 +87,7 @@ const styles = StyleSheet.create({
   backLabel: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   kicker: {
     fontFamily: FONT_FAMILY.gothamMedium,
@@ -97,6 +100,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.xxxl,
     gap: SPACING.lg,
+  },
+  titleEm: {
+    fontFamily: FONT_FAMILY.serifItalic,
+    color: COLORS.logoRed,
   },
   title: {
     fontFamily: FONT_FAMILY.gothamBold,
@@ -113,10 +120,11 @@ const styles = StyleSheet.create({
   },
   leadCard: {
     backgroundColor: COLORS.white,
-    borderColor: COLORS.border,
+    borderColor: COLORS.gold,
+    borderWidth: 1,
   },
-  leadTitle: { color: COLORS.goldDeep },
-  leadBody: { color: COLORS.goldDeep },
+  leadTitle: { color: COLORS.text },
+  leadBody: { color: COLORS.text },
   leadSource: { color: COLORS.logoRed },
   card: {
     backgroundColor: COLORS.white,
@@ -143,7 +151,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: COLORS.logoRed,
-    textDecorationLine: 'underline',
   },
   footer: {
     fontFamily: FONT_FAMILY.gothamMedium,

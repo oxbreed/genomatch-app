@@ -67,7 +67,7 @@ function TabItem({
       <Animated.View style={[styles.iconWrap, { transform: [{ scale }] }]}>
         <TabLineIcon
           name={tab.id === 'messages' ? 'chats' : tab.id === 'profile' ? 'you' : (tab.id as TabIconName)}
-          color={COLORS.goldDeep}
+          color={active ? COLORS.logoRed : COLORS.text}
         />
         {tab.badge != null && tab.badge > 0 ? (
           <View style={styles.badge}>
@@ -78,7 +78,6 @@ function TabItem({
       <Text style={[styles.tabLabel, active && styles.tabLabelActive]} numberOfLines={1}>
         {tab.label}
       </Text>
-      {active ? <View style={styles.underline} /> : <View style={styles.underlineSpacer} />}
     </Pressable>
   );
 }
@@ -154,6 +153,16 @@ const styles = StyleSheet.create({
     marginHorizontal: TAB_BAR_H_MARGIN,
     marginBottom: GENO_TAB_BAR_BOTTOM_MARGIN,
     borderRadius: TAB_BAR_RADIUS,
+    ...Platform.select({
+      ios: {
+        shadowColor: COLORS.gold,
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.18,
+        shadowRadius: 24,
+      },
+      android: { elevation: 10 },
+      default: {},
+    }),
   },
   wrap: {
     borderRadius: TAB_BAR_RADIUS,
@@ -178,9 +187,7 @@ const styles = StyleSheet.create({
     bottom: 3,
     left: 0,
     borderRadius: TAB_BAR_RADIUS,
-    backgroundColor: GLASS.tabBarIndicator,
-    borderWidth: 1,
-    borderColor: COLORS.gold,
+    backgroundColor: COLORS.goldBright,
   },
   tabItem: {
     flex: 1,
@@ -222,16 +229,7 @@ const styles = StyleSheet.create({
   },
   tabLabelActive: {
     ...TYPOGRAPHY.navLabelActive,
-  },
-  underline: {
-    width: 18,
-    height: 2,
-    backgroundColor: COLORS.gold,
-    marginTop: 2,
-  },
-  underlineSpacer: {
-    width: 18,
-    height: 2,
-    marginTop: 2,
+    fontFamily: FONT_FAMILY.gothamBold,
+    color: COLORS.text,
   },
 });

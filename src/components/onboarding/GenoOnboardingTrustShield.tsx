@@ -1,5 +1,5 @@
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
-import { CREAM, LOGO_GOLD, LOGO_GOLD_BRIGHT, LOGO_GOLD_DEEP } from '../../theme';
+import { CREAM, LOGO_GOLD, LOGO_GOLD_BRIGHT } from '../../theme';
 
 type Props = {
   size?: number;
@@ -13,7 +13,7 @@ export default function GenoOnboardingTrustShield({ size = 18 }: Props) {
         <LinearGradient id="shieldGold" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
           <Stop offset="0" stopColor={LOGO_GOLD_BRIGHT} />
           <Stop offset="0.45" stopColor={LOGO_GOLD} />
-          <Stop offset="1" stopColor={LOGO_GOLD_DEEP} />
+          <Stop offset="1" stopColor={LOGO_GOLD} />
         </LinearGradient>
         <LinearGradient id="shieldSpec" x1="6" y1="4" x2="16" y2="14" gradientUnits="userSpaceOnUse">
           <Stop offset="0" stopColor="rgba(255,255,255,0.55)" />

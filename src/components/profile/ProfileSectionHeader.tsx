@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   kicker: {
     ...PROFILE_TYPE.sectionKicker,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   title: {
     ...PROFILE_TYPE.sectionTitle,

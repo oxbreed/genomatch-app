@@ -49,7 +49,7 @@ export default function ProfileIdentityRibbon({ verified, genotype, onVerify }: 
             style={({ pressed }) => [styles.verifyBtn, pressed && styles.pressed]}
             onPress={onVerify}
           >
-            <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.verifyGradient}>
+            <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.verifyGradient}>
               <Ionicons name="finger-print" size={16} color={COLORS.ink} />
               <Text style={styles.verifyText}>Verify now</Text>
             </LinearGradient>

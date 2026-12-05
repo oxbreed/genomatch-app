@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   value: {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 15,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   track: {
     height: 5,

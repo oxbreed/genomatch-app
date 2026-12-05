@@ -1,4 +1,4 @@
-import { COLORS, LOGO_GOLD, LOGO_RED, LOGO_RED_DEEP } from '../theme';
+import { COLORS, LOGO_GOLD, LOGO_RED } from '../theme';
 import type { DiscoveryProfile, DistanceBand, Genotype, ProfileRow } from '../types/database';
 import { computeLifestyleMatch } from './lifestyleMatch';
 import { isNewMember, resolvePresenceState } from './presence';
@@ -9,7 +9,7 @@ export { ageFromDateOfBirth };
 const GRADIENTS: [string, string][] = [
   [LOGO_RED, COLORS.brandBlack],
   [LOGO_GOLD, COLORS.blackSoft],
-  [LOGO_RED_DEEP, COLORS.brandBlack],
+  [LOGO_RED, COLORS.brandBlack],
   [LOGO_GOLD, COLORS.blackSoft],
   [LOGO_RED, COLORS.hero],
 ];

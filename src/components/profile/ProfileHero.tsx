@@ -119,7 +119,6 @@ export default function ProfileHero({
               <Text style={styles.name} numberOfLines={1}>
                 {displayName}
               </Text>
-              <View style={styles.nameAccent} />
             </View>
           )}
           <GenotypeBadge genotype={genotype} />
@@ -279,8 +278,6 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 24,
     color: COLORS.linen,
-    borderBottomWidth: 2,
-    borderBottomColor: 'rgba(201, 154, 75, 0.6)',
     minWidth: 120,
     flexShrink: 1,
     paddingVertical: 2,

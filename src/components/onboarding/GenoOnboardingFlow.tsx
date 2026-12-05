@@ -249,7 +249,7 @@ export default function GenoOnboardingFlow({
             accessibilityRole="link"
             accessibilityLabel="Open Privacy Policy"
           >
-            <Text style={styles.privacyLink}>Privacy Policy</Text>
+            <Text style={styles.privacyLink}>Privacy Policy →</Text>
           </Pressable>
         </View>
       </View>
@@ -352,7 +352,6 @@ const styles = StyleSheet.create({
   privacyLink: {
     ...TYPOGRAPHY.bodyStrong,
     fontSize: 12,
-    color: creamAlpha(0.85),
-    textDecorationLine: 'underline',
+    color: COLORS.cream,
   },
 });

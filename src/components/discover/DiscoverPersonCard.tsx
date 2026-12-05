@@ -1,4 +1,5 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import GenotypeBadge from '../GenotypeBadge';
 import VerifiedBadge from '../VerifiedBadge';
 import { getProfilePrimaryPhoto } from '../../lib/profilePhotos';
@@ -52,7 +53,14 @@ export default function DiscoverPersonCard({ profile, onOpen, onLike, onPass, bu
           accessibilityRole="button"
           accessibilityLabel={`Like ${profile.name}`}
         >
-          <Text style={styles.likeText}>Like</Text>
+          <LinearGradient
+            colors={[COLORS.glossyRedHot, COLORS.logoRed]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.likeFill}
+          >
+            <Text style={styles.likeText}>Like</Text>
+          </LinearGradient>
         </Pressable>
       </View>
     </Pressable>
@@ -119,10 +127,14 @@ const styles = StyleSheet.create({
   },
   like: {
     flex: 1,
-    paddingVertical: SPACING.md,
-    borderRadius: 8,
-    backgroundColor: COLORS.logoRed,
+    minHeight: 44,
+    overflow: 'hidden',
+  },
+  likeFill: {
+    minHeight: 44,
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: SPACING.md,
   },
   likeText: {
     fontFamily: FONT_FAMILY.gothamBold,

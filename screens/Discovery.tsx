@@ -183,7 +183,7 @@ export default function Discovery({ isActive = true, onMatchCreated, onStartChat
               }
             />
             <Pressable onPress={() => setShowFilterSheet(true)} style={styles.more} accessibilityRole="button">
-              <Text style={styles.moreText}>More filters</Text>
+              <Text style={styles.moreText}>More filters →</Text>
             </Pressable>
             {actionError ? <Text style={styles.error}>{actionError}</Text> : null}
           </View>
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 1,
     textTransform: 'uppercase',
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   title: {
     fontFamily: FONT_FAMILY.serif,
@@ -319,7 +319,6 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
     color: COLORS.logoRed,
-    textDecorationLine: 'underline',
   },
   error: { fontFamily: FONT_FAMILY.gothamBook, fontSize: 15, color: COLORS.error },
   pad: { paddingVertical: SPACING.xl },
