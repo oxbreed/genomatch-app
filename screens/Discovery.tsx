@@ -163,10 +163,8 @@ export default function Discovery({ isActive = true, onMatchCreated, onStartChat
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={styles.kicker}>Discover</Text>
-            <Text style={styles.title}>
-              People who fit <Text style={styles.titleEm}>your</Text> preferences
-            </Text>
+            <Text style={styles.title}>Discover</Text>
+            <Text style={styles.kicker}>Your preferences</Text>
             <DiscoverFilterBar
               genotypes={genotypeChips}
               onToggleGenotype={(id) => setGenotypeChips((current) => togglePreferredGenotype(current, id))}
@@ -298,21 +296,15 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: SPACING.lg, paddingBottom: 140 },
   header: { paddingTop: 56, paddingBottom: SPACING.md, gap: SPACING.sm },
   kicker: {
-    fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 12,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    color: COLORS.text,
+    fontFamily: FONT_FAMILY.gothamBook,
+    fontSize: 16,
+    color: COLORS.textMuted,
   },
   title: {
     fontFamily: FONT_FAMILY.serif,
     fontSize: 34,
     lineHeight: 40,
     color: COLORS.text,
-  },
-  titleEm: {
-    fontFamily: FONT_FAMILY.serifItalic,
-    color: COLORS.logoRed,
   },
   more: { minHeight: 44, justifyContent: 'center' },
   moreText: {

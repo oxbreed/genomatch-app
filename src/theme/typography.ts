@@ -17,28 +17,28 @@ export const SYSTEM_FONT = Platform.select({
  * Drop in real files via FONTS_TO_LOAD when you have them — see assets/fonts/README.md.
  */
 export const FONT_FAMILY = {
-  /** UI sans — Inter Tight */
-  gothamBold: 'InterTight_700Bold',
-  gothamSemiBold: 'InterTight_600SemiBold',
-  gothamMedium: 'InterTight_500Medium',
-  gothamBook: 'InterTight_400Regular',
+  /** Primary app interface — Gotham Rounded, Montserrat stand-in */
+  gothamBold: 'Montserrat_700Bold',
+  gothamSemiBold: 'Montserrat_600SemiBold',
+  gothamMedium: 'Montserrat_500Medium',
+  gothamBook: 'Montserrat_400Regular',
 
-  /** Editorial serif — Instrument Serif */
-  marketingExtrabold: 'InstrumentSerif_400Regular',
-  marketingBold: 'InstrumentSerif_400Regular',
-  serif: 'InstrumentSerif_400Regular',
-  serifItalic: 'InstrumentSerif_400Regular_Italic',
+  /** Marketing and editorial — Montserrat ExtraBold stand-in */
+  marketingExtrabold: 'Montserrat_800ExtraBold',
+  marketingBold: 'Montserrat_700Bold',
+  /** Upright bold for genotype letters. */
+  serif: 'Montserrat_700Bold',
 
   /** Technical / system layout */
   system: SYSTEM_FONT,
 
   /** @deprecated Prefer gotham* — aliases preserve existing imports */
-  clashSemibold: 'InterTight_700Bold',
-  clashMedium: 'InterTight_600SemiBold',
-  clashRegular: 'InterTight_400Regular',
-  satoshiRegular: 'InterTight_400Regular',
-  satoshiMedium: 'InterTight_500Medium',
-  satoshiBold: 'InterTight_700Bold',
+  clashSemibold: 'Montserrat_700Bold',
+  clashMedium: 'Montserrat_600SemiBold',
+  clashRegular: 'Montserrat_400Regular',
+  satoshiRegular: 'Montserrat_400Regular',
+  satoshiMedium: 'Montserrat_500Medium',
+  satoshiBold: 'Montserrat_700Bold',
 } as const;
 
 function gothamBold(extra?: TextStyle): TextStyle {

@@ -52,13 +52,15 @@ as $$
     ) = any(interested_in);
 $$;
 
-drop function if exists public.discovery_profiles_for_viewer(integer);
+-- Store builds call discovery_profiles_for_viewer(integer) with { max_rows }.
+-- Do not drop that signature. The four-argument function has no defaults so
+-- PostgREST can still tell the two overloads apart.
 
 create or replace function public.discovery_profiles_for_viewer(
-  max_rows integer default 50,
-  p_genotypes public.genotype_type[] default null,
-  p_verified_only boolean default false,
-  p_offset integer default 0
+  max_rows integer,
+  p_genotypes public.genotype_type[],
+  p_verified_only boolean,
+  p_offset integer
 )
 returns table (
   id uuid,
@@ -155,6 +157,48 @@ $$;
 
 revoke all on function public.discovery_profiles_for_viewer(integer, public.genotype_type[], boolean, integer) from public, anon;
 grant execute on function public.discovery_profiles_for_viewer(integer, public.genotype_type[], boolean, integer) to authenticated;
+
+-- Same return shape as the store-build function. No genotype argument, so the
+-- new filter is not applied from this entry point (p_genotypes is null).
+create or replace function public.discovery_profiles_for_viewer(max_rows integer default 50)
+returns table (
+  id uuid,
+  display_name text,
+  date_of_birth date,
+  city text,
+  country text,
+  gender text,
+  genotype public.genotype_type,
+  genotype_verified boolean,
+  photos text[],
+  bio text,
+  interests text[],
+  relationship_goal text,
+  verification_status text,
+  height_cm smallint,
+  religion text,
+  drinking_status text,
+  smoking_status text,
+  education_status text,
+  last_active_at timestamptz,
+  created_at timestamptz,
+  distance_band text
+)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select * from public.discovery_profiles_for_viewer(
+    coalesce(max_rows, 50),
+    null::public.genotype_type[],
+    false,
+    0
+  );
+$$;
+
+revoke all on function public.discovery_profiles_for_viewer(integer) from public;
+grant execute on function public.discovery_profiles_for_viewer(integer) to authenticated;
 
 create or replace function public.genotype_hub_stats()
 returns jsonb

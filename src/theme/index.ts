@@ -1,13 +1,10 @@
 import {
-  InstrumentSerif_400Regular,
-  InstrumentSerif_400Regular_Italic,
-} from '@expo-google-fonts/instrument-serif';
-import {
-  InterTight_400Regular,
-  InterTight_500Medium,
-  InterTight_600SemiBold,
-  InterTight_700Bold,
-} from '@expo-google-fonts/inter-tight';
+  Montserrat_400Regular,
+  Montserrat_500Medium,
+  Montserrat_600SemiBold,
+  Montserrat_700Bold,
+  Montserrat_800ExtraBold,
+} from '@expo-google-fonts/montserrat';
 
 export {
   COLORS,
@@ -61,15 +58,14 @@ export { MIRROR_ACTION, mirrorActionShadow } from './mirrorActions';
  * Load with `useFonts(FONTS_TO_LOAD)` in App.tsx before rendering UI.
  *
  * Typography hierarchy:
- * - Instrument Serif — editorial headlines
- * - Inter Tight — interface and body
- * - Helvetica / Roboto — system fallback if a face fails to load
+ * - Gotham Rounded (Montserrat stand-in) — primary UI
+ * - Proxima Nova (Montserrat ExtraBold stand-in) — marketing / editorial
+ * - Helvetica / Roboto — system nav (no load required)
  */
 export const FONTS_TO_LOAD = {
-  InstrumentSerif_400Regular,
-  InstrumentSerif_400Regular_Italic,
-  InterTight_400Regular,
-  InterTight_500Medium,
-  InterTight_600SemiBold,
-  InterTight_700Bold,
+  Montserrat_400Regular,
+  Montserrat_500Medium,
+  Montserrat_600SemiBold,
+  Montserrat_700Bold,
+  Montserrat_800ExtraBold,
 } as const;

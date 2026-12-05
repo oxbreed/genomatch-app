@@ -14,38 +14,34 @@ type Props = {
   busy?: boolean;
 };
 
-/** List row: genotype letters first, then a photo. Not a swipe card. */
+/** Photo card. Pass stays on the profile sheet so the action is still reachable. */
 export default function DiscoverPersonCard({ profile, onOpen, onLike, onPass, busy }: Props) {
   const photo = getProfilePrimaryPhoto(profile);
+  void onPass;
 
   return (
     <Pressable onPress={onOpen} style={styles.card} accessibilityRole="button">
-      <View style={styles.lead}>
-        <GenotypeBadge genotype={profile.genotype} />
-        {profile.genotypeVerified ? <VerifiedBadge label="Genotype declared" /> : null}
-      </View>
-      {photo ? (
-        <Image source={{ uri: photo }} style={styles.photo} accessibilityIgnoresInvertColors />
-      ) : (
-        <View style={[styles.photo, styles.photoFallback]}>
-          <Text style={styles.initial}>{profile.name.slice(0, 1)}</Text>
+      <View style={styles.photoWrap}>
+        {photo ? (
+          <Image source={{ uri: photo }} style={styles.photo} accessibilityIgnoresInvertColors />
+        ) : (
+          <View style={[styles.photo, styles.photoFallback]}>
+            <Text style={styles.initial}>{profile.name.slice(0, 1)}</Text>
+          </View>
+        )}
+        <View style={styles.badge}>
+          <GenotypeBadge genotype={profile.genotype} />
         </View>
-      )}
-      <Text style={styles.name}>
-        {profile.name}
-        {profile.age != null ? `, ${profile.age}` : ''}
-      </Text>
-      <Text style={styles.meta}>{profile.city}</Text>
-      <View style={styles.actions}>
-        <Pressable
-          onPress={onPass}
-          disabled={busy}
-          style={styles.pass}
-          accessibilityRole="button"
-          accessibilityLabel={`Pass on ${profile.name}`}
-        >
-          <Text style={styles.passText}>Pass</Text>
-        </Pressable>
+      </View>
+      <View style={styles.footer}>
+        <View style={styles.copy}>
+          <Text style={styles.name}>
+            {profile.name}
+            {profile.age != null ? ` ${profile.age}` : ''}
+          </Text>
+          <Text style={styles.meta}>{profile.city}</Text>
+          {profile.genotypeVerified ? <VerifiedBadge label="Genotype declared" /> : null}
+        </View>
         <Pressable
           onPress={onLike}
           disabled={busy}
@@ -70,21 +66,17 @@ export default function DiscoverPersonCard({ profile, onOpen, onLike, onPass, bu
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.white,
-    borderRadius: 12,
-    padding: SPACING.lg,
+    borderRadius: 18,
+    padding: SPACING.md,
     gap: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.gold,
   },
-  lead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
+  photoWrap: { position: 'relative' },
   photo: {
     width: '100%',
-    height: 180,
-    borderRadius: 8,
+    height: 280,
+    borderRadius: 14,
     backgroundColor: COLORS.mint,
   },
   photoFallback: {
@@ -96,45 +88,40 @@ const styles = StyleSheet.create({
     fontSize: 40,
     color: COLORS.ink,
   },
+  badge: {
+    position: 'absolute',
+    top: 12,
+    left: 12,
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    paddingHorizontal: SPACING.xs,
+    paddingBottom: SPACING.xs,
+  },
+  copy: { flex: 1, gap: 2 },
   name: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 20,
+    fontSize: 22,
     letterSpacing: -0.3,
-    color: COLORS.ink,
+    color: COLORS.text,
   },
   meta: {
     fontFamily: FONT_FAMILY.gothamBook,
     fontSize: 15,
-    color: COLORS.label,
-    marginTop: -SPACING.sm,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: SPACING.sm,
-  },
-  pass: {
-    flex: 1,
-    paddingVertical: SPACING.md,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-  },
-  passText: {
-    fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 15,
-    color: COLORS.ink,
+    color: COLORS.textMuted,
   },
   like: {
-    flex: 1,
-    minHeight: 44,
+    minWidth: 96,
+    borderRadius: 24,
     overflow: 'hidden',
   },
   likeFill: {
-    minHeight: 44,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.lg,
   },
   likeText: {
     fontFamily: FONT_FAMILY.gothamBold,

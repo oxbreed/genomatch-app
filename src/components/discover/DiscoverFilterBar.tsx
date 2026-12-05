@@ -1,7 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FONT_FAMILY, COLORS, SPACING } from '../../theme';
 import { GENOTYPE_IDS } from '../../lib/genotypePreferences';
-import { DISTANCE_BAND_FILTER_OPTIONS } from '../../lib/distanceBands';
 import type { DistanceBand, Genotype } from '../../types/database';
 
 type Props = {
@@ -40,34 +39,9 @@ export default function DiscoverFilterBar({
           );
         })}
       </ScrollView>
-      <Text style={styles.hint}>
-        No chip means the preferences you saved. Selecting letters narrows this list. GenoMatch does
-        not recommend a genotype.
-      </Text>
-      <View style={styles.rowWrap}>
-        <Pressable
-          onPress={onToggleSharedInterests}
-          style={[styles.chip, sharedInterests && styles.chipOn]}
-          accessibilityRole="button"
-          accessibilityState={{ selected: sharedInterests }}
-        >
-          <Text style={[styles.chipText, sharedInterests && styles.chipTextOn]}>Shared interests</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => onDistance('any')}
-          style={[styles.chip, distanceBand === 'any' && styles.chipOn]}
-        >
-          <Text style={[styles.chipText, distanceBand === 'any' && styles.chipTextOn]}>Any distance</Text>
-        </Pressable>
-        {DISTANCE_BAND_FILTER_OPTIONS.map((option) => {
-          const on = distanceBand === option.id;
-          return (
-            <Pressable key={option.id} onPress={() => onDistance(option.id)} style={[styles.chip, on && styles.chipOn]}>
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{option.label}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      {sharedInterests || distanceBand !== 'any' ? (
+        <Text style={styles.hint}>Extra filters are on. Open More filters to change them.</Text>
+      ) : null}
     </View>
   );
 }

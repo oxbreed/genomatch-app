@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'reac
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { GENO_VISUAL } from './genoVisualTokens';
-import { GLASS, RADIUS, SHADOWS } from '../../theme';
+import { COLORS, GLASS, RADIUS, SHADOWS } from '../../theme';
 
 export type GenoGlassVariant = 'light' | 'dark' | 'linen' | 'sheet' | 'tabBar';
 
@@ -66,13 +66,23 @@ export default function GenoGlassSurface({
         style={[StyleSheet.absoluteFill, { borderRadius }]}
         experimentalBlurMethod={Platform.OS === 'android' ? 'dimezisBlurView' : undefined}
       />
-      <View
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: spec.tint, borderRadius },
-        ]}
-        pointerEvents="none"
-      />
+      {variant === 'tabBar' ? (
+        <LinearGradient
+          colors={[COLORS.white, COLORS.mint, COLORS.metallicChrome]}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius }]}
+          pointerEvents="none"
+        />
+      ) : (
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: spec.tint, borderRadius },
+          ]}
+          pointerEvents="none"
+        />
+      )}
       {showSheen ? (
         <LinearGradient
           colors={spec.sheen}
@@ -83,7 +93,11 @@ export default function GenoGlassSurface({
         />
       ) : null}
       <LinearGradient
-        colors={GLASS.rimHighlight}
+        colors={
+          variant === 'tabBar'
+            ? ['rgba(255,255,255,0.98)', 'rgba(255,255,255,0.35)', 'transparent']
+            : GLASS.rimHighlight
+        }
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={[styles.rim, { borderTopLeftRadius: borderRadius, borderTopRightRadius: borderRadius }]}

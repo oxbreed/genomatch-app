@@ -43,6 +43,17 @@ begin
 
   if not exists (
     select 1
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.proname = 'discovery_profiles_for_viewer'
+      and pg_get_function_identity_arguments(p.oid) = 'max_rows integer'
+  ) then
+    raise exception 'store builds need discovery_profiles_for_viewer(integer)';
+  end if;
+
+  if not exists (
+    select 1
     from pg_policies
     where schemaname = 'public'
       and tablename = 'testing_centres'
