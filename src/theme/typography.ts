@@ -194,14 +194,14 @@ export const TYPOGRAPHY = {
     ...gothamMedium(),
     fontSize: 12,
     letterSpacing: 0.1,
-    color: COLORS.textMutedOnDark,
+    color: COLORS.goldDeep,
   } satisfies TextStyle,
 
   navLabelActive: {
     ...gothamMedium(),
     fontSize: 12,
     letterSpacing: 0.1,
-    color: COLORS.cream,
+    color: COLORS.goldDeep,
   } satisfies TextStyle,
 
   /** Backup mirror-chrome aliases */

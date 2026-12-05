@@ -19,7 +19,7 @@ const TIER_STYLE: Record<
   awareness: {
     accent: COLORS.ink,
     bg: COLORS.white,
-    border: 'rgba(11, 12, 14, 0.12)',
+    border: 'rgba(138, 11, 12, 0.12)',
     darkBg: 'rgba(255, 255, 255, 0.1)',
     darkBorder: 'rgba(255, 255, 255, 0.2)',
   },

@@ -16,7 +16,6 @@ export default function GenoBrandScene({ type, size = SIZE }: Props) {
     <View style={[styles.wrap, { width: size, height: size }]}>
       <View style={styles.ring} />
       <View style={styles.pattern}>
-        <GenoSignaturePattern width={size} height={size * 0.7} opacity={0.35} />
       </View>
       <View style={styles.logo}>
         <GenoBondMark size={size * 0.42} />

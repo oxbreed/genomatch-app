@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.serif,
     fontSize: 34,
     lineHeight: 40,
-    color: COLORS.brandBlack,
+    color: COLORS.text,
   },
   titleEm: {
     fontFamily: FONT_FAMILY.serifItalic,

@@ -68,16 +68,16 @@ export default function TestingCentres({ onBack }: Props) {
     <View style={styles.root}>
       <StatusBar style="dark" />
       <View style={styles.header}>
-        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back" style={styles.back}>
-          <Ionicons name="chevron-back" size={22} color={COLORS.ink} />
+        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Hub" style={styles.back}>
+          <Ionicons name="chevron-back" size={22} color={COLORS.goldDeep} />
+          <Text style={styles.backLabel}>Back to Hub</Text>
         </Pressable>
-        <Text style={styles.kicker}>Testing centres</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Find a testing centre in Nigeria or the UK</Text>
         <Text style={styles.intro}>
           A short list of centres whose official pages we checked. Call them before you visit.
-          This is not medical advice.
+          Educational information, not medical advice. Ask your GP or a hospital haematology unit if you want a test.
         </Text>
         <TextInput
           value={query}
@@ -131,7 +131,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.sm,
   },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  back: {
+    minHeight: 44,
+    minWidth: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.xs,
+  },
+  backLabel: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 15,
+    color: COLORS.goldDeep,
+  },
   kicker: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 13,

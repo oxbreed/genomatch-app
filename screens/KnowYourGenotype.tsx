@@ -25,10 +25,10 @@ export default function KnowYourGenotype({ onBack, initialCardId }: Props) {
     <View style={styles.root}>
       <StatusBar style="dark" />
       <View style={styles.header}>
-        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back" style={styles.back}>
-          <Ionicons name="chevron-back" size={22} color={COLORS.ink} />
+        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Hub" style={styles.back}>
+          <Ionicons name="chevron-back" size={22} color={COLORS.goldDeep} />
+          <Text style={styles.backLabel}>Back to Hub</Text>
         </Pressable>
-        <Text style={styles.kicker}>Know your genotype</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.title}>Learn the letters, then ask a clinician</Text>
@@ -75,10 +75,16 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   back: {
-    width: 44,
-    height: 44,
+    minHeight: 44,
+    minWidth: 44,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: SPACING.xs,
+  },
+  backLabel: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 15,
+    color: COLORS.goldDeep,
   },
   kicker: {
     fontFamily: FONT_FAMILY.gothamMedium,
@@ -106,12 +112,12 @@ const styles = StyleSheet.create({
     color: COLORS.label,
   },
   leadCard: {
-    backgroundColor: COLORS.brandBlack,
-    borderColor: COLORS.brandBlack,
+    backgroundColor: COLORS.white,
+    borderColor: COLORS.border,
   },
-  leadTitle: { color: COLORS.cream },
-  leadBody: { color: COLORS.cream },
-  leadSource: { color: COLORS.goldBright },
+  leadTitle: { color: COLORS.goldDeep },
+  leadBody: { color: COLORS.goldDeep },
+  leadSource: { color: COLORS.logoRed },
   card: {
     backgroundColor: COLORS.white,
     borderRadius: 12,

@@ -63,4 +63,4 @@ export const GENOTYPE_EDUCATION_CARDS: EducationCard[] = [
   },
 ];
 
-export const EDUCATION_FOOTER = 'Educational only; not medical advice.';
+export const EDUCATION_FOOTER = 'Educational information, not medical advice.';

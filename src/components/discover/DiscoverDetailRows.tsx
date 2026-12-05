@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   rowBorder: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(11, 12, 14, 0.10)',
+    borderBottomColor: 'rgba(138, 11, 12, 0.10)',
   },
   iconRing: {
     width: 38,

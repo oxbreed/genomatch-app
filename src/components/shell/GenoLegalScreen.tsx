@@ -83,6 +83,6 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 16,
     lineHeight: 24,
-    color: 'rgba(11, 12, 14, 0.88)',
+    color: 'rgba(138, 11, 12, 0.88)',
   },
 });

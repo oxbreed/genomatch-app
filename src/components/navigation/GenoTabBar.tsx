@@ -12,8 +12,9 @@ import {
 import type { ComponentProps } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { GenoGlassSurface } from '../../brand/graphics';
 import { GENO_VISUAL } from '../../brand/graphics/genoVisualTokens';
-import { FONT_FAMILY, COLORS, MOTION, TYPOGRAPHY } from '../../theme';
+import { FONT_FAMILY, COLORS, GLASS, MOTION, TYPOGRAPHY } from '../../theme';
 import TabLineIcon, { type TabIconName } from './TabLineIcon';
 import { GENO_TAB_BAR_BOTTOM_MARGIN, GENO_TAB_BAR_HEIGHT, GENO_TAB_BAR_PILL_HEIGHT } from './tabBarLayout';
 
@@ -66,7 +67,7 @@ function TabItem({
       <Animated.View style={[styles.iconWrap, { transform: [{ scale }] }]}>
         <TabLineIcon
           name={tab.id === 'messages' ? 'chats' : tab.id === 'profile' ? 'you' : (tab.id as TabIconName)}
-          color={active ? COLORS.cream : COLORS.textMutedOnDark}
+          color={COLORS.goldDeep}
         />
         {tab.badge != null && tab.badge > 0 ? (
           <View style={styles.badge}>
@@ -77,6 +78,7 @@ function TabItem({
       <Text style={[styles.tabLabel, active && styles.tabLabelActive]} numberOfLines={1}>
         {tab.label}
       </Text>
+      {active ? <View style={styles.underline} /> : <View style={styles.underlineSpacer} />}
     </Pressable>
   );
 }
@@ -102,7 +104,16 @@ export default function GenoTabBar({ tabs, activeTab, onSelect }: Props) {
 
   return (
     <View style={styles.outer}>
-      <View style={styles.bar}>
+      <GenoGlassSurface
+        variant="tabBar"
+        borderRadius={TAB_BAR_RADIUS}
+        shadow="glassFloat"
+        showTopRule={false}
+        showSheen
+        intensity={72}
+        style={styles.wrap}
+        contentStyle={styles.barInner}
+      >
         <View style={styles.tabsRow} onLayout={onBarLayout}>
           <Animated.View
             pointerEvents="none"
@@ -131,7 +142,7 @@ export default function GenoTabBar({ tabs, activeTab, onSelect }: Props) {
             );
           })}
         </View>
-      </View>
+      </GenoGlassSurface>
     </View>
   );
 }
@@ -142,10 +153,15 @@ const styles = StyleSheet.create({
   outer: {
     marginHorizontal: TAB_BAR_H_MARGIN,
     marginBottom: GENO_TAB_BAR_BOTTOM_MARGIN,
-  },
-  bar: {
-    backgroundColor: COLORS.brandBlack,
     borderRadius: TAB_BAR_RADIUS,
+  },
+  wrap: {
+    borderRadius: TAB_BAR_RADIUS,
+    overflow: 'hidden',
+    borderTopWidth: 1,
+    borderTopColor: COLORS.gold,
+  },
+  barInner: {
     paddingVertical: 6,
     paddingHorizontal: 4,
     minHeight: 56,
@@ -162,7 +178,9 @@ const styles = StyleSheet.create({
     bottom: 3,
     left: 0,
     borderRadius: TAB_BAR_RADIUS,
-    backgroundColor: COLORS.blackSoft,
+    backgroundColor: GLASS.tabBarIndicator,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
   },
   tabItem: {
     flex: 1,
@@ -196,7 +214,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 9,
+    fontSize: 12,
     color: COLORS.ink,
   },
   tabLabel: {
@@ -204,5 +222,16 @@ const styles = StyleSheet.create({
   },
   tabLabelActive: {
     ...TYPOGRAPHY.navLabelActive,
+  },
+  underline: {
+    width: 18,
+    height: 2,
+    backgroundColor: COLORS.gold,
+    marginTop: 2,
+  },
+  underlineSpacer: {
+    width: 18,
+    height: 2,
+    marginTop: 2,
   },
 });

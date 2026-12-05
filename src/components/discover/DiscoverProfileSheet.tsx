@@ -235,7 +235,7 @@ export default function DiscoverProfileSheet({
                         pointerEvents="none"
                       />
                       <LinearGradient
-                        colors={['transparent', 'rgba(11, 12, 14, 0.15)', 'rgba(11, 12, 14, 0.72)']}
+                        colors={['transparent', 'rgba(138, 11, 12, 0.15)', 'rgba(138, 11, 12, 0.72)']}
                         locations={[0.35, 0.65, 1]}
                         style={styles.heroGlossBottom}
                         pointerEvents="none"
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 5,
     borderRadius: 999,
-    backgroundColor: 'rgba(11, 12, 14, 0.14)',
+    backgroundColor: 'rgba(138, 11, 12, 0.14)',
   },
   mainScroll: {
     flex: 1,
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(11, 12, 14, 0.42)',
+    backgroundColor: 'rgba(138, 11, 12, 0.42)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.22)',
     alignItems: 'center',
@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(11, 12, 14, 0.42)',
+    backgroundColor: 'rgba(138, 11, 12, 0.42)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.22)',
     alignItems: 'center',
@@ -497,7 +497,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     color: COLORS.linen,
     letterSpacing: -0.6,
-    textShadowColor: 'rgba(11, 12, 14, 0.55)',
+    textShadowColor: 'rgba(138, 11, 12, 0.55)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 6,
   },
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.xl,
     backgroundColor: COLORS.white,
     borderWidth: 1,
-    borderColor: 'rgba(11, 12, 14, 0.08)',
+    borderColor: 'rgba(138, 11, 12, 0.08)',
     ...SHADOWS.card,
     shadowOpacity: 0.06,
   },
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBook,
     fontSize: 11,
     lineHeight: 15,
-    color: 'rgba(11, 12, 14, 0.58)',
+    color: 'rgba(138, 11, 12, 0.58)',
     textAlign: 'center',
   },
   infoSection: {
@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     backgroundColor: COLORS.white,
     borderWidth: 1,
-    borderColor: 'rgba(11, 12, 14, 0.08)',
+    borderColor: 'rgba(138, 11, 12, 0.08)',
     ...SHADOWS.card,
     shadowOpacity: 0.05,
   },

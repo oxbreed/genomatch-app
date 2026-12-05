@@ -13,7 +13,7 @@ export default function StudioBanner({ doneCount, totalCount }: Props) {
   return (
     <View style={styles.wrap}>
       <LinearGradient
-        colors={['rgba(11, 12, 14, 0.82)', 'rgba(11, 12, 14, 0.82)', 'rgba(11, 12, 14, 0.82)']}
+        colors={['rgba(138, 11, 12, 0.82)', 'rgba(138, 11, 12, 0.82)', 'rgba(138, 11, 12, 0.82)']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.card}

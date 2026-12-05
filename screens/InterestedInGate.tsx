@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     borderTopWidth: 1,
     borderTopColor: GLASS.insetBorder,
-    backgroundColor: 'rgba(11, 12, 14, 0.92)',
+    backgroundColor: 'rgba(138, 11, 12, 0.92)',
   },
   error: {
     color: COLORS.error,

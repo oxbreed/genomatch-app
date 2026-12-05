@@ -1,11 +1,7 @@
 import { Platform } from 'react-native';
 
-/** Gap between tab pill and screen bottom (home indicator zone). */
-export const GENO_TAB_BAR_BOTTOM_MARGIN = Platform.select({
-  ios: 18,
-  android: 14,
-  default: 16,
-}) as number;
+/** Clears the home indicator. The v2 bar sits 34px above the screen bottom. */
+export const GENO_TAB_BAR_BOTTOM_MARGIN = 34;
 
 /** Visual height of the floating tab pill itself. */
 export const GENO_TAB_BAR_PILL_HEIGHT = Platform.select({

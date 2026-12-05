@@ -9,8 +9,16 @@ export const LOGO_RED_HOT = '#E85050';
 export const LOGO_GOLD = '#C99A4B';
 export const LOGO_GOLD_BRIGHT = '#F3DC95';
 export const LOGO_GOLD_DEEP = '#96651F';
-export const BRAND_BLACK = '#0B0C0E';
-export const BRAND_BLACK_SOFT = '#15171A';
+/**
+ * Former logo dark #0B0C0E. Black is removed. The nearest lighter brand
+ * colour main already used for dark fills is red deep.
+ */
+export const BRAND_BLACK = LOGO_RED_DEEP;
+/**
+ * Former near-black #15171A. Black is removed. The nearest lighter brand
+ * colour main already used for secondary fills and type is gold deep.
+ */
+export const BRAND_BLACK_SOFT = LOGO_GOLD_DEEP;
 export const METALLIC_SILVER = '#B8BCC4';
 export const METALLIC_CHROME = '#D4D8E0';
 export const CREAM = '#FAF8F5';
@@ -25,7 +33,7 @@ export const GOLD_DEEP = LOGO_GOLD_DEEP;
 export const GLOSSY_RED = LOGO_RED;
 export const GLOSSY_RED_DEEP = LOGO_RED_DEEP;
 export const GLOSSY_RED_HOT = LOGO_RED_HOT;
-export const INK = BRAND_BLACK;
+export const INK = LOGO_GOLD_DEEP;
 export const LINEN = CREAM;
 export const MINT = CREAM_TINT;
 
@@ -41,8 +49,10 @@ const RED_RGB = '198, 34, 34';
 const GOLD_RGB = '201, 154, 75';
 const SILVER_RGB = '184, 188, 196';
 const CHROME_RGB = '212, 216, 224';
-/** Logo dark. Never use rgb(0, 0, 0) for ink, shadows, or overlays. */
-const BRAND_BLACK_RGB = '11, 12, 14';
+/** Red deep, the dark brand fill that replaced black tints. */
+const RED_DEEP_RGB = '138, 11, 12';
+/** Gold deep, the text colour that replaced black type. */
+const GOLD_DEEP_RGB = '150, 101, 31';
 
 export function redAlpha(opacity: number): string {
   return `rgba(${RED_RGB}, ${opacity})`;
@@ -64,8 +74,17 @@ export function chromeAlpha(opacity: number): string {
   return `rgba(${CHROME_RGB}, ${opacity})`;
 }
 
+export function redDeepAlpha(opacity: number): string {
+  return `rgba(${RED_DEEP_RGB}, ${opacity})`;
+}
+
+export function goldDeepAlpha(opacity: number): string {
+  return `rgba(${GOLD_DEEP_RGB}, ${opacity})`;
+}
+
+/** @deprecated Name kept so existing imports compile. This is no longer black. */
 export function inkAlpha(opacity: number): string {
-  return `rgba(${BRAND_BLACK_RGB}, ${opacity})`;
+  return goldDeepAlpha(opacity);
 }
 
 /** Semantic color tokens — use these in UI code */
@@ -89,7 +108,7 @@ export const COLORS = {
   glossyRed: LOGO_RED,
   glossyRedDeep: LOGO_RED_DEEP,
   glossyRedHot: LOGO_RED_HOT,
-  ink: BRAND_BLACK,
+  ink: LOGO_GOLD_DEEP,
   linen: CREAM,
   mint: CREAM_TINT,
   white: WHITE,
@@ -110,22 +129,22 @@ export const COLORS = {
   // Default type is ink, because the signed-in app is cream paper. Anything
   // drawn on brand black or on a photo must ask for the onDark variants; the
   // default reading cream is how detail rows went invisible on cream cards.
-  text: BRAND_BLACK,
-  textMuted: inkAlpha(0.62),
-  textSubtle: inkAlpha(0.42),
+  text: LOGO_GOLD_DEEP,
+  textMuted: LOGO_GOLD_DEEP,
+  textSubtle: LOGO_GOLD_DEEP,
 
   /**
    * Secondary copy and section labels on paper. Metallic silver is a chrome
    * colour, not a text colour: at 1.8:1 on cream it reads as blank space.
    */
-  label: inkAlpha(0.68),
+  label: LOGO_GOLD_DEEP,
 
   textOnDark: CREAM,
   textOnInk: CREAM,
   textMutedOnDark: 'rgba(250, 248, 245, 0.72)',
   textSubtleOnDark: 'rgba(250, 248, 245, 0.45)',
 
-  border: inkAlpha(0.08),
+  border: silverAlpha(0.45),
   borderLight: 'rgba(184, 188, 196, 0.4)',
   borderOnDark: 'rgba(250, 248, 245, 0.12)',
 
@@ -133,8 +152,8 @@ export const COLORS = {
   chipSolid: BRAND_BLACK_SOFT,
   chipFill: 'rgba(240, 241, 243, 0.85)',
   cta: LOGO_GOLD,
-  overlay: inkAlpha(0.72),
-  overlayLight: inkAlpha(0.45),
+  overlay: redDeepAlpha(0.72),
+  overlayLight: redDeepAlpha(0.45),
 
   verified: LOGO_GOLD,
   error: '#A32D2D',
@@ -159,7 +178,7 @@ export const GLASS = {
     string,
   ],
 
-  darkTint: inkAlpha(0.44),
+  darkTint: redDeepAlpha(0.44),
   darkBorder: 'rgba(250, 248, 245, 0.22)',
   darkSheen: ['rgba(201, 154, 75, 0.38)', 'rgba(255, 255, 255, 0.12)', 'transparent'] as [
     string,
@@ -170,7 +189,7 @@ export const GLASS = {
   sheetTint: 'rgba(250, 248, 245, 0.58)',
   sheetBorder: 'rgba(201, 154, 75, 0.48)',
 
-  backdropDark: inkAlpha(0.28),
+  backdropDark: redDeepAlpha(0.28),
   backdropLight: 'rgba(250, 248, 245, 0.18)',
 
   topRule: ['transparent', 'rgba(201, 154, 75, 0.85)', 'transparent'] as [string, string, string],

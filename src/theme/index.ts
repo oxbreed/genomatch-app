@@ -17,6 +17,8 @@ export {
   ACCENT_GOLD_TEXT,
   redAlpha,
   inkAlpha,
+  redDeepAlpha,
+  goldDeepAlpha,
   goldAlpha,
   creamAlpha,
   silverAlpha,

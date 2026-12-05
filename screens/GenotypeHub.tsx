@@ -107,7 +107,7 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
         </View>
 
         <Pressable onPress={onFindPeople} style={styles.primary} accessibilityRole="button">
-          <Text style={styles.primaryText}>Find compatible people</Text>
+          <Text style={styles.primaryText}>Find people who fit your preferences</Text>
         </Pressable>
 
         <View style={styles.card}>
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     paddingTop: 54,
     paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.lg,
-    backgroundColor: COLORS.brandBlack,
+    backgroundColor: COLORS.cream,
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 18,
     letterSpacing: -0.3,
-    color: COLORS.cream,
+    color: COLORS.goldDeep,
   },
   kicker: {
     fontFamily: FONT_FAMILY.gothamMedium,
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     color: COLORS.ink,
   },
   genotypeCard: {
-    backgroundColor: COLORS.brandBlack,
+    backgroundColor: COLORS.cream,
     borderRadius: 16,
     padding: SPACING.xl,
     gap: SPACING.sm,
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.serif,
     fontSize: 64,
     lineHeight: 72,
-    color: COLORS.cream,
+    color: COLORS.goldDeep,
     letterSpacing: -1,
   },
   cardLabelOnDark: {
@@ -192,13 +192,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 0.8,
     textTransform: 'uppercase',
-    color: COLORS.textMutedOnDark,
+    color: COLORS.label,
   },
   bodyOnDark: {
     fontFamily: FONT_FAMILY.gothamBook,
     fontSize: 16,
     lineHeight: 22,
-    color: COLORS.cream,
+    color: COLORS.goldDeep,
   },
   card: {
     backgroundColor: COLORS.white,

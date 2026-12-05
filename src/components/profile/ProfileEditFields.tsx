@@ -1,6 +1,5 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { GenoHelixField } from '../../brand/graphics';
 import { FONT_FAMILY, COLORS } from '../../theme';
 import { PROFILE } from './profileTokens';
 
@@ -51,10 +50,6 @@ export default function ProfileEditFields({
 }: Props) {
   return (
     <View style={styles.wrap}>
-      <View style={styles.pattern} pointerEvents="none">
-        <GenoHelixField width={140} height={56} opacity={0.1} />
-      </View>
-
       {!hideHint && (showBio || showInterests) ? (
         <Text style={styles.hint}>Refine how matches see your bond profile</Text>
       ) : null}

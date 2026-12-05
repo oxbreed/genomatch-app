@@ -30,6 +30,14 @@ function kmBetween(lat1: number, lng1: number, lat2: number, lng2: number): numb
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/** City-to-city kilometres from the existing centroids. Not a street distance. */
+export function cityDistanceKm(fromCity: string | null | undefined, toCity: string | null | undefined): number | null {
+  const origin = resolveCityCentroid(fromCity);
+  const target = resolveCityCentroid(toCity);
+  if (!origin || !target) return null;
+  return Math.round(kmBetween(origin.approxLat, origin.approxLng, target.approxLat, target.approxLng));
+}
+
 export function sortCentresByCity(centres: TestingCentre[], viewerCity: string | null | undefined): TestingCentre[] {
   const origin = resolveCityCentroid(viewerCity);
   return [...centres].sort((a, b) => {

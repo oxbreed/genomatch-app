@@ -1,7 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { GenoHelixField } from '../../brand/graphics';
 import {
   EDUCATION_OPTIONS,
   HABIT_OPTIONS,
@@ -91,10 +90,6 @@ export default function ProfileDetailsFields({
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.pattern} pointerEvents="none">
-        <GenoHelixField width={140} height={56} opacity={0.1} />
-      </View>
-
       <View style={styles.fieldHeader}>
         <View style={styles.iconRing}>
           <Ionicons name="resize-outline" size={16} color={COLORS.gold} />

@@ -33,7 +33,6 @@ export default function AuthScreenShell({
   return (
     <View style={styles.root}>
       <View style={styles.patternTop} pointerEvents="none">
-        <GenoSignaturePattern width={320} height={160} opacity={0.2} />
       </View>
       <LinearGradient
         colors={['rgba(201, 154, 75, 0.12)', 'transparent']}

@@ -6,14 +6,21 @@ type Props = {
   width: number;
   height: number;
   opacity?: number;
+  /** When set, the two strands use these brand colours instead of the default strokes. */
+  gold?: string;
+  red?: string;
 };
 
 /**
  * GenoMatch signature helix field — dual strands, base-pair rungs, bond nodes.
  * Richer than GenoSignaturePattern; use for hero / empty / chrome layers.
  */
-export default function GenoHelixField({ width, height, opacity = 1 }: Props) {
+export default function GenoHelixField({ width, height, opacity = 1, gold, red }: Props) {
   const scale = width / 400;
+  const goldStroke = gold ?? GENO_VISUAL.helix.goldStroke;
+  const redStroke = red ?? GENO_VISUAL.helix.heroStroke;
+  const goldNode = gold ?? COLORS.gold;
+  const redNode = red ?? COLORS.verified;
   const nodeYs = [0.34, 0.5, 0.66];
   const nodeXs = [0.18, 0.32, 0.46, 0.6, 0.74, 0.88];
 
@@ -21,14 +28,14 @@ export default function GenoHelixField({ width, height, opacity = 1 }: Props) {
     <Svg width={width} height={height} viewBox="0 0 400 320" opacity={opacity}>
       <Path
         d="M24 160 C64 48, 104 272, 144 160 S224 48, 264 160 S344 272, 384 160"
-        stroke={GENO_VISUAL.helix.goldStroke}
+        stroke={goldStroke}
         strokeWidth={1.4 * scale}
         fill="none"
         strokeOpacity={0.42}
       />
       <Path
         d="M24 160 C64 272, 104 48, 144 160 S224 272, 264 48 S344 48, 384 160"
-        stroke={GENO_VISUAL.helix.heroStroke}
+        stroke={redStroke}
         strokeWidth={1.4 * scale}
         fill="none"
         strokeOpacity={0.3}
@@ -46,7 +53,7 @@ export default function GenoHelixField({ width, height, opacity = 1 }: Props) {
               y1={cy}
               x2={cx + 8}
               y2={cy}
-              stroke={isGold ? COLORS.gold : COLORS.verified}
+              stroke={isGold ? goldNode : redNode}
               strokeWidth={0.8}
               strokeOpacity={0.25}
             />
@@ -59,7 +66,7 @@ export default function GenoHelixField({ width, height, opacity = 1 }: Props) {
           cx={cx}
           cy={i % 2 === 0 ? 98 : 222}
           r={4}
-          fill={i % 2 === 0 ? COLORS.gold : COLORS.verified}
+          fill={i % 2 === 0 ? goldNode : redNode}
           fillOpacity={0.5}
         />
       ))}

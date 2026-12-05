@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: 'rgba(11, 12, 14, 0.04)',
+    backgroundColor: 'rgba(138, 11, 12, 0.04)',
     borderWidth: 1,
-    borderColor: 'rgba(11, 12, 14, 0.12)',
+    borderColor: 'rgba(138, 11, 12, 0.12)',
   },
   chipCompact: {
     paddingHorizontal: 8,
