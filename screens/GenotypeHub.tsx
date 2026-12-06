@@ -7,7 +7,7 @@ import { GENOTYPE_EDUCATION_CARDS } from '../src/content/genotypeEducation';
 import { fetchGenotypeHubStats } from '../src/lib/hubStats';
 import { GENOTYPE_IDS, preferredGenotypesForEditor } from '../src/lib/genotypePreferences';
 import PaleGoldSurface from '../src/components/PaleGoldSurface';
-import { getCurrentProfile } from '../src/lib/profiles';
+import { fetchPreferredGenotypes, getCurrentProfile } from '../src/lib/profiles';
 import { FONT_FAMILY, COLORS, SPACING } from '../src/theme';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
@@ -24,7 +24,6 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
   const [preferences, setPreferences] = useState<string[] | null>(null);
   const [declared, setDeclared] = useState(false);
   const [matchCount, setMatchCount] = useState<number | null>(null);
-  const [countError, setCountError] = useState('');
   const [educationId, setEducationId] = useState<string | null>(null);
   const [showCentres, setShowCentres] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -38,22 +37,19 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
         const profile = await getCurrentProfile();
         if (cancelled) return;
         setGenotype(profile?.genotype ?? null);
-        setPreferences(profile?.preferred_genotypes ?? null);
         setDeclared(profile?.genotype_verified === true);
+        const prefs = await fetchPreferredGenotypes();
+        if (!cancelled) setPreferences(prefs.available ? prefs.value : null);
       } catch {
         if (!cancelled) setGenotype(null);
       }
       try {
         const stats = await fetchGenotypeHubStats();
         if (!cancelled) {
-          setMatchCount(stats.matchCount);
-          setCountError('');
+          setMatchCount(stats?.matchCount ?? null);
         }
       } catch {
-        if (!cancelled) {
-          setMatchCount(null);
-          setCountError('The preference count is unavailable until the database update is applied.');
-        }
+        if (!cancelled) setMatchCount(null);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -71,10 +67,7 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
   }
 
   const chosen = new Set(preferredGenotypesForEditor(preferences));
-  const countLine =
-    matchCount != null
-      ? `${matchCount} people nearby`
-      : countError || (loading ? 'Counting people nearby' : 'People nearby');
+  const countLine = matchCount != null ? `${matchCount} people nearby` : loading ? 'Counting people nearby' : '';
 
   return (
     <View style={styles.root}>
@@ -118,7 +111,7 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
             style={styles.primaryFill}
           >
             <Text style={styles.primaryText}>Find people who fit your preferences</Text>
-            <Text style={styles.primarySub}>{countLine}</Text>
+            {countLine ? <Text style={styles.primarySub}>{countLine}</Text> : null}
           </LinearGradient>
         </Pressable>
 

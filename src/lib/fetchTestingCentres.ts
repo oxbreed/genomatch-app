@@ -1,3 +1,4 @@
+import { isSchemaFeatureUnavailable } from './schemaFeature';
 import { supabase } from './supabase';
 import { isCentreFresh, type TestingCentre } from './testingCentres';
 
@@ -11,7 +12,10 @@ export async function fetchTestingCentres(): Promise<TestingCentre[]> {
     .eq('status', 'active')
     .order('name', { ascending: true });
 
-  if (error) throw error;
+  if (error) {
+    if (isSchemaFeatureUnavailable(error)) return [];
+    throw error;
+  }
 
   return ((data ?? []) as TestingCentre[])
     .filter((row) => isCentreFresh(row.last_verified_at));

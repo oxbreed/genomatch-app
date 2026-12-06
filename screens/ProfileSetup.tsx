@@ -18,7 +18,7 @@ import { GenoPremiumChrome, GenoGlassSurface } from '../src/brand/graphics';
 import GenoFormCard from '../src/components/shell/GenoFormCard';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
 import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
-import { GENOTYPE_IDS, preferredGenotypesForStorage } from '../src/lib/genotypePreferences';
+import { GENOTYPE_IDS } from '../src/lib/genotypePreferences';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
 import { Ionicons } from '@expo/vector-icons';
@@ -53,7 +53,7 @@ import {
   type DeviceLocation,
 } from '../src/lib/location';
 import { pickAndUploadProfilePhoto } from '../src/lib/photoUpload';
-import { getCurrentProfile } from '../src/lib/profiles';
+import { getCurrentProfile, savePreferredGenotypes } from '../src/lib/profiles';
 import { supabase } from '../src/lib/supabase';
 import {
   ageFromDateOfBirth,
@@ -292,7 +292,6 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
         gender,
         interests,
         relationship_goal: relationshipGoal,
-        preferred_genotypes: preferredGenotypesForStorage(preferredGenotypes),
         onboarding_completed: true,
         ...(avatarUrl ? { avatar_url: avatarUrl } : {}),
       };
@@ -324,6 +323,8 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
       if (!saveResult.data?.onboarding_completed) {
         throw new Error('Profile saved but onboarding flag was not set. Please try again.');
       }
+
+      await savePreferredGenotypes(preferredGenotypes);
 
       const locationToSave =
         deviceLocation ??

@@ -11,12 +11,13 @@ import { sanitizeText } from './validation';
 import type { DiscoveryInterest } from './discoveryInterest';
 import { orderDiscoveryInterests } from './discoveryInterest';
 import { preferredGenotypesForStorage } from './genotypePreferences';
+import { isSchemaFeatureUnavailable } from './schemaFeature';
 
 const CORE_PROFILE_FIELDS =
   'id, email, genotype, display_name, avatar_url, photos, bio, date_of_birth, city, country, gender, interests, relationship_goal, onboarding_completed, verification_status, genotype_verified, created_at, updated_at';
 
 const EXTENDED_PROFILE_FIELDS =
-  'height_cm, religion, drinking_status, smoking_status, education_status, last_active_at, city_updated_at, interested_in, preferred_genotypes';
+  'height_cm, religion, drinking_status, smoking_status, education_status, last_active_at, city_updated_at, interested_in';
 
 const PROFILE_FIELDS = `${CORE_PROFILE_FIELDS}, ${EXTENDED_PROFILE_FIELDS}`;
 
@@ -32,25 +33,11 @@ export const PUBLIC_PROFILE_FIELDS = `${CORE_PUBLIC_PROFILE_FIELDS}, ${EXTENDED_
 export { resolveProfilePhotos };
 
 function isMissingColumnError(error: PostgrestError | null): boolean {
-  if (!error) return false;
-  const msg = error.message.toLowerCase();
-  return (
-    error.code === '42703' ||
-    error.code === 'PGRST204' ||
-    msg.includes('does not exist') ||
-    msg.includes('could not find') ||
-    msg.includes('column')
-  );
+  return isSchemaFeatureUnavailable(error);
 }
 
 function isMissingRpcError(error: PostgrestError | null): boolean {
-  if (!error) return false;
-  const msg = error.message.toLowerCase();
-  return (
-    error.code === 'PGRST202' ||
-    error.code === '42883' ||
-    msg.includes('function') && msg.includes('does not exist')
-  );
+  return isSchemaFeatureUnavailable(error);
 }
 
 export async function fetchDistanceBandsForProfiles(
@@ -316,12 +303,39 @@ export type DiscoveryDeckStats = {
   blocked: number;
 };
 
-export async function savePreferredGenotypes(selected: Genotype[]): Promise<void> {
+export type PreferredGenotypesResult =
+  | { available: false }
+  | { available: true; value: Genotype[] | null };
+
+/** Isolated read. A database without the 1.1 column returns available: false. */
+export async function fetchPreferredGenotypes(): Promise<PreferredGenotypesResult> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { available: false };
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('preferred_genotypes')
+    .eq('id', userId)
+    .maybeSingle();
+
+  if (error) {
+    if (isSchemaFeatureUnavailable(error)) return { available: false };
+    throw error;
+  }
+
+  const value = (data as { preferred_genotypes?: Genotype[] | null } | null)?.preferred_genotypes ?? null;
+  return { available: true, value };
+}
+
+/** Isolated write. Returns false when the column is not on this database. */
+export async function savePreferredGenotypes(selected: Genotype[]): Promise<boolean> {
   const userId = await getCurrentUserId();
   if (!userId) throw new Error('Not signed in');
   const preferred_genotypes = preferredGenotypesForStorage(selected);
   const { error } = await supabase.from('profiles').update({ preferred_genotypes }).eq('id', userId);
-  if (error) throw error;
+  if (!error) return true;
+  if (isSchemaFeatureUnavailable(error)) return false;
+  throw error;
 }
 
 export type DiscoveryQuery = {
@@ -379,14 +393,22 @@ export async function fetchDiscoveryProfiles(query: DiscoveryQuery = {}): Promis
 
   const blockedSet = await getBlockedUserIds(userId);
 
-  const rpcResult = await supabase.rpc('discovery_profiles_for_viewer', {
-    max_rows: query.maxRows ?? 100,
+  const maxRows = query.maxRows ?? 100;
+  let rpcResult = await supabase.rpc('discovery_profiles_for_viewer', {
+    max_rows: maxRows,
     p_genotypes: query.genotypes && query.genotypes.length > 0 ? query.genotypes : null,
     p_verified_only: query.verifiedOnly ?? false,
     p_offset: query.offset ?? 0,
   });
 
+  if (rpcResult.error && isSchemaFeatureUnavailable(rpcResult.error)) {
+    rpcResult = await supabase.rpc('discovery_profiles_for_viewer', { max_rows: maxRows });
+  }
+
   if (rpcResult.error) {
+    if (isSchemaFeatureUnavailable(rpcResult.error)) {
+      return { profiles: [], viewerGenotype, deckStats: null };
+    }
     throw rpcResult.error;
   }
 

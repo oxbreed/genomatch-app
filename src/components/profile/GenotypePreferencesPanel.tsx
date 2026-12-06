@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 import GenotypePreferencePicker from '../auth/GenotypePreferencePicker';
 import { FONT_FAMILY, COLORS, SPACING } from '../../theme';
-import { getCurrentProfile, savePreferredGenotypes } from '../../lib/profiles';
+import { fetchPreferredGenotypes, savePreferredGenotypes } from '../../lib/profiles';
 import { preferredGenotypesForEditor } from '../../lib/genotypePreferences';
 import type { Genotype } from '../../types/database';
 
@@ -14,12 +14,19 @@ export default function GenotypePreferencesPanel({ onGetTested }: Props) {
   const [selected, setSelected] = useState<Genotype[]>([]);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    void getCurrentProfile().then((row) => {
-      setSelected(preferredGenotypesForEditor(row?.preferred_genotypes));
+    void fetchPreferredGenotypes().then((result) => {
+      if (!result.available) {
+        setHidden(true);
+        return;
+      }
+      setSelected(preferredGenotypesForEditor(result.value));
     });
   }, []);
+
+  if (hidden) return null;
 
   return (
     <>
@@ -31,7 +38,13 @@ export default function GenotypePreferencesPanel({ onGetTested }: Props) {
           setSaving(true);
           setMessage('');
           void savePreferredGenotypes(selected)
-            .then(() => setMessage('Saved. Discover uses this on the server.'))
+            .then((saved) => {
+              if (!saved) {
+                setHidden(true);
+                return;
+              }
+              setMessage('Saved. Discover uses this on the server.');
+            })
             .catch((err: unknown) => setMessage(err instanceof Error ? err.message : 'Could not save'))
             .finally(() => setSaving(false));
         }}
