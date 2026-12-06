@@ -22,7 +22,6 @@ import {
 } from '../src/lib/discoveryInterest';
 import { saveInterestedIn, savePreferredGenotypes } from '../src/lib/profiles';
 import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
-import { GENOTYPE_IDS } from '../src/lib/genotypePreferences';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
@@ -33,7 +32,7 @@ type Props = {
 
 export default function InterestedInGate({ onComplete }: Props) {
   const [interestedIn, setInterestedIn] = useState<DiscoveryInterest[]>([]);
-  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([...GENOTYPE_IDS]);
+  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([]);
   const [showEducation, setShowEducation] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);

@@ -18,7 +18,6 @@ import { GenoPremiumChrome, GenoGlassSurface } from '../src/brand/graphics';
 import GenoFormCard from '../src/components/shell/GenoFormCard';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
 import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
-import { GENOTYPE_IDS } from '../src/lib/genotypePreferences';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
 import { Ionicons } from '@expo/vector-icons';
@@ -105,7 +104,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
   const [bio, setBio] = useState('');
   const [interests, setInterests] = useState<string[]>([]);
   const [relationshipGoal, setRelationshipGoal] = useState('');
-  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([...GENOTYPE_IDS]);
+  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([]);
   const [showEducation, setShowEducation] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [avatarGradient, setAvatarGradient] = useState<[string, string]>([COLORS.brandBlack, COLORS.gold]);
@@ -237,9 +236,6 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
     }
     if (step === 2) {
       if (!relationshipGoal) return 'Please select your relationship goal.';
-    }
-    if (step === 3 && preferredGenotypes.length === 0) {
-      return 'Choose at least one genotype you would like to meet.';
     }
     return null;
   };

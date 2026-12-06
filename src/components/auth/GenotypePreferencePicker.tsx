@@ -1,6 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { GenoMirrorRedFill } from '../../brand/graphics';
 import { FONT_FAMILY, COLORS, SPACING } from '../../theme';
-import { GENOTYPE_IDS, togglePreferredGenotype } from '../../lib/genotypePreferences';
+import {
+  GENOTYPE_IDS,
+  togglePreferredGenotype,
+  withOpenToAllGenotypes,
+} from '../../lib/genotypePreferences';
 import type { Genotype } from '../../types/database';
 
 type Props = {
@@ -9,33 +15,67 @@ type Props = {
   onGetTested?: () => void;
 };
 
+function PreferenceChip({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
+  const content = (
+    <View style={styles.chipInner}>
+      {active ? <Ionicons name="checkmark" size={16} color={COLORS.white} /> : null}
+      <Text style={active ? styles.chipTextOn : styles.chipText}>{label}</Text>
+    </View>
+  );
+
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={8}
+      style={styles.hit}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      accessibilityLabel={label}
+    >
+      {active ? (
+        <GenoMirrorRedFill style={styles.chipOn}>{content}</GenoMirrorRedFill>
+      ) : (
+        <View style={styles.chipOff}>{content}</View>
+      )}
+    </Pressable>
+  );
+}
+
 export default function GenotypePreferencePicker({ selected, onChange, onGetTested }: Props) {
+  const openToAll = selected.length === GENOTYPE_IDS.length;
+
   return (
     <View style={styles.wrap}>
       <Text style={styles.lead}>Which genotypes would you like to meet?</Text>
       <Text style={styles.note}>
         This is your choice. GenoMatch does not recommend a genotype or tell you who to avoid.
-        Leave them all selected to meet any genotype.
+        Nothing selected, and Open to all genotypes, both meet every letter.
       </Text>
       <View style={styles.row}>
-        {GENOTYPE_IDS.map((id) => {
-          const active = selected.includes(id);
-          return (
-            <Pressable
-              key={id}
-              onPress={() => onChange(togglePreferredGenotype(selected, id))}
-              style={[styles.chip, active && styles.chipOn]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={`Genotype ${id}`}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextOn]}>{id}</Text>
-            </Pressable>
-          );
-        })}
+        <PreferenceChip
+          label="Open to all genotypes"
+          active={openToAll}
+          onPress={() => onChange(withOpenToAllGenotypes(selected))}
+        />
+        {GENOTYPE_IDS.map((id) => (
+          <PreferenceChip
+            key={id}
+            label={id}
+            active={selected.includes(id)}
+            onPress={() => onChange(togglePreferredGenotype(selected, id))}
+          />
+        ))}
       </View>
       {onGetTested ? (
-        <Pressable onPress={onGetTested} accessibilityRole="link">
+        <Pressable onPress={onGetTested} accessibilityRole="link" hitSlop={8}>
           <Text style={styles.link}>Not sure of my genotype? Get tested →</Text>
         </Pressable>
       ) : null}
@@ -52,41 +92,54 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 28,
     letterSpacing: -0.4,
-    color: COLORS.ink,
+    color: COLORS.text,
   },
   note: {
     fontFamily: FONT_FAMILY.gothamBook,
     fontSize: 15,
     lineHeight: 22,
-    color: COLORS.label,
+    color: COLORS.textMuted,
   },
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.sm,
   },
-  chip: {
-    minWidth: 56,
+  hit: {
+    minHeight: 44,
+  },
+  chipInner: {
+    minHeight: 44,
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
   chipOn: {
-    backgroundColor: COLORS.blackSoft,
-    borderColor: COLORS.blackSoft,
+    borderRadius: 22,
+    overflow: 'hidden',
+  },
+  chipOff: {
+    minHeight: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.white,
   },
   chipText: {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 15,
-    letterSpacing: 0.6,
-    color: COLORS.ink,
+    letterSpacing: 0.4,
+    color: COLORS.text,
     textAlign: 'center',
   },
   chipTextOn: {
-    color: COLORS.cream,
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 15,
+    letterSpacing: 0.4,
+    color: COLORS.white,
+    textAlign: 'center',
   },
   link: {
     fontFamily: FONT_FAMILY.gothamMedium,

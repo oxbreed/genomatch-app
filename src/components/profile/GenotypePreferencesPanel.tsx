@@ -33,7 +33,7 @@ export default function GenotypePreferencesPanel({ onGetTested }: Props) {
       <GenotypePreferencePicker selected={selected} onChange={setSelected} onGetTested={onGetTested} />
       <Pressable
         style={styles.save}
-        disabled={saving || selected.length === 0}
+        disabled={saving}
         onPress={() => {
           setSaving(true);
           setMessage('');

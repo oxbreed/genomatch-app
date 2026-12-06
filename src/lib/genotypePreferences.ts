@@ -1,4 +1,5 @@
 import type { Genotype } from '../types/database';
+import { isSchemaFeatureUnavailable } from './schemaFeature';
 
 export const GENOTYPE_IDS: Genotype[] = ['AA', 'AS', 'SS', 'AC', 'SC'];
 
@@ -16,13 +17,36 @@ export function togglePreferredGenotype(current: readonly Genotype[], id: Genoty
   return GENOTYPE_IDS.filter((item) => item === id || current.includes(item));
 }
 
-/** All five letters are stored as null, which the discovery filter treats as every genotype. */
+/** Selects every letter, which is stored as null. Tapping it again clears the list. */
+export function withOpenToAllGenotypes(current: readonly Genotype[]): Genotype[] {
+  return current.length === GENOTYPE_IDS.length ? [] : [...GENOTYPE_IDS];
+}
+
+type GenotypeWrite = {
+  error: { code?: string | null; message?: string | null } | null;
+};
+
+/**
+ * Onboarding save for preferred_genotypes.
+ * A missing column (42703 / PGRST204) does not throw, so setup can finish
+ * on a database that does not have the 1.1 migration yet.
+ */
+export async function applyPreferredGenotypeWrite(
+  selected: readonly Genotype[],
+  write: (stored: Genotype[] | null) => Promise<GenotypeWrite>
+): Promise<boolean> {
+  const stored = preferredGenotypesForStorage(selected);
+  const { error } = await write(stored);
+  if (!error) return true;
+  if (isSchemaFeatureUnavailable(error)) return false;
+  throw new Error(error.message ?? 'Could not save your genotype preference.');
+}
+
+/** Empty and all five are stored as null: no genotype filter, so Discover shows everyone. */
 export function preferredGenotypesForStorage(selected: readonly Genotype[]): Genotype[] | null {
-  if (selected.length === 0) {
-    throw new Error('Choose at least one genotype you would like to meet.');
-  }
   const ordered = GENOTYPE_IDS.filter((id) => selected.includes(id));
-  return ordered.length === GENOTYPE_IDS.length ? null : ordered;
+  if (ordered.length === 0 || ordered.length === GENOTYPE_IDS.length) return null;
+  return ordered;
 }
 
 export function formatPreferredGenotypes(stored: readonly string[] | null | undefined): string {
