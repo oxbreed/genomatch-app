@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { LOGO_GOLD, TYPOGRAPHY, creamAlpha } from '../../theme';
+import { COLORS, LOGO_GOLD, TYPOGRAPHY } from '../../theme';
 
 type Props = {
   total: number;
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.caption,
     fontSize: 12,
     letterSpacing: 0.6,
-    color: creamAlpha(0.5),
+    color: COLORS.textMuted,
     textTransform: 'uppercase',
   },
   row: {
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   },
   pillIdle: {
     width: 8,
-    backgroundColor: creamAlpha(0.18),
+    backgroundColor: COLORS.metallicSilver,
   },
   pillActive: {
     width: 24,

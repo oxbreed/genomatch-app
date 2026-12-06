@@ -4,7 +4,9 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import GenoMatchLogo from '../src/components/GenoMatchLogo';
-import { COLORS } from '../src/theme';
+import PaleGoldSurface from '../src/components/PaleGoldSurface';
+import { GenoMirrorRedFill } from '../src/brand/graphics';
+import { COLORS, FONT_FAMILY } from '../src/theme';
 
 type IonName = ComponentProps<typeof Ionicons>['name'];
 
@@ -33,20 +35,22 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={styles.logoWrap}>
         <GenoMatchLogo size={72} />
       </View>
-      <View style={styles.iconCard}>
-        <Ionicons name={slide.icon} size={36} color={COLORS.gold} />
-      </View>
+      <PaleGoldSurface style={styles.iconCard}>
+        <Ionicons name={slide.icon} size={36} color={COLORS.logoRed} />
+      </PaleGoldSurface>
       <Text style={styles.title}>{slide.title}</Text>
       <Text style={styles.body}>{slide.body}</Text>
       <Pressable
         style={styles.cta}
         onPress={() => (isLast ? onFinish() : setIndex((i) => i + 1))}
       >
-        <Text style={styles.ctaText}>{isLast ? 'Get Started' : 'Continue'}</Text>
+        <GenoMirrorRedFill style={styles.ctaFill}>
+          <Text style={styles.ctaText}>{isLast ? 'Get Started' : 'Continue'}</Text>
+        </GenoMirrorRedFill>
       </Pressable>
     </View>
   );
@@ -55,7 +59,7 @@ export default function Onboarding({ onFinish }: { onFinish: () => void }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.hero,
+    backgroundColor: COLORS.cream,
     paddingHorizontal: 24,
     paddingTop: 80,
     paddingBottom: 40,
@@ -68,36 +72,38 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
   },
   title: {
+    fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 32,
-    fontWeight: '600',
-    color: COLORS.ivory,
+    color: COLORS.text,
     letterSpacing: -0.6,
     marginBottom: 12,
   },
   body: {
+    fontFamily: FONT_FAMILY.gothamBook,
     fontSize: 16,
-    fontWeight: '400',
     lineHeight: 24,
-    color: 'rgba(250, 250, 247, 0.78)',
+    color: COLORS.textMuted,
     marginBottom: 32,
   },
   cta: {
     marginTop: 'auto',
     height: 56,
     borderRadius: 16,
-    backgroundColor: COLORS.gold,
+    overflow: 'hidden',
+  },
+  ctaFill: {
+    height: 56,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ctaText: {
+    fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 17,
-    fontWeight: '700',
-    color: COLORS.hero,
+    color: COLORS.white,
   },
 });
