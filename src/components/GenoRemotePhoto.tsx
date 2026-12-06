@@ -51,7 +51,7 @@ export default function GenoRemotePhoto({
     <View style={[styles.wrap, style]}>
       {!loaded ? (
         <LinearGradient
-          colors={[COLORS.ink, COLORS.hero, '#20222A']}
+          colors={[COLORS.brandBlack, COLORS.blackSoft, COLORS.hero]}
           style={StyleSheet.absoluteFill}
         />
       ) : null}

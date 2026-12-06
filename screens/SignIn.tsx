@@ -168,8 +168,8 @@ export default function SignIn({
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <GenoPremiumChrome variant="ink" />
-      <StatusBar style="light" />
+      <GenoPremiumChrome variant="linen" />
+      <StatusBar style="dark" />
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
@@ -277,14 +277,14 @@ export default function SignIn({
                   disabled={loading}
                 >
                   <LinearGradient
-                    colors={[COLORS.gold, '#F3DC95', '#96651F']}
+                    colors={[COLORS.glossyRedHot, COLORS.logoRed, COLORS.logoRed]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.submitGradient}
                   >
                     {loading ? (
                       <View style={styles.submitContent}>
-                        <ActivityIndicator color={COLORS.ink} size="small" />
+                        <ActivityIndicator color={COLORS.white} size="small" />
                         <Text style={styles.submitText}>Signing in…</Text>
                       </View>
                     ) : (
@@ -306,14 +306,14 @@ export default function SignIn({
                   style={styles.legalLink}
                   onPress={() => setLegalDoc('terms')}
                 >
-                  Terms of Service
+                  Terms of Service →
                 </Text>
                 {' '}and{' '}
                 <Text
                   style={styles.legalLink}
                   onPress={() => setLegalDoc('privacy')}
                 >
-                  Privacy Policy
+                  Privacy Policy →
                 </Text>
               </Text>
         </AuthFormCard>
@@ -325,7 +325,7 @@ export default function SignIn({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.cream,
   },
   scroll: {
     paddingHorizontal: 20,
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   brandChipText: {
-    color: '#8C6A00',
+    color: COLORS.text,
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 10,
     letterSpacing: 1.6,
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.textOnDark,
+    color: COLORS.text,
     fontSize: 32,
     lineHeight: 38,
     letterSpacing: -0.8,
@@ -397,14 +397,14 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.textMutedOnDark,
+    color: COLORS.textMuted,
     fontSize: 15,
     lineHeight: 24,
     maxWidth: '96%',
   },
   label: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
+    color: COLORS.text,
     fontSize: 14,
     marginBottom: 8,
     marginTop: 14,
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
   },
   togglePassText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
+    color: COLORS.logoRed,
     fontSize: 13,
     marginBottom: 8,
     opacity: 0.8,
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: '#8C6A00',
+    color: COLORS.logoRed,
     fontSize: 13,
     letterSpacing: 0.1,
   },
@@ -477,7 +477,7 @@ const styles = StyleSheet.create({
   trustText: {
     flex: 1,
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.hero,
+    color: COLORS.text,
     fontSize: 12,
     lineHeight: 18,
   },
@@ -511,7 +511,7 @@ const styles = StyleSheet.create({
   },
   submitText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.ink,
+    color: COLORS.white,
     fontSize: 17,
     letterSpacing: 0.1,
   },
@@ -521,24 +521,23 @@ const styles = StyleSheet.create({
   },
   createText: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: 'rgba(198, 34, 34, 0.65)',
+    color: COLORS.textMuted,
     fontSize: 14,
   },
   createBold: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
+    color: COLORS.logoRed,
   },
   legalText: {
     textAlign: 'center',
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: 'rgba(198, 34, 34, 0.55)',
+    color: COLORS.textMuted,
     fontSize: 12,
     lineHeight: 18,
     paddingBottom: 4,
   },
   legalLink: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
-    textDecorationLine: 'underline',
+    color: COLORS.logoRed,
   },
 });

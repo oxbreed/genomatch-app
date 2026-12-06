@@ -15,14 +15,12 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import {
-  BRAND_BLACK,
   COLORS,
   LOGO_RED,
-  LOGO_RED_BRIGHT,
   MOTION,
   TYPOGRAPHY,
-  creamAlpha,
 } from '../../theme';
+import { GenoMirrorRedFill } from '../../brand/graphics';
 import GenoOnboardingAgeGate from './GenoOnboardingAgeGate';
 import GenoOnboardingProgress from './GenoOnboardingProgress';
 import GenoOnboardingSlidePage from './GenoOnboardingSlidePage';
@@ -140,7 +138,7 @@ export default function GenoOnboardingFlow({
 
   return (
     <Animated.View style={[styles.root, { opacity: enterOpacity }]}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <GenoPremiumOnboardingBackdrop />
 
       {/* ── Header ── */}
@@ -224,12 +222,14 @@ export default function GenoOnboardingFlow({
               accessibilityRole="button"
               style={[styles.cta, !ctaReady && styles.ctaMuted]}
             >
-              <View style={styles.ctaInner}>
-                <Text style={styles.ctaText}>{ctaLabel}</Text>
-                {!isLast ? (
-                  <Ionicons name="arrow-forward" size={17} color={COLORS.white} />
-                ) : null}
-              </View>
+              <GenoMirrorRedFill style={styles.ctaFill}>
+                <View style={styles.ctaInner}>
+                  <Text style={styles.ctaText}>{ctaLabel}</Text>
+                  {!isLast ? (
+                    <Ionicons name="arrow-forward" size={17} color={COLORS.white} />
+                  ) : null}
+                </View>
+              </GenoMirrorRedFill>
             </Pressable>
           </Animated.View>
 
@@ -249,7 +249,7 @@ export default function GenoOnboardingFlow({
             accessibilityRole="link"
             accessibilityLabel="Open Privacy Policy"
           >
-            <Text style={styles.privacyLink}>Privacy Policy</Text>
+            <Text style={styles.privacyLink}>Privacy Policy →</Text>
           </Pressable>
         </View>
       </View>
@@ -260,7 +260,7 @@ export default function GenoOnboardingFlow({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: BRAND_BLACK,
+    backgroundColor: COLORS.cream,
   },
   header: {
     flexDirection: 'row',
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   skip: {
     ...TYPOGRAPHY.bodyStrong,
     fontSize: 14,
-    color: creamAlpha(0.55),
+    color: COLORS.textMuted,
   },
   pager: {
     flex: 1,
@@ -286,8 +286,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: creamAlpha(0.08),
-    backgroundColor: BRAND_BLACK,
+    borderTopColor: 'rgba(201, 154, 75, 0.45)',
+    backgroundColor: COLORS.cream,
   },
   footerInner: {
     paddingHorizontal: ONBOARDING_H_PAD,
@@ -311,7 +311,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 24,
     borderRadius: 12,
-    backgroundColor: LOGO_RED,
+    overflow: 'hidden',
+  },
+  ctaFill: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   ctaMuted: {
     opacity: 0.45,
@@ -324,6 +330,7 @@ const styles = StyleSheet.create({
   ctaText: {
     ...TYPOGRAPHY.cta,
     fontSize: 16,
+    color: COLORS.white,
   },
   signInRow: {
     flexDirection: 'row',
@@ -334,25 +341,24 @@ const styles = StyleSheet.create({
   signInText: {
     ...TYPOGRAPHY.body,
     fontSize: 14,
-    color: creamAlpha(0.55),
+    color: COLORS.textMuted,
   },
   signInLink: {
     ...TYPOGRAPHY.bodyStrong,
     fontSize: 14,
-    color: LOGO_RED_BRIGHT,
+    color: LOGO_RED,
   },
   disclaimer: {
     ...TYPOGRAPHY.body,
-    fontSize: 11,
-    lineHeight: 16,
-    color: creamAlpha(0.5),
+    fontSize: 12,
+    lineHeight: 18,
+    color: COLORS.textMuted,
     textAlign: 'center',
     paddingHorizontal: 8,
   },
   privacyLink: {
     ...TYPOGRAPHY.bodyStrong,
     fontSize: 12,
-    color: creamAlpha(0.85),
-    textDecorationLine: 'underline',
+    color: COLORS.logoRed,
   },
 });

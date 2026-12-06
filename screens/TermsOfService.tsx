@@ -33,7 +33,7 @@ const SECTIONS = [
   {
     title: 'Content licence',
     body:
-      'You grant Genomatch Ltd Nigeria a licence to host and display your content as needed to operate the service. We may remove content that is illegal, harmful, or against our guidelines. Do not post photos of other people without permission, or any sexual content involving minors.',
+      'You grant Olusegun Ayodele Adedoyin a licence to host and display your content as needed to operate the service. We may remove content that is illegal, harmful, or against our guidelines. Do not post photos of other people without permission, or any sexual content involving minors.',
   },
   {
     title: 'Safety',

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
-import { BRAND_BLACK, LOGO_GOLD, MOTION } from '../../theme';
+import { StatusBar } from 'expo-status-bar';
+import { COLORS, LOGO_RED, MOTION } from '../../theme';
 import {
   ONBOARDING_LOGO_HEIGHT,
   ONBOARDING_LOGO_WIDTH,
@@ -80,6 +81,7 @@ export default function GenoSplashScreen({ hold = false, bootstrapping, onFinish
 
   return (
     <View style={styles.root}>
+      <StatusBar style="dark" />
       <Animated.View style={[styles.layer, { opacity, transform: [{ scale }] }]}>
         <Image
           source={RIBBON_POSTER}
@@ -94,7 +96,7 @@ export default function GenoSplashScreen({ hold = false, bootstrapping, onFinish
         />
 
         {bootstrapping ? (
-          <ActivityIndicator style={styles.spinner} size="small" color={LOGO_GOLD} />
+          <ActivityIndicator style={styles.spinner} size="small" color={LOGO_RED} />
         ) : null}
       </Animated.View>
     </View>
@@ -104,7 +106,7 @@ export default function GenoSplashScreen({ hold = false, bootstrapping, onFinish
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: BRAND_BLACK,
+    backgroundColor: COLORS.cream,
   },
   layer: {
     flex: 1,

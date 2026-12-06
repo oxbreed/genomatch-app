@@ -7,7 +7,7 @@ import {
 
 export type LegalSection = { title: string; body: string };
 
-export const LEGAL_UPDATED = 'November 2026';
+export const LEGAL_UPDATED = 'December 2026';
 
 export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
   {
@@ -17,7 +17,7 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
   {
     title: 'Data We Collect',
     body:
-      'We collect the account and profile information you provide: name, email address, date of birth, gender, interests, relationship goals, messages with matches, and the genotype you enter (AA, AS, SS, AC, or SC). Genotype is sensitive, health-adjacent information. We also collect profile photos; an identity-review selfie (used to check that you are a real person and not shown as your public profile photo); approximate location (the city you choose, and if you allow it, a coarse device location used to set that city and nearby matching — we store rounded coordinates, not a precise live trail); and a push-notification token if you grant notification permission. The camera is used only when you take a live selfie for photo or identity review. We also collect technical data needed to operate the app securely.',
+      'We collect the account and profile information you provide: name, email address, date of birth, gender, who you want to meet, religion, height, education, drinking, smoking, interests, relationship goals, messages with matches, and the genotype you enter (AA, AS, SS, AC, or SC). Genotype is sensitive information you type yourself. We also collect profile photos and an identity-review selfie (used to check that you are a real person and not shown as your public profile photo). If you allow location, the app reads precise device coordinates to set your city. The server keeps that city and rounded coordinates for nearby matching, not a live trail. We store a push-notification token if you grant notification permission. The camera is used only when you take a live selfie for photo or identity review.',
   },
   {
     title: 'How We Use Your Data',

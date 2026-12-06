@@ -172,7 +172,7 @@ export default function ReportBlockSheet({
               </View>
               <Text style={styles.successText}>{successMessage}</Text>
               <Pressable style={styles.doneBtnWrap} onPress={handleDone}>
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.doneBtn}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.doneBtn}>
                   <Text style={styles.doneBtnText}>Done</Text>
                 </LinearGradient>
               </Pressable>
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(11, 12, 14, 0.2)',
+    backgroundColor: 'rgba(138, 11, 12, 0.2)',
     marginBottom: 16,
   },
   sheetTitle: {

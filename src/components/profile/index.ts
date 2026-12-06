@@ -15,3 +15,4 @@ export { default as ProfileStudioCTA } from './ProfileStudioCTA';
 export { default as ProfileDetailsFields } from './ProfileDetailsFields';
 export { default as ProfileVerifiedCityCard } from './ProfileVerifiedCityCard';
 export { default as ProfileIdentityFields } from './ProfileIdentityFields';
+export { default as GenotypePreferencesPanel } from './GenotypePreferencesPanel';

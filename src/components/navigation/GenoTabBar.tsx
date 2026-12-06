@@ -3,26 +3,27 @@ import {
   Animated,
   Dimensions,
   LayoutChangeEvent,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { GenoGlassSurface } from '../../brand/graphics';
 import { GENO_VISUAL } from '../../brand/graphics/genoVisualTokens';
-import { FONT_FAMILY, COLORS, GLASS, MOTION, TYPOGRAPHY } from '../../theme';
-import { GENO_TAB_BAR_BOTTOM_MARGIN, GENO_TAB_BAR_HEIGHT, GENO_TAB_BAR_PILL_HEIGHT } from './tabBarLayout';
+import PaleGoldSurface from '../PaleGoldSurface';
+import { FONT_FAMILY, COLORS, MOTION, TYPOGRAPHY } from '../../theme';
+import TabLineIcon, { type TabIconName } from './TabLineIcon';
+import { GENO_TAB_BAR_BOTTOM_MARGIN, GENO_TAB_BAR_HEIGHT } from './tabBarLayout';
 
-const TAB_BAR_H_MARGIN = 14;
-const TAB_BAR_RADIUS = 999;
+const TAB_BAR_H_MARGIN = 16;
+const TAB_BAR_RADIUS = 22;
 
 type IonName = ComponentProps<typeof Ionicons>['name'];
 
-export type GenoTabId = 'discover' | 'matches' | 'messages' | 'profile';
+export type GenoTabId = 'hub' | 'discover' | 'matches' | 'messages' | 'profile';
 
 export type GenoTabConfig = {
   id: GenoTabId;
@@ -64,10 +65,9 @@ function TabItem({
       accessibilityState={{ selected: active }}
     >
       <Animated.View style={[styles.iconWrap, { transform: [{ scale }] }]}>
-        <Ionicons
-          name={active ? tab.iconActive : tab.icon}
-          size={22}
-          color={active ? COLORS.ink : 'rgba(11, 12, 14, 0.4)'}
+        <TabLineIcon
+          name={tab.id === 'messages' ? 'chats' : tab.id === 'profile' ? 'you' : (tab.id as TabIconName)}
+          color={active ? COLORS.logoRed : COLORS.text}
         />
         {tab.badge != null && tab.badge > 0 ? (
           <View style={styles.badge}>
@@ -106,7 +106,7 @@ export default function GenoTabBar({ tabs, activeTab, onSelect }: Props) {
       <GenoGlassSurface
         variant="tabBar"
         borderRadius={TAB_BAR_RADIUS}
-        shadow="glassFloat"
+        shadow="none"
         showTopRule={false}
         showSheen
         intensity={72}
@@ -123,7 +123,9 @@ export default function GenoTabBar({ tabs, activeTab, onSelect }: Props) {
                 transform: [{ translateX: indicatorX }],
               },
             ]}
-          />
+          >
+            <PaleGoldSurface style={styles.indicatorFill} />
+          </Animated.View>
           {tabs.map((tab) => {
             const active = tab.id === activeTab;
             return (
@@ -153,29 +155,25 @@ const styles = StyleSheet.create({
     marginHorizontal: TAB_BAR_H_MARGIN,
     marginBottom: GENO_TAB_BAR_BOTTOM_MARGIN,
     borderRadius: TAB_BAR_RADIUS,
-    ...Platform.select({
-      ios: {
-        shadowColor: COLORS.ink,
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.1,
-        shadowRadius: 24,
-      },
-      android: { elevation: 10 },
-      default: {},
-    }),
+    shadowColor: COLORS.metallicSilver,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.45,
+    shadowRadius: 18,
+    elevation: 10,
   },
   wrap: {
     borderRadius: TAB_BAR_RADIUS,
     overflow: 'hidden',
   },
   barInner: {
-    paddingVertical: 4,
+    paddingVertical: 6,
     paddingHorizontal: 4,
+    minHeight: 72,
   },
   tabsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: GENO_TAB_BAR_PILL_HEIGHT - 8,
+    minHeight: 60,
     position: 'relative',
   },
   indicator: {
@@ -183,17 +181,20 @@ const styles = StyleSheet.create({
     top: 3,
     bottom: 3,
     left: 0,
-    borderRadius: TAB_BAR_RADIUS,
-    backgroundColor: GLASS.tabBarIndicator,
-    borderWidth: 1,
-    borderColor: 'rgba(201, 154, 75, 0.22)',
+    borderRadius: 18,
+    overflow: 'hidden',
+  },
+  indicatorFill: {
+    flex: 1,
+    borderRadius: 18,
   },
   tabItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,
-    paddingVertical: 3,
+    minHeight: 44,
+    paddingVertical: 4,
     zIndex: 1,
   },
   iconWrap: {
@@ -210,7 +211,7 @@ const styles = StyleSheet.create({
     minWidth: 17,
     height: 17,
     borderRadius: 9,
-    backgroundColor: COLORS.gold,
+    backgroundColor: COLORS.logoRed,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
@@ -219,13 +220,17 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 9,
-    color: COLORS.ink,
+    fontSize: 12,
+    color: COLORS.white,
   },
   tabLabel: {
     ...TYPOGRAPHY.navLabel,
   },
   tabLabelActive: {
     ...TYPOGRAPHY.navLabelActive,
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 19,
+    lineHeight: 22,
+    color: COLORS.text,
   },
 });

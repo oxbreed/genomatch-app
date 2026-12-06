@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { FONT_FAMILY, LOGO_RED_DEEP, METALLIC_GRAPHITE, METALLIC_SLATE, MIRROR_GRADIENTS, MIRROR_RED_TEXT, silverAlpha } from '../../theme';
+import { COLORS, FONT_FAMILY, LOGO_RED, METALLIC_GRAPHITE, METALLIC_SLATE, MIRROR_GRADIENTS, MIRROR_RED_TEXT, inkAlpha, silverAlpha } from '../../theme';
 
 type FillProps = {
   children?: ReactNode;
@@ -59,7 +59,7 @@ function SteelMirrorLayers({ horizontal = false }: { horizontal?: boolean }) {
   return (
     <>
       <LinearGradient
-        colors={[METALLIC_SLATE, METALLIC_GRAPHITE, '#101216']}
+        colors={[METALLIC_SLATE, METALLIC_GRAPHITE, COLORS.brandBlack]}
         start={horizontal ? { x: 0, y: 0.5 } : { x: 0.12, y: 0 }}
         end={horizontal ? { x: 1, y: 0.5 } : { x: 0.88, y: 1 }}
         style={StyleSheet.absoluteFill}
@@ -179,7 +179,7 @@ export function GenoOnboardingCtaFill({ children, style }: FillProps) {
         pointerEvents="none"
       />
       <LinearGradient
-        colors={['transparent', 'rgba(0, 0, 0, 0.08)']}
+        colors={['transparent', inkAlpha(0.08)]}
         start={{ x: 0.5, y: 0.55 }}
         end={{ x: 0.5, y: 1 }}
         style={styles.bevel}
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 1,
     left: 0.5,
-    color: LOGO_RED_DEEP,
+    color: LOGO_RED,
     opacity: 0.5,
   },
   textHighlight: {

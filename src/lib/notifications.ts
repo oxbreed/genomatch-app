@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { AppState, Platform } from 'react-native';
+import { BRAND_BLACK } from '../theme';
 
 export function isExpoGoClient(): boolean {
   return Constants.appOwnership === 'expo';
@@ -30,20 +31,20 @@ async function ensureAndroidChannels(): Promise<void> {
     name: 'Messages',
     importance: Notifications.AndroidImportance.HIGH,
     vibrationPattern: [0, 250, 250, 250],
-    lightColor: '#0B0C0E',
+    lightColor: BRAND_BLACK,
   });
 
   await Notifications.setNotificationChannelAsync('matches', {
     name: 'Matches',
     importance: Notifications.AndroidImportance.HIGH,
     vibrationPattern: [0, 250, 250, 250],
-    lightColor: '#0B0C0E',
+    lightColor: BRAND_BLACK,
   });
 
   await Notifications.setNotificationChannelAsync('default', {
     name: 'General',
     importance: Notifications.AndroidImportance.DEFAULT,
-    lightColor: '#0B0C0E',
+    lightColor: BRAND_BLACK,
   });
 }
 

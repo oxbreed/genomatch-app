@@ -4,13 +4,17 @@
 // UI and the logo are the same red and the same gold. Each family is the lit
 // ribbon face, its specular highlight, and its shadow side.
 export const LOGO_RED = '#C62222';
-export const LOGO_RED_DEEP = '#8A0B0C';
 export const LOGO_RED_HOT = '#E85050';
 export const LOGO_GOLD = '#C99A4B';
 export const LOGO_GOLD_BRIGHT = '#F3DC95';
-export const LOGO_GOLD_DEEP = '#96651F';
-export const BRAND_BLACK = '#0B0C0E';
-export const BRAND_BLACK_SOFT = '#15171A';
+/** Gold card, pill, number well, and highlighted-row fill. Flat logo gold; shine sits on top. */
+export const GOLD_SURFACE = LOGO_GOLD;
+/** Former dark fills. Black and brown-red are gone; slick logo red takes that role. */
+export const BRAND_BLACK = LOGO_RED;
+export const BRAND_BLACK_SOFT = LOGO_RED;
+/** Reading colour. One token so a later swap is a single edit. */
+export const TEXT_SLATE = '#4A505A';
+export const TEXT_MUTED = '#6B717C';
 export const METALLIC_SILVER = '#B8BCC4';
 export const METALLIC_CHROME = '#D4D8E0';
 export const CREAM = '#FAF8F5';
@@ -21,11 +25,11 @@ export const WHITE = '#FFFFFF';
 // compiling; every value now points at the mirror palette.
 export const GOLD = LOGO_GOLD;
 export const GOLD_BRIGHT = LOGO_GOLD_BRIGHT;
-export const GOLD_DEEP = LOGO_GOLD_DEEP;
+export const GOLD_DEEP = LOGO_RED;
 export const GLOSSY_RED = LOGO_RED;
-export const GLOSSY_RED_DEEP = LOGO_RED_DEEP;
+export const GLOSSY_RED_DEEP = LOGO_RED;
 export const GLOSSY_RED_HOT = LOGO_RED_HOT;
-export const INK = BRAND_BLACK;
+export const INK = TEXT_SLATE;
 export const LINEN = CREAM;
 export const MINT = CREAM_TINT;
 
@@ -62,12 +66,27 @@ export function chromeAlpha(opacity: number): string {
   return `rgba(${CHROME_RGB}, ${opacity})`;
 }
 
+/** @deprecated Name kept so existing imports compile. Scrims are a chrome tint, not black or brown. */
+export function inkAlpha(opacity: number): string {
+  return chromeAlpha(opacity);
+}
+
+export function redDeepAlpha(opacity: number): string {
+  return redAlpha(opacity);
+}
+
+export function goldDeepAlpha(opacity: number): string {
+  return goldAlpha(opacity);
+}
+
 /** Semantic color tokens — use these in UI code */
 export const COLORS = {
   // Brand
   logoRed: LOGO_RED,
   logoGold: LOGO_GOLD,
   brandBlack: BRAND_BLACK,
+  /** Lighter than the logo dark. Chips, avatar fills, and secondary dark surfaces. */
+  blackSoft: BRAND_BLACK_SOFT,
   metallicSilver: METALLIC_SILVER,
   metallicChrome: METALLIC_CHROME,
   metallicGraphite: BRAND_BLACK_SOFT,
@@ -77,11 +96,12 @@ export const COLORS = {
   // Legacy keys retained for compatibility (mapped to mirror palette)
   gold: LOGO_GOLD,
   goldBright: LOGO_GOLD_BRIGHT,
-  goldDeep: LOGO_GOLD_DEEP,
+  goldSurface: GOLD_SURFACE,
+  goldDeep: LOGO_RED,
   glossyRed: LOGO_RED,
-  glossyRedDeep: LOGO_RED_DEEP,
+  glossyRedDeep: LOGO_RED,
   glossyRedHot: LOGO_RED_HOT,
-  ink: BRAND_BLACK,
+  ink: TEXT_SLATE,
   linen: CREAM,
   mint: CREAM_TINT,
   white: WHITE,
@@ -102,22 +122,22 @@ export const COLORS = {
   // Default type is ink, because the signed-in app is cream paper. Anything
   // drawn on brand black or on a photo must ask for the onDark variants; the
   // default reading cream is how detail rows went invisible on cream cards.
-  text: BRAND_BLACK,
-  textMuted: 'rgba(11, 12, 14, 0.62)',
-  textSubtle: 'rgba(11, 12, 14, 0.42)',
+  text: TEXT_SLATE,
+  textMuted: TEXT_MUTED,
+  textSubtle: TEXT_MUTED,
 
   /**
    * Secondary copy and section labels on paper. Metallic silver is a chrome
    * colour, not a text colour: at 1.8:1 on cream it reads as blank space.
    */
-  label: 'rgba(11, 12, 14, 0.68)',
+  label: TEXT_MUTED,
 
   textOnDark: CREAM,
   textOnInk: CREAM,
   textMutedOnDark: 'rgba(250, 248, 245, 0.72)',
   textSubtleOnDark: 'rgba(250, 248, 245, 0.45)',
 
-  border: 'rgba(11, 12, 14, 0.08)',
+  border: silverAlpha(0.45),
   borderLight: 'rgba(184, 188, 196, 0.4)',
   borderOnDark: 'rgba(250, 248, 245, 0.12)',
 
@@ -125,12 +145,12 @@ export const COLORS = {
   chipSolid: BRAND_BLACK_SOFT,
   chipFill: 'rgba(240, 241, 243, 0.85)',
   cta: LOGO_GOLD,
-  overlay: 'rgba(11, 12, 14, 0.72)',
-  overlayLight: 'rgba(11, 12, 14, 0.45)',
+  overlay: chromeAlpha(0.72),
+  overlayLight: chromeAlpha(0.45),
 
   verified: LOGO_GOLD,
-  error: '#A32D2D',
-  errorBg: '#FFEBEE',
+  error: LOGO_RED,
+  errorBg: CREAM_TINT,
 } as const;
 
 /** Liquid Glass surface tokens — brand colors with translucent gloss */
@@ -151,7 +171,7 @@ export const GLASS = {
     string,
   ],
 
-  darkTint: 'rgba(11, 12, 14, 0.44)',
+  darkTint: chromeAlpha(0.44),
   darkBorder: 'rgba(250, 248, 245, 0.22)',
   darkSheen: ['rgba(201, 154, 75, 0.38)', 'rgba(255, 255, 255, 0.12)', 'transparent'] as [
     string,
@@ -162,7 +182,7 @@ export const GLASS = {
   sheetTint: 'rgba(250, 248, 245, 0.58)',
   sheetBorder: 'rgba(201, 154, 75, 0.48)',
 
-  backdropDark: 'rgba(11, 12, 14, 0.28)',
+  backdropDark: chromeAlpha(0.28),
   backdropLight: 'rgba(250, 248, 245, 0.18)',
 
   topRule: ['transparent', 'rgba(201, 154, 75, 0.85)', 'transparent'] as [string, string, string],
@@ -191,15 +211,15 @@ export const GLASS = {
 } as const;
 
 export const MIRROR_GRADIENTS = {
-  cta: [LOGO_RED_HOT, LOGO_RED, LOGO_RED_DEEP] as const,
+  cta: [LOGO_RED_HOT, LOGO_RED, LOGO_RED] as const,
   ctaSheen: [chromeAlpha(0.42), chromeAlpha(0.12), 'transparent'] as const,
   ctaStreak: ['transparent', chromeAlpha(0.35), 'transparent'] as const,
   ctaRim: [chromeAlpha(0.28), silverAlpha(0.08), 'transparent'] as const,
-  goldCta: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD_DEEP] as const,
+  goldCta: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD] as const,
   goldSheen: [chromeAlpha(0.35), chromeAlpha(0.08), 'transparent'] as const,
   ribbonBlend: [LOGO_RED, LOGO_RED_HOT, LOGO_GOLD, LOGO_GOLD_BRIGHT] as const,
   ribbonBlendSheen: [chromeAlpha(0.35), chromeAlpha(0.12), 'transparent'] as const,
-  onboardingCta: [LOGO_RED_HOT, LOGO_RED, LOGO_RED_DEEP] as const,
+  onboardingCta: [LOGO_RED_HOT, LOGO_RED, LOGO_RED] as const,
   onboardingCtaSheen: [chromeAlpha(0.22), chromeAlpha(0.06), 'transparent'] as const,
   chromeGloss: [chromeAlpha(0.2), silverAlpha(0.06), 'transparent'] as const,
 } as const;

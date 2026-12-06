@@ -26,7 +26,7 @@ const MainTabs = lazy(() => import('./screens/MainTabs'));
 function ScreenFallback() {
   return (
     <View style={styles.fallback}>
-      <ActivityIndicator size="large" color={COLORS.goldDeep} />
+      <ActivityIndicator size="large" color={COLORS.text} />
     </View>
   );
 }

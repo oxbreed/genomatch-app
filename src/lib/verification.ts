@@ -86,7 +86,7 @@ export const VERIFICATION_ATTESTATIONS = [
   },
   {
     id: 'conduct',
-    label: 'I understand false information may lead to removal from Genomatch Ltd Nigeria',
+    label: 'I understand false information may lead to removal from GenoMatch',
   },
 ] as const;
 

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { COLORS, LOGO_GOLD, LOGO_RED, TYPOGRAPHY, creamAlpha } from '../../theme';
+import { COLORS, LOGO_GOLD, LOGO_RED, TYPOGRAPHY } from '../../theme';
 
 type Props = {
   confirmed: boolean;
@@ -24,7 +24,7 @@ export default function GenoOnboardingAgeGate({ confirmed, onToggle, showHelper 
         accessibilityState={{ checked: confirmed }}
       >
         <View style={[styles.box, confirmed && styles.boxOn]}>
-          {confirmed ? <Ionicons name="checkmark" size={11} color={LOGO_GOLD} /> : null}
+          {confirmed ? <Ionicons name="checkmark" size={11} color={COLORS.white} /> : null}
         </View>
         <Text style={styles.label}>I confirm I am 18 or older</Text>
       </Pressable>
@@ -48,8 +48,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 10,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: creamAlpha(0.12),
-    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+    borderColor: 'rgba(201, 154, 75, 0.45)',
+    backgroundColor: COLORS.white,
   },
   rowOn: {
     borderColor: 'rgba(201, 154, 75, 0.35)',
@@ -59,19 +59,19 @@ const styles = StyleSheet.create({
     height: 20,
     borderRadius: 5,
     borderWidth: 1.5,
-    borderColor: creamAlpha(0.3),
+    borderColor: 'rgba(201, 154, 75, 0.55)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   boxOn: {
     borderColor: LOGO_GOLD,
-    backgroundColor: 'rgba(198, 34, 34, 0.2)',
+    backgroundColor: LOGO_RED,
   },
   label: {
     ...TYPOGRAPHY.bodyStrong,
     flex: 1,
     fontSize: 14,
-    color: COLORS.textOnDark,
+    color: COLORS.text,
   },
   helper: {
     ...TYPOGRAPHY.helper,

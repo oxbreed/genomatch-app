@@ -9,7 +9,7 @@ Prepared 27 Nov 2026 (UK time). Apple Developer membership is **Enrolled as: Ind
 | Field | Value | Who |
 | --- | --- | --- |
 | Seller / artist name shown on the product page | **Olusegun Adedoyin** | Confirmed from the membership page. Not Genomatch Ltd. |
-| Copyright | **2026 Olusegun Adedoyin** | Confirmed. The in-app and website legal pages can still say the service is operated by Genomatch Ltd Nigeria (RC No. 9236521); the App Store seller and copyright lines must match the individual enrollment. |
+| Copyright | **2026 Olusegun Adedoyin** | Confirmed. In-app and website legal pages say the service is operated by Olusegun Ayodele Adedoyin. The App Store seller is the individual enrolment. |
 | Apple Team ID | M6T89CAAJ5 | Confirmed. |
 | Contact phone | **[Only Olusegun can answer]** | Enter the phone on the Apple Developer / App Store Connect account. |
 
@@ -97,7 +97,7 @@ Privacy Policy: https://www.genomatch.app/privacy
 Support: https://www.genomatch.app/support
 Delete account: https://www.genomatch.app/delete-account
 
-GenoMatch is operated by Genomatch Ltd Nigeria (RC No. 9236521). 18+ only.
+GenoMatch is operated by Olusegun Ayodele Adedoyin. 18+ only. Educational, not medical advice.
 
 **What's New** (for 1.0.1):
 

@@ -3,10 +3,10 @@ import { COLORS, getInitials } from '../data/mockData';
 
 // Brand-safe gradient pairs — no purple, no off-brand colors
 const BRAND_GRADIENTS: [string, string][] = [
-  [COLORS.hero, COLORS.ink],
-  [COLORS.ink, '#0B0C0E'],
-  ['#15171A', '#0B0C0E'],
-  ['#20222A', '#15171A'],
+  [COLORS.blackSoft, COLORS.brandBlack],
+  [COLORS.brandBlack, COLORS.blackSoft],
+  [COLORS.hero, COLORS.brandBlack],
+  [COLORS.blackSoft, COLORS.hero],
 ];
 
 function getBrandGradient(name: string): [string, string] {
@@ -56,9 +56,9 @@ export default function ProfileAvatar({
     : size * 0.36;
   const hasPhoto = Boolean(avatarUrl?.trim());
   const initials = getInitials(name);
-  const fallbackBg = noPhotoBackground ?? '#15171A';
-  const fallbackInnerBg = noPhotoBackground ?? '#15171A';
-  const initialColor = noPhotoInitialColor ?? '#FFFFFF';
+  const fallbackBg = noPhotoBackground ?? COLORS.blackSoft;
+  const fallbackInnerBg = noPhotoBackground ?? COLORS.blackSoft;
+  const initialColor = noPhotoInitialColor ?? COLORS.white;
 
   const initialsNode = (
     <Text

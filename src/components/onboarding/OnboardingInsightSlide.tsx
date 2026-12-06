@@ -22,7 +22,6 @@ export default function OnboardingInsightSlide({ slide, width }: Props) {
   return (
     <View style={[styles.slide, { width }]}>
       <View style={styles.pattern} pointerEvents="none">
-        <GenoSignaturePattern width={width * 0.9} height={140} opacity={0.22} />
       </View>
 
       <View style={styles.iconOuter}>

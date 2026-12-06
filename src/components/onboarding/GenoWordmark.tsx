@@ -9,7 +9,7 @@ export default function GenoWordmark() {
       <GenoMatchLogoVector size={22} />
       <Text style={styles.word}>
         <Text style={styles.red}>Geno</Text>
-        <Text style={styles.gold}>Match</Text>
+        <Text style={styles.red}>Match</Text>
       </Text>
     </View>
   );

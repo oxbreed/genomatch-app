@@ -43,13 +43,13 @@ export default function ProfileIdentityRibbon({ verified, genotype, onVerify }: 
           <Text style={styles.title}>Confirm your genotype</Text>
           <Text style={styles.sub}>
             Attest your {genotype} genotype with a profile photo so matches know you completed
-            in-app confirmation on Genomatch Ltd Nigeria.
+            in-app confirmation. This is not a laboratory result.
           </Text>
           <Pressable
             style={({ pressed }) => [styles.verifyBtn, pressed && styles.pressed]}
             onPress={onVerify}
           >
-            <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.verifyGradient}>
+            <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.verifyGradient}>
               <Ionicons name="finger-print" size={16} color={COLORS.ink} />
               <Text style={styles.verifyText}>Verify now</Text>
             </LinearGradient>

@@ -17,15 +17,17 @@ export const SYSTEM_FONT = Platform.select({
  * Drop in real files via FONTS_TO_LOAD when you have them — see assets/fonts/README.md.
  */
 export const FONT_FAMILY = {
-  /** Primary app interface — Gotham Rounded */
+  /** Primary app interface — Gotham Rounded, Montserrat stand-in */
   gothamBold: 'Montserrat_700Bold',
   gothamSemiBold: 'Montserrat_600SemiBold',
   gothamMedium: 'Montserrat_500Medium',
   gothamBook: 'Montserrat_400Regular',
 
-  /** Marketing & editorial — Proxima Nova */
+  /** Marketing and editorial — Montserrat ExtraBold stand-in */
   marketingExtrabold: 'Montserrat_800ExtraBold',
   marketingBold: 'Montserrat_700Bold',
+  /** Upright bold for genotype letters. */
+  serif: 'Montserrat_700Bold',
 
   /** Technical / system layout */
   system: SYSTEM_FONT,
@@ -189,18 +191,17 @@ export const TYPOGRAPHY = {
 
   /** Tab bar, system nav */
   navLabel: {
-    ...systemRegular(),
-    fontSize: 10,
-    letterSpacing: 0.12,
-    color: 'rgba(11, 12, 14, 0.42)',
+    ...gothamMedium(),
+    fontSize: 12,
+    letterSpacing: 0.1,
+    color: COLORS.text,
   } satisfies TextStyle,
 
   navLabelActive: {
-    ...systemRegular(),
-    fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 0.12,
-    color: COLORS.ink,
+    ...gothamMedium(),
+    fontSize: 12,
+    letterSpacing: 0.1,
+    color: COLORS.text,
   } satisfies TextStyle,
 
   /** Backup mirror-chrome aliases */

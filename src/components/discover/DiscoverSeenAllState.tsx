@@ -113,7 +113,6 @@ export default function DiscoverSeenAllState({
             style={styles.cardGradient}
           >
             <View style={styles.pattern} pointerEvents="none">
-              <GenoSignaturePattern width={280} height={120} opacity={0.2} />
             </View>
 
             <View style={styles.hero}>

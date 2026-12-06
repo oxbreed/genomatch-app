@@ -13,6 +13,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import About from './About';
+import KnowYourGenotype from './KnowYourGenotype';
 import CommunityGuidelines from './CommunityGuidelines';
 import PrivacyPolicy from './PrivacyPolicy';
 import TermsOfService from './TermsOfService';
@@ -33,6 +34,7 @@ import {
   ProfileStudioCTA,
   ProfileViewSections,
   ProfileIdentityFields,
+  GenotypePreferencesPanel,
 } from '../src/components/profile';
 import {
   ProfileHeroChrome,
@@ -174,6 +176,7 @@ export default function Profile({ onSignOut }: ProfileProps) {
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [showEducation, setShowEducation] = useState(false);
   const [showCommunityGuidelines, setShowCommunityGuidelines] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
@@ -689,6 +692,9 @@ export default function Profile({ onSignOut }: ProfileProps) {
     );
   }
 
+  if (showEducation) {
+    return <KnowYourGenotype onBack={() => setShowEducation(false)} />;
+  }
   if (showAbout) {
     return <About onBack={() => setShowAbout(false)} />;
   }
@@ -943,6 +949,14 @@ export default function Profile({ onSignOut }: ProfileProps) {
                   religion={data.religion}
                   pronouns={data.gender || null}
                 />
+              </ProfileSectionCard>
+
+              <ProfileSectionCard
+                kicker="PREFERENCES"
+                label="Genotypes you'd like to meet"
+                hint="Your choice. Saved on your profile and applied on the server."
+              >
+                <GenotypePreferencesPanel onGetTested={() => setShowEducation(true)} />
               </ProfileSectionCard>
 
               <ProfileSectionCard

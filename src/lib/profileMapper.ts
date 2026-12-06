@@ -1,3 +1,4 @@
+import { COLORS, LOGO_GOLD, LOGO_RED } from '../theme';
 import type { DiscoveryProfile, DistanceBand, Genotype, ProfileRow } from '../types/database';
 import { computeLifestyleMatch } from './lifestyleMatch';
 import { isNewMember, resolvePresenceState } from './presence';
@@ -6,11 +7,11 @@ import { ageFromDateOfBirth } from './validation';
 export { ageFromDateOfBirth };
 
 const GRADIENTS: [string, string][] = [
-  ['#C62222', '#0B0C0E'],
-  ['#C99A4B', '#15171A'],
-  ['#185FA5', '#0D47A1'],
-  ['#6A4C93', '#4A2C6A'],
-  ['#C99A4B', '#8B6914'],
+  [LOGO_RED, COLORS.brandBlack],
+  [LOGO_GOLD, COLORS.blackSoft],
+  [LOGO_RED, COLORS.brandBlack],
+  [LOGO_GOLD, COLORS.blackSoft],
+  [LOGO_RED, COLORS.hero],
 ];
 
 export function gradientFromId(id: string): [string, string] {

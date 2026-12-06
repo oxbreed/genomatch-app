@@ -15,7 +15,7 @@ export default function ProfileIdentityFields({ pronouns, onSelectPronouns }: Pr
     <View style={styles.wrap}>
       <View style={styles.fieldHeader}>
         <View style={styles.iconRing}>
-          <Ionicons name="person" size={16} color={COLORS.goldDeep} />
+          <Ionicons name="person" size={16} color={COLORS.text} />
         </View>
         <View style={styles.fieldCopy}>
           <Text style={styles.label}>Pronouns</Text>

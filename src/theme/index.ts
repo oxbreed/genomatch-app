@@ -13,18 +13,22 @@ export {
   MIRROR_RED_TEXT,
   ACCENT_GOLD_TEXT,
   redAlpha,
+  inkAlpha,
+  redDeepAlpha,
+  goldDeepAlpha,
   goldAlpha,
   creamAlpha,
   silverAlpha,
   chromeAlpha,
   LOGO_RED,
-  LOGO_RED_DEEP,
   LOGO_RED_HOT,
   LOGO_RED_BRIGHT,
   BRAND_RED_SOFT,
   LOGO_GOLD,
   LOGO_GOLD_BRIGHT,
-  LOGO_GOLD_DEEP,
+  GOLD_SURFACE,
+  TEXT_SLATE,
+  TEXT_MUTED,
   BRAND_BLACK,
   BRAND_BLACK_SOFT,
   METALLIC_GRAPHITE,
@@ -45,6 +49,7 @@ export {
 } from './colors';
 export { TYPOGRAPHY, FONT_FAMILY, FONT_ROLE, SYSTEM_FONT } from './typography';
 export { RADIUS, SHADOWS } from './shadows';
+export { SPACING } from './spacing';
 export { SCENE } from './sceneLayout';
 export { MOTION } from './motion';
 export type { MirrorActionKind, MirrorIconTone } from './mirrorActions';
@@ -57,8 +62,6 @@ export { MIRROR_ACTION, mirrorActionShadow } from './mirrorActions';
  * - Gotham Rounded (Montserrat stand-in) — primary UI
  * - Proxima Nova (Montserrat ExtraBold stand-in) — marketing / editorial
  * - Helvetica / Roboto — system nav (no load required)
- *
- * Replace stand-ins with licensed files — see assets/fonts/README.md.
  */
 export const FONTS_TO_LOAD = {
   Montserrat_400Regular,

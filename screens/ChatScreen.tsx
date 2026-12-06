@@ -38,6 +38,7 @@ import {
   upsertMessageInList,
 } from '../src/lib/messages';
 import MatchProfile from './MatchProfile';
+import ChatPromptChips from '../src/components/messages/ChatPromptChips';
 
 const TYPING_STOP_MS = 2000;
 const MARK_READ_DELAY_MS = 350;
@@ -303,7 +304,7 @@ export default function ChatScreen({ matchId, profile, userId: userIdProp, onBac
             {otherTyping ? (
               <Text style={styles.typingMeta}>typing…</Text>
             ) : (
-              <Text style={styles.chatMeta}>{profile.lifestyleMatch}% shared interests</Text>
+              <Text style={styles.chatMeta}>{profile.city}</Text>
             )}
           </View>
         </Pressable>
@@ -371,6 +372,13 @@ export default function ChatScreen({ matchId, profile, userId: userIdProp, onBac
           </View>
         }
       />
+
+      {messages.length === 0 ? (
+        <ChatPromptChips
+          caption="Start with a genotype question"
+          onPick={(prompt) => setDraft(prompt)}
+        />
+      ) : null}
 
       <GenoGlassSurface
         variant="linen"

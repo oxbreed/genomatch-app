@@ -13,7 +13,7 @@ export default function DiscoverBondEdge({ percent }: Props) {
   const mid = clamped >= 60;
 
   const fillColors: [string, string] = high
-    ? [COLORS.gold, '#96651F']
+    ? [COLORS.glossyRedHot, COLORS.logoRed]
     : mid
       ? [COLORS.metallicSilver, '#8A8E96']
       : ['rgba(250, 248, 245, 0.85)', 'rgba(250, 248, 245, 0.45)'];

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { FONT_FAMILY } from '../../theme/typography';
+import { FONT_FAMILY, inkAlpha } from '../../theme';
 
 /** Instagram-style discover card tokens (2024–25 suggested-profiles aesthetic). */
 export const DISCOVER_IG = {
@@ -11,7 +11,7 @@ export const DISCOVER_IG = {
   stampLike: '#C99A4B',
   stampNope: '#FF3040',
   heartRed: '#FF3040',
-  scrim: ['transparent', 'rgba(0,0,0,0.08)', 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0.82)'] as const,
+  scrim: ['transparent', inkAlpha(0.08), inkAlpha(0.55), inkAlpha(0.82)] as const,
   scrimLocations: [0, 0.45, 0.78, 1] as const,
   actionBtnSize: 56,
   actionLikeSize: 64,
