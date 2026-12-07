@@ -1,5 +1,9 @@
 # Google Play Console — fill sheet for GenoMatch 1.0.1
 
+> **HOLD — historical baseline, not for submission.** The private Discover/Matches server rehearsal returned age without birth dates or raw genotype. No signed Android build for that candidate has been verified. The genotype badges, policy answers and account-access notes below describe an older build and must not be copied to Play Console.
+>
+> **Before submission:** Record Google Play’s actual decision, affected track and version code. Test the signed Android candidate against dummy data, then reconcile reviewer access, Data safety, the privacy policy and the deletion flow against that exact build. The reviewer walkthrough should use synthetic accounts and show Discover and Matches without displaying private genotype or full birth dates. Do not use the short-lived private beta pairing link as reviewer access.
+
 Draft for Olusegun to enter in Play Console. **Do not submit the app, pay the registration fee, or create a developer account from this document.** Values reflect the GenoMatch Expo/React Native app on `main` at `a61d780` (version **1.0.1**), checked on 27 Nov 2026 (Europe/London). Mapped from `docs/app-privacy-answers.md` and `docs/app-store-metadata-draft.md`, plus the live Android config.
 
 **Package name:** `ng.genomatch.app`  
