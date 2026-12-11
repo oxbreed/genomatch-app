@@ -1,10 +1,8 @@
 import { GenoLegalScreen } from '../src/components/shell';
 import {
   GENOMATCH_ABOUT_LINE,
-  GENOMATCH_COMPANY,
-  GENOMATCH_OPERATOR_INTRO,
+  GENOMATCH_OPERATOR_NAME,
   GENOMATCH_PARENT_LINE,
-  OXBREED_PARENT,
 } from '../src/constants/company';
 
 type AboutProps = {
@@ -14,11 +12,7 @@ type AboutProps = {
 const SECTIONS = [
   {
     title: 'Who we are',
-    body: `${GENOMATCH_OPERATOR_INTRO}. We build GenoMatch for intentional, genotype-aware connections across Nigeria and West Africa.`,
-  },
-  {
-    title: 'Parent company',
-    body: `${OXBREED_PARENT.legalName} is the brand management company behind GenoMatch and other projects in our portfolio. Genomatch Ltd Nigeria operates the app, handles member data, and provides support.`,
+    body: `GenoMatch is operated by ${GENOMATCH_OPERATOR_NAME}. It is a dating app for adults who want to share a genotype they entered themselves.`,
   },
   {
     title: 'Contact',

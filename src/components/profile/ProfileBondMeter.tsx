@@ -1,6 +1,5 @@
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { GenoHelixField } from '../../brand/graphics';
 import { FONT_FAMILY, COLORS } from '../../theme';
 
 type Props = {
@@ -12,9 +11,6 @@ type Props = {
 export default function ProfileBondMeter({ percent, fillWidth, hint }: Props) {
   return (
     <View style={styles.wrap}>
-      <View style={styles.pattern} pointerEvents="none">
-        <GenoHelixField width={120} height={48} opacity={0.12} />
-      </View>
       <View style={styles.header}>
         <Text style={styles.title}>Bond profile strength</Text>
         <Text style={styles.percent}>{percent}%</Text>
@@ -58,7 +54,7 @@ const styles = StyleSheet.create({
   percent: {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 18,
-    color: COLORS.goldDeep,
+    color: COLORS.text,
   },
   track: {
     height: 10,

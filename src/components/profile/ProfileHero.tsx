@@ -64,7 +64,7 @@ export default function ProfileHero({
         <Image source={{ uri: heroPhotoUri }} style={styles.heroImage} resizeMode="cover" />
       ) : (
         <LinearGradient
-          colors={['rgba(11, 12, 14, 0.82)', 'rgba(11, 12, 14, 0.82)']}
+          colors={['rgba(138, 11, 12, 0.82)', 'rgba(138, 11, 12, 0.82)']}
           style={styles.heroPlaceholder}
         >
           <GenoLogoCeremony variant="hero" tone="light" />
@@ -81,7 +81,7 @@ export default function ProfileHero({
       ) : null}
 
       <LinearGradient
-        colors={['transparent', 'rgba(11, 12, 14,0.42)', 'rgba(11, 12, 14,0.94)']}
+        colors={['transparent', 'rgba(138, 11, 12,0.42)', 'rgba(138, 11, 12,0.94)']}
         style={styles.heroGradient}
         pointerEvents="none"
       />
@@ -119,7 +119,6 @@ export default function ProfileHero({
               <Text style={styles.name} numberOfLines={1}>
                 {displayName}
               </Text>
-              <View style={styles.nameAccent} />
             </View>
           )}
           <GenotypeBadge genotype={genotype} />
@@ -227,13 +226,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: 'rgba(11, 12, 14, 0.52)',
+    backgroundColor: 'rgba(138, 11, 12, 0.52)',
     borderWidth: 1,
     borderColor: 'rgba(250, 248, 245, 0.12)',
   },
   studioPill: {
     borderColor: 'rgba(201, 154, 75, 0.55)',
-    backgroundColor: 'rgba(11, 12, 14, 0.78)',
+    backgroundColor: 'rgba(138, 11, 12, 0.78)',
   },
   brandText: {
     fontFamily: FONT_FAMILY.gothamBold,
@@ -279,8 +278,6 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 24,
     color: COLORS.linen,
-    borderBottomWidth: 2,
-    borderBottomColor: 'rgba(201, 154, 75, 0.6)',
     minWidth: 120,
     flexShrink: 1,
     paddingVertical: 2,

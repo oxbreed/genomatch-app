@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { BRAND_BLACK } from '../../theme';
+import { COLORS } from '../../theme';
 
 /** Solid canvas — gradients removed for Expo Go memory stability */
 export default function GenoPremiumOnboardingBackdrop() {
@@ -9,6 +9,6 @@ export default function GenoPremiumOnboardingBackdrop() {
 const styles = StyleSheet.create({
   wrap: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: BRAND_BLACK,
+    backgroundColor: COLORS.cream,
   },
 });

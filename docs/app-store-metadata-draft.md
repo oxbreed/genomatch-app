@@ -25,7 +25,7 @@ Privacy Policy: https://www.genomatch.app/privacy
 Support: https://www.genomatch.app/support  
 Delete account: https://www.genomatch.app/delete-account
 
-GenoMatch is operated by Genomatch Ltd Nigeria (RC No. 9236521). 18+ only.
+GenoMatch is operated by GENOMATCH LTD. 18+ only. Educational, not medical advice.
 
 **Keywords:**  
 dating,genotype,compatible,match,Nigeria,West Africa,singles,relationship,AA,AS

@@ -63,6 +63,18 @@ export async function logAuthState(context: string): Promise<void> {
   }
 }
 
+const REDACTED_KEYS = new Set(['genotype', 'preferred_genotypes']);
+
+function redactHealthFields(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(redactHealthFields);
+  if (!value || typeof value !== 'object') return value;
+  const copy: Record<string, unknown> = {};
+  for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
+    copy[key] = REDACTED_KEYS.has(key) ? '[redacted]' : redactHealthFields(nested);
+  }
+  return copy;
+}
+
 export function logSupabaseResult(
   label: string,
   data: unknown,
@@ -71,7 +83,7 @@ export function logSupabaseResult(
   if (__DEV__) {
     console.log(`[supabase] ${label}`, {
       rowCount: Array.isArray(data) ? data.length : data ? 1 : 0,
-      data,
+      data: redactHealthFields(data),
       error: error
         ? {
             message: error.message,

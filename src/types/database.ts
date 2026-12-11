@@ -15,6 +15,8 @@ export type ProfileRow = {
   id: string;
   email: string | null;
   genotype: Genotype | null;
+  /** Null means the member chose every genotype. */
+  preferred_genotypes: Genotype[] | null;
   display_name: string | null;
   avatar_url: string | null;
   photos: string[] | null;

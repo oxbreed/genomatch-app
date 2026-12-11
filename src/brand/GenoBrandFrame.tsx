@@ -27,10 +27,8 @@ export default function GenoBrandFrame({
   return (
     <View style={[styles.root, { backgroundColor: bg }]}>
       <View style={styles.patternTop} pointerEvents="none">
-        <GenoSignaturePattern width={400} height={200} opacity={isInk ? 0.35 : 0.22} />
       </View>
       <View style={styles.patternBottom} pointerEvents="none">
-        <GenoSignaturePattern width={360} height={180} opacity={isInk ? 0.2 : 0.14} />
       </View>
 
       <View

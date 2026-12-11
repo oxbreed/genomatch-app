@@ -17,11 +17,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { GenoPremiumChrome, GenoGlassSurface } from '../src/brand/graphics';
 import GenoFormCard from '../src/components/shell/GenoFormCard';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
+import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
+import type { Genotype } from '../src/types/database';
+import KnowYourGenotype from './KnowYourGenotype';
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import AvatarPhotoPicker from '../src/components/AvatarPhotoPicker';
 
-const STEPS = ['Basic Info', 'About You', 'Your Goal'];
+const STEPS = ['Basic Info', 'About You', 'Your Goal', 'Preferences'];
 const TOTAL_STEPS = STEPS.length;
 
 const INTERESTS = [
@@ -49,7 +52,7 @@ import {
   type DeviceLocation,
 } from '../src/lib/location';
 import { pickAndUploadProfilePhoto } from '../src/lib/photoUpload';
-import { getCurrentProfile } from '../src/lib/profiles';
+import { getCurrentProfile, savePreferredGenotypes } from '../src/lib/profiles';
 import { supabase } from '../src/lib/supabase';
 import {
   ageFromDateOfBirth,
@@ -101,8 +104,10 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
   const [bio, setBio] = useState('');
   const [interests, setInterests] = useState<string[]>([]);
   const [relationshipGoal, setRelationshipGoal] = useState('');
+  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([]);
+  const [showEducation, setShowEducation] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [avatarGradient, setAvatarGradient] = useState<[string, string]>(['#0B0C0E', '#C99A4B']);
+  const [avatarGradient, setAvatarGradient] = useState<[string, string]>([COLORS.brandBlack, COLORS.gold]);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -315,6 +320,8 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
         throw new Error('Profile saved but onboarding flag was not set. Please try again.');
       }
 
+      await savePreferredGenotypes(preferredGenotypes);
+
       const locationToSave =
         deviceLocation ??
         (await getDeviceLocation()) ??
@@ -389,7 +396,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
               value={displayName}
               onChangeText={setDisplayName}
               placeholder="How should we call you?"
-              placeholderTextColor="rgba(11, 12, 14, 0.35)"
+              placeholderTextColor="rgba(138, 11, 12, 0.35)"
               autoCapitalize="words"
             />
 
@@ -403,7 +410,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
                 value={birthDay}
                 onChangeText={(text) => setBirthDay(text.replace(/[^0-9]/g, '').slice(0, 2))}
                 placeholder="DD"
-                placeholderTextColor="rgba(11, 12, 14, 0.35)"
+                placeholderTextColor="rgba(138, 11, 12, 0.35)"
                 keyboardType="number-pad"
                 maxLength={2}
                 accessibilityLabel="Birth day"
@@ -413,7 +420,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
                 value={birthMonth}
                 onChangeText={(text) => setBirthMonth(text.replace(/[^0-9]/g, '').slice(0, 2))}
                 placeholder="MM"
-                placeholderTextColor="rgba(11, 12, 14, 0.35)"
+                placeholderTextColor="rgba(138, 11, 12, 0.35)"
                 keyboardType="number-pad"
                 maxLength={2}
                 accessibilityLabel="Birth month"
@@ -423,7 +430,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
                 value={birthYear}
                 onChangeText={(text) => setBirthYear(text.replace(/[^0-9]/g, '').slice(0, 4))}
                 placeholder="YYYY"
-                placeholderTextColor="rgba(11, 12, 14, 0.35)"
+                placeholderTextColor="rgba(138, 11, 12, 0.35)"
                 keyboardType="number-pad"
                 maxLength={4}
                 accessibilityLabel="Birth year"
@@ -461,7 +468,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
                 value={city}
                 onChangeText={setCity}
                 placeholder={cityLoading ? 'Detecting your city…' : 'e.g. Lagos, Accra, Abuja'}
-                placeholderTextColor="rgba(11, 12, 14, 0.35)"
+                placeholderTextColor="rgba(138, 11, 12, 0.35)"
                 autoCapitalize="words"
               />
               <Pressable
@@ -494,7 +501,7 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
               value={bio}
               onChangeText={(text) => setBio(text.slice(0, 500))}
               placeholder="What are you passionate about? What kind of connection are you hoping for?"
-              placeholderTextColor="rgba(11, 12, 14, 0.35)"
+              placeholderTextColor="rgba(138, 11, 12, 0.35)"
               multiline
               textAlignVertical="top"
               maxLength={500}
@@ -555,10 +562,25 @@ export default function ProfileSetup({ onComplete }: { onComplete: () => void })
           </View>
         );
 
+      case 3:
+        return (
+          <View style={styles.stepContent}>
+            <GenotypePreferencePicker
+              selected={preferredGenotypes}
+              onChange={setPreferredGenotypes}
+              onGetTested={() => setShowEducation(true)}
+            />
+          </View>
+        );
+
       default:
         return null;
     }
   };
+
+  if (showEducation) {
+    return <KnowYourGenotype onBack={() => setShowEducation(false)} />;
+  }
 
   return (
     <View style={styles.container}>
@@ -701,7 +723,7 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     backgroundColor: COLORS.ivory,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(11, 12, 14, 0.08)',
+    borderBottomColor: 'rgba(138, 11, 12, 0.08)',
   },
   progressTrack: {
     height: 6,
@@ -741,7 +763,7 @@ const styles = StyleSheet.create({
   stepDotText: {
     fontSize: 12,
     fontWeight: '800',
-    color: 'rgba(11, 12, 14, 0.5)',
+    color: 'rgba(138, 11, 12, 0.5)',
   },
   stepDotTextActive: {
     color: COLORS.white,
@@ -749,7 +771,7 @@ const styles = StyleSheet.create({
   stepLabel: {
     fontSize: 10,
     fontWeight: '600',
-    color: 'rgba(11, 12, 14, 0.45)',
+    color: 'rgba(138, 11, 12, 0.45)',
     textAlign: 'center',
   },
   stepLabelActive: {
@@ -777,7 +799,7 @@ const styles = StyleSheet.create({
   stepSubheading: {
     fontSize: 15,
     lineHeight: 22,
-    color: 'rgba(11, 12, 14, 0.65)',
+    color: 'rgba(138, 11, 12, 0.65)',
     fontWeight: '500',
     marginBottom: 20,
   },
@@ -789,7 +811,7 @@ const styles = StyleSheet.create({
   photoHint: {
     fontSize: 12,
     fontWeight: '600',
-    color: 'rgba(11, 12, 14, 0.5)',
+    color: 'rgba(138, 11, 12, 0.5)',
     textAlign: 'center',
   },
   label: {
@@ -801,7 +823,7 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 12,
-    color: 'rgba(11, 12, 14, 0.55)',
+    color: 'rgba(138, 11, 12, 0.55)',
     marginTop: -4,
     marginBottom: 10,
     fontWeight: '500',
@@ -826,7 +848,7 @@ const styles = StyleSheet.create({
     backgroundColor: GLASS.insetFill,
     paddingHorizontal: 14,
     fontSize: 16,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontWeight: '500',
   },
   cityRow: {
@@ -871,7 +893,7 @@ const styles = StyleSheet.create({
   genderBtnText: {
     fontSize: 14,
     fontWeight: '700',
-    color: 'rgba(11, 12, 14, 0.6)',
+    color: 'rgba(138, 11, 12, 0.6)',
   },
   genderBtnTextSelected: {
     color: COLORS.hero,
@@ -884,7 +906,7 @@ const styles = StyleSheet.create({
   charCounter: {
     fontSize: 12,
     fontWeight: '600',
-    color: 'rgba(11, 12, 14, 0.5)',
+    color: 'rgba(138, 11, 12, 0.5)',
     marginBottom: 8,
   },
   bioInput: {
@@ -897,7 +919,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     lineHeight: 24,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontWeight: '500',
   },
   chipGrid: {
@@ -921,7 +943,7 @@ const styles = StyleSheet.create({
   chipText: {
     fontSize: 14,
     fontWeight: '600',
-    color: 'rgba(11, 12, 14, 0.7)',
+    color: 'rgba(138, 11, 12, 0.7)',
   },
   chipTextSelected: {
     color: COLORS.ivory,
@@ -972,7 +994,7 @@ const styles = StyleSheet.create({
   goalDescription: {
     fontSize: 13,
     lineHeight: 19,
-    color: 'rgba(11, 12, 14, 0.62)',
+    color: 'rgba(138, 11, 12, 0.62)',
     fontWeight: '500',
   },
   goalCheck: {
@@ -1004,7 +1026,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 16,
     borderWidth: 1.5,
-    borderColor: 'rgba(11, 12, 14, 0.2)',
+    borderColor: 'rgba(138, 11, 12, 0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },

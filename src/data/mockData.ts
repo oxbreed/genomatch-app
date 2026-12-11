@@ -2,12 +2,12 @@ import { resolveDistanceBandFromCities } from '../lib/distanceBands';
 import type { DiscoveryProfile } from '../types/database';
 
 export { COLORS, TYPOGRAPHY, RADIUS, SHADOWS } from '../theme';
-import { COLORS } from '../theme';
+import { COLORS, LOGO_RED, inkAlpha } from '../theme';
 
 const GENOTYPE_BADGE_STYLE = {
   bg: COLORS.mint,
   text: COLORS.ink,
-  border: 'rgba(11, 12, 14, 0.12)',
+  border: inkAlpha(0.12),
 } as const;
 
 export const GENOTYPE_STYLES: Record<
@@ -47,8 +47,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 94,
     bio: 'Architect who loves live music and long walks. Looking for someone intentional, kind, and ready for something real.',
     interests: ['Music', 'Travel', 'Art', 'Food'],
-    gradient: ['#C62222', '#15171A'],
-    photoUrl: 'https://genomatch.app/demo/demo-amara.png',
+    gradient: [LOGO_RED, COLORS.blackSoft],
     lastMessageAt: '2h ago',
   },
   {
@@ -60,8 +59,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 87,
     bio: 'Fitness coach and foodie. I value honesty, good conversation, and building a future with the right person.',
     interests: ['Fitness', 'Food', 'Sports', 'Movies'],
-    gradient: ['#C62222', '#8A0B0C'],
-    photoUrl: 'https://genomatch.app/demo/demo-kwame.png',
+    gradient: [LOGO_RED, LOGO_RED],
     lastMessageAt: 'Yesterday',
   },
   {
@@ -73,8 +71,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 78,
     bio: 'Medical student and book lover. Building a life filled with purpose, laughter, and deep connection.',
     interests: ['Reading', 'Movies', 'Nature', 'Food'],
-    gradient: ['#A32D2D', '#7B1F1F'],
-    photoUrl: 'https://genomatch.app/demo/demo-zainab.png',
+    gradient: [COLORS.error, LOGO_RED],
     lastMessageAt: 'Mon',
   },
   {
@@ -86,8 +83,7 @@ export const MOCK_MATCHES: MockProfile[] = [
     lifestyleMatch: 82,
     bio: 'Software engineer who enjoys hiking and photography. Looking for an honest connection built on shared values and laughter.',
     interests: ['Hiking', 'Photography', 'Tech', 'Music'],
-    gradient: ['#C62222', COLORS.ink],
-    photoUrl: 'https://genomatch.app/demo/demo-amani.png',
+    gradient: [LOGO_RED, COLORS.brandBlack],
     lastMessageAt: '3d ago',
   },
 ];
@@ -117,7 +113,7 @@ export const MOCK_CURRENT_USER: CurrentUserProfile = {
   bio: 'Passionate about meaningful connections, good food, and building a future with the right person. Genotype-aware and intentional about love.',
   interests: ['Music', 'Travel', 'Tech', 'Food'],
   relationshipGoal: 'serious',
-  gradient: ['#15171A', '#C62222'],
+  gradient: [COLORS.blackSoft, LOGO_RED],
 };
 
 export function getInitials(name: string) {
@@ -134,6 +130,11 @@ export function getFirstName(name: string) {
 }
 
 /** Mock cards shown in Discovery when no real profiles exist yet. */
+/** Demo portraits stay off unless a local dev explicitly opts in. Release and preview never set this. */
+export function allowDemoProfiles(): boolean {
+  return __DEV__ && process.env.EXPO_PUBLIC_USE_MOCK === 'true';
+}
+
 export function getMockDiscoveryProfiles(viewerCity?: string | null): DiscoveryProfile[] {
   const originCity = viewerCity?.trim() || MOCK_CURRENT_USER.city;
   return MOCK_MATCHES.map((p, index) => {

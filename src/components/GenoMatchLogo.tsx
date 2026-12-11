@@ -1,4 +1,5 @@
 import { Image, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { GENOMATCH_LOGO_MARK, GENOMATCH_LOGO_MARK_SMALL } from '../brand/logoAssets';
 
 type GenoMatchLogoProps = {
@@ -21,6 +22,12 @@ export default function GenoMatchLogo({ size = 80 }: GenoMatchLogoProps) {
         accessibilityLabel="GenoMatch"
         accessibilityIgnoresInvertColors
       />
+      <LinearGradient
+        colors={['rgba(255,255,255,0.5)', 'rgba(255,255,255,0)']}
+        style={styles.shine}
+        pointerEvents="none"
+      />
+      <View style={styles.rim} pointerEvents="none" />
     </View>
   );
 }
@@ -29,5 +36,21 @@ const styles = StyleSheet.create({
   stage: {
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  shine: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: '48%',
+  },
+  rim: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.75)',
   },
 });

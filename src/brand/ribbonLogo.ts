@@ -1,4 +1,5 @@
 import { PixelRatio } from 'react-native';
+import { BRAND_BLACK, CREAM } from '../theme';
 import rawRibbonMeta from '../../assets/genomatch-ribbon-meta.json';
 
 /**
@@ -31,8 +32,8 @@ const ribbonMeta = rawRibbonMeta as RibbonMeta;
  */
 
 /** Legacy cream matte */
-export const ONBOARDING_CREAM = '#FAF8F5';
-export const ONBOARDING_CHARCOAL = '#0B0C0E';
+export const ONBOARDING_CREAM = CREAM;
+export const ONBOARDING_CHARCOAL = BRAND_BLACK;
 
 /**
  * The animated ribbon loop (assets/onboarding-ribbon-logo.webp) is deliberately

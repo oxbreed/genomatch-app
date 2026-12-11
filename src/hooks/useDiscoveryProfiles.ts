@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
-import { getMockDiscoveryProfiles } from '../data/mockData';
+import { allowDemoProfiles, getMockDiscoveryProfiles } from '../data/mockData';
 import {
   fetchDiscoveryProfiles,
   getViewerProfileSnapshot,
@@ -45,7 +45,7 @@ export function useDiscoveryProfiles(onLoaded?: () => void): UseDiscoveryProfile
       if (rows.length > 0) {
         setAllProfiles(rows);
         setUsingMockFallback(false);
-      } else if (__DEV__) {
+      } else if (allowDemoProfiles()) {
         setAllProfiles(getMockDiscoveryProfiles());
         setUsingMockFallback(true);
         if (!loadedViewerGenotype) setViewerGenotype('AA');

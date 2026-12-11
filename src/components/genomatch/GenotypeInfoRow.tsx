@@ -35,7 +35,7 @@ export default function GenotypeInfoRow({
           style={styles.linkWrap}
         >
           <Ionicons name="information-circle-outline" size={15} color={COLORS.textMuted} />
-          <Text style={styles.link}>Details</Text>
+          <Text style={styles.link}>Details →</Text>
         </Pressable>
       ) : null}
     </View>
@@ -84,7 +84,6 @@ const styles = StyleSheet.create({
   link: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 13,
-    color: COLORS.textMuted,
-    textDecorationLine: 'underline',
+    color: COLORS.logoRed,
   },
 });

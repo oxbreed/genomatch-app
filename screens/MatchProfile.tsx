@@ -25,6 +25,7 @@ import ReportBlockSheet from '../src/components/ReportBlockSheet';
 import MatchProfileCard from '../src/components/genomatch/MatchProfileCard';
 import GenotypeInfoRow from '../src/components/genomatch/GenotypeInfoRow';
 import { FONT_FAMILY, COLORS, MOTION, RADIUS, SHADOWS } from '../src/theme';
+import { isAppReviewAccount, isDemoProfile } from '../src/lib/demoProfiles';
 import { getCurrentProfile } from '../src/lib/profiles';
 import type { Genotype, MatchWithProfile } from '../src/types/database';
 
@@ -38,6 +39,12 @@ export default function MatchProfile({ match, onBack, onSendMessage }: MatchProf
   const { profile } = match;
   const [showModerationSheet, setShowModerationSheet] = useState(false);
   const [viewerGenotype, setViewerGenotype] = useState<Genotype | null>(null);
+  const demo = isDemoProfile({
+    name: profile.name,
+    avatarUrl: profile.avatarUrl,
+    photos: profile.photos,
+  });
+  const [hiddenDemo, setHiddenDemo] = useState(demo);
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(24)).current;
@@ -46,6 +53,20 @@ export default function MatchProfile({ match, onBack, onSendMessage }: MatchProf
   useEffect(() => {
     void getCurrentProfile().then((row) => setViewerGenotype(row?.genotype ?? null));
   }, []);
+
+  useEffect(() => {
+    if (!demo) {
+      setHiddenDemo(false);
+      return;
+    }
+    let cancelled = false;
+    void isAppReviewAccount().then((review) => {
+      if (!cancelled) setHiddenDemo(!review);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [demo]);
 
   useEffect(() => {
     Animated.parallel([
@@ -92,6 +113,20 @@ export default function MatchProfile({ match, onBack, onSendMessage }: MatchProf
       <Ionicons name="ellipsis-vertical" size={18} color={COLORS.ink} />
     </GenoGlassIconButton>
   );
+
+  if (hiddenDemo) {
+    return (
+      <View style={styles.container}>
+        <GenoPremiumChrome variant="linen" />
+        <StatusBar style="dark" />
+        <GenoBackHeader title="Match profile" onBack={onBack} />
+        <View style={styles.missing}>
+          <Text style={styles.missingTitle}>Profile not found</Text>
+          <Text style={styles.missingBody}>This profile is not available.</Text>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -235,6 +270,24 @@ export default function MatchProfile({ match, onBack, onSendMessage }: MatchProf
 }
 
 const styles = StyleSheet.create({
+  missing: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    gap: 8,
+  },
+  missingTitle: {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 20,
+    color: COLORS.ink,
+  },
+  missingBody: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 16,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.cream,

@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
-import { LOGO_GOLD, creamAlpha } from '../../theme';
+import { LOGO_RED } from '../../theme';
+import PaleGoldSurface from '../PaleGoldSurface';
 import { ONBOARDING_VISUAL_HEIGHT } from './onboardingLayout';
 
 type IonName = ComponentProps<typeof Ionicons>['name'];
@@ -14,9 +15,9 @@ type Props = {
 export default function GenoOnboardingSlideIcon({ name }: Props) {
   return (
     <View style={styles.slot}>
-      <View style={styles.disc}>
-        <Ionicons name={name} size={32} color={LOGO_GOLD} />
-      </View>
+      <PaleGoldSurface style={styles.disc}>
+        <Ionicons name={name} size={32} color={LOGO_RED} />
+      </PaleGoldSurface>
     </View>
   );
 }
@@ -34,8 +35,5 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: creamAlpha(0.14),
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
   },
 });

@@ -3,7 +3,6 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { GenoBondMark } from '../GenoSignaturePattern';
 import GenoGlowField from './GenoGlowField';
-import GenoHelixField from './GenoHelixField';
 import GenoSparkCeremony from './GenoSparkCeremony';
 import { GENO_VISUAL, type GenoChromeVariant } from './genoVisualTokens';
 import { COLORS } from '../../theme';
@@ -81,10 +80,6 @@ export default function GenoPremiumChrome({
         ? GENO_VISUAL.chrome.washDiscover
         : GENO_VISUAL.chrome.washLinen;
 
-  const helixOpacity = isDarkChrome
-    ? GENO_VISUAL.helix.opacity.rich
-    : GENO_VISUAL.helix.opacity.subtle;
-
   return (
     <View
       style={[styles.wrap, { backgroundColor: isDarkChrome ? COLORS.ink : COLORS.linen }]}
@@ -92,27 +87,6 @@ export default function GenoPremiumChrome({
     >
       <LinearGradient colors={washColors} style={StyleSheet.absoluteFill} />
       <GenoGlowField variant={isDarkChrome ? 'ink' : 'linen'} />
-
-      <Animated.View
-        style={[
-          isDiscover ? styles.helixLeft : styles.helixTop,
-          animated && { transform: [{ translateY }] },
-        ]}
-      >
-        <GenoHelixField
-          width={isDiscover ? 300 : 340}
-          height={isDiscover ? 140 : 160}
-          opacity={helixOpacity}
-        />
-      </Animated.View>
-
-      <View style={isDiscover ? styles.helixRight : styles.helixBottom}>
-        <GenoHelixField
-          width={isDiscover ? 260 : 280}
-          height={isDiscover ? 120 : 130}
-          opacity={helixOpacity * 0.65}
-        />
-      </View>
 
       <Animated.View style={[styles.bondMark, { opacity: pulse }]}>
         <GenoBondMark

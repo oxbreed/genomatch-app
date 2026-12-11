@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Animated, AppState, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Discovery from './Discovery';
+import GenotypeHub from './GenotypeHub';
 import Matches from './Matches';
 import Messages from './Messages';
 import Profile from './Profile';
@@ -18,7 +19,7 @@ import { getOpenChatMatchId } from '../src/lib/activeChat';
 import { getAuthenticatedUserId } from '../src/lib/auth';
 import type { DiscoveryProfile } from '../src/types/database';
 
-const TAB_IDS: GenoTabId[] = ['discover', 'matches', 'messages', 'profile'];
+const TAB_IDS: GenoTabId[] = ['hub', 'discover', 'matches', 'messages', 'profile'];
 
 type MainTabsProps = {
   onSignOut?: () => void;
@@ -27,7 +28,7 @@ type MainTabsProps = {
 function useTabSceneAnimation(activeTab: GenoTabId) {
   const scenes = useRef(
     Object.fromEntries(
-      TAB_IDS.map((id) => [id, new Animated.Value(id === 'discover' ? 1 : 0)])
+      TAB_IDS.map((id) => [id, new Animated.Value(id === 'hub' ? 1 : 0)])
     ) as Record<GenoTabId, Animated.Value>
   ).current;
 
@@ -46,7 +47,7 @@ function useTabSceneAnimation(activeTab: GenoTabId) {
 }
 
 export default function MainTabs({ onSignOut }: MainTabsProps) {
-  const [activeTab, setActiveTab] = useState<GenoTabId>('discover');
+  const [activeTab, setActiveTab] = useState<GenoTabId>('hub');
   const [openChatMatchId, setOpenChatMatchId] = useState<string | null>(null);
   const [openChatProfile, setOpenChatProfile] = useState<DiscoveryProfile | null>(null);
   const [matchCount, setMatchCount] = useState(0);
@@ -96,7 +97,7 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
             getOpenChatMatchId() !== row.match_id &&
             activeTabRef.current !== 'messages'
           ) {
-            void sendLocalNotification('New message', row.body, {
+            void sendLocalNotification('New message', 'New message', {
               kind: 'message',
               data: { type: 'message', matchId: row.match_id },
             }).catch(() => {});
@@ -107,7 +108,7 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
         },
         onNewMatch: () => {
           void refreshBadges();
-          void sendLocalNotification('New match on GenoMatch', 'You have a new genotype match!', {
+          void sendLocalNotification('New match', 'New match', {
             kind: 'match',
           }).catch(() => {});
         },
@@ -197,6 +198,14 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
       <StatusBar style="light" />
       <View style={styles.content}>
         {tabPane(
+          'hub',
+          <GenotypeHub
+            isActive={activeTab === 'hub'}
+            onFindPeople={() => setActiveTab('discover')}
+            onEditPreferences={() => setActiveTab('profile')}
+          />
+        )}
+        {tabPane(
           'discover',
           <Discovery
             isActive={activeTab === 'discover'}
@@ -225,7 +234,10 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
             onImmersiveChange={setImmersiveOverlay}
           />
         )}
-        {tabPane('profile', <Profile onSignOut={onSignOut} />)}
+        {tabPane(
+          'profile',
+          <Profile onSignOut={onSignOut} onImmersiveChange={setImmersiveOverlay} />
+        )}
       </View>
       {!immersiveOverlay ? (
         <View style={styles.tabBarOverlay} pointerEvents="box-none">
@@ -238,6 +250,7 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
 
 function tabsFromCounts(matchCount: number, unreadCount: number) {
   return [
+    { id: 'hub' as const, label: 'Hub', icon: 'home-outline' as const, iconActive: 'home' as const },
     { id: 'discover' as const, label: 'Discover', icon: 'search-outline' as const, iconActive: 'search' as const },
     {
       id: 'matches' as const,
@@ -248,12 +261,12 @@ function tabsFromCounts(matchCount: number, unreadCount: number) {
     },
     {
       id: 'messages' as const,
-      label: 'Messages',
+      label: 'Chats',
       icon: 'chatbubble-outline' as const,
       iconActive: 'chatbubble' as const,
       badge: unreadCount,
     },
-    { id: 'profile' as const, label: 'Profile', icon: 'person-outline' as const, iconActive: 'person' as const },
+    { id: 'profile' as const, label: 'You', icon: 'person-outline' as const, iconActive: 'person' as const },
   ];
 }
 

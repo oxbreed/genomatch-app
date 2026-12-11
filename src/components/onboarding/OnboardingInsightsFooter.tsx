@@ -49,7 +49,7 @@ export default function OnboardingInsightsFooter({
           onPress={onContinue}
         >
           <LinearGradient
-            colors={[COLORS.gold, '#F3DC95', '#96651F']}
+            colors={[COLORS.glossyRedHot, COLORS.logoRed, COLORS.logoRed]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.ctaGradient}

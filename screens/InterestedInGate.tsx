@@ -20,7 +20,10 @@ import {
   toggleDiscoveryInterest,
   type DiscoveryInterest,
 } from '../src/lib/discoveryInterest';
-import { saveInterestedIn } from '../src/lib/profiles';
+import { saveInterestedIn, savePreferredGenotypes } from '../src/lib/profiles';
+import GenotypePreferencePicker from '../src/components/auth/GenotypePreferencePicker';
+import type { Genotype } from '../src/types/database';
+import KnowYourGenotype from './KnowYourGenotype';
 import { COLORS, GLASS, RADIUS, SHADOWS } from '../src/theme';
 
 type Props = {
@@ -29,6 +32,8 @@ type Props = {
 
 export default function InterestedInGate({ onComplete }: Props) {
   const [interestedIn, setInterestedIn] = useState<DiscoveryInterest[]>([]);
+  const [preferredGenotypes, setPreferredGenotypes] = useState<Genotype[]>([]);
+  const [showEducation, setShowEducation] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const ctaScale = useRef(new Animated.Value(1)).current;
@@ -47,6 +52,7 @@ export default function InterestedInGate({ onComplete }: Props) {
     setSaving(true);
     try {
       await saveInterestedIn(orderDiscoveryInterests(interestedIn));
+      await savePreferredGenotypes(preferredGenotypes);
       onComplete();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your preference. Please try again.');
@@ -54,6 +60,10 @@ export default function InterestedInGate({ onComplete }: Props) {
       setSaving(false);
     }
   };
+
+  if (showEducation) {
+    return <KnowYourGenotype onBack={() => setShowEducation(false)} />;
+  }
 
   return (
     <View style={styles.container}>
@@ -80,6 +90,11 @@ export default function InterestedInGate({ onComplete }: Props) {
               <Text style={styles.label}>Show me</Text>
               <Text style={styles.hint}>Women and Men can be combined. Everyone is open to all.</Text>
               <DiscoveryInterestPicker selected={interestedIn} onToggle={handleToggle} />
+              <GenotypePreferencePicker
+                selected={preferredGenotypes}
+                onChange={setPreferredGenotypes}
+                onGetTested={() => setShowEducation(true)}
+              />
             </View>
           </GenoFormCard>
         </ScrollView>
@@ -110,7 +125,7 @@ export default function InterestedInGate({ onComplete }: Props) {
               onPress={() => void handleContinue()}
             >
               <LinearGradient
-                colors={[COLORS.gold, COLORS.goldDeep]}
+                colors={[COLORS.glossyRedHot, COLORS.logoRed]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.ctaBtn}
@@ -179,7 +194,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     borderTopWidth: 1,
     borderTopColor: GLASS.insetBorder,
-    backgroundColor: 'rgba(11, 12, 14, 0.92)',
+    backgroundColor: 'rgba(138, 11, 12, 0.92)',
   },
   error: {
     color: COLORS.error,

@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import GenoMatchLogo from '../GenoMatchLogo';
-import { getMatchHeadline } from '../../lib/lifestyleMatch';
 import { FONT_FAMILY, COLORS } from '../../theme';
 
 type Props = {
@@ -20,7 +19,6 @@ export default function MatchProfileCard({
   onViewReport,
   ctaLabel = 'View Full Report',
 }: Props) {
-  const headline = getMatchHeadline(percent);
   const yours = yourTraits.filter(Boolean).slice(0, 2);
   const theirs = theirTraits.filter(Boolean).slice(0, 2);
 
@@ -31,10 +29,8 @@ export default function MatchProfileCard({
       <Text style={styles.kicker}>Match profile</Text>
 
       <View style={styles.scoreCard}>
-        <Text style={styles.percent}>{percent}%</Text>
-        <Text style={styles.scoreLabel}>Lifestyle Match</Text>
-        <Text style={styles.headline}>{headline}</Text>
-        <Text style={styles.scoreCaption}>Based on shared interests &amp; goals</Text>
+        <Text style={styles.scoreLabel}>Shared interests</Text>
+        <Text style={styles.scoreCaption}>Letters on a profile are what each person entered.</Text>
       </View>
 
       {yours.length > 0 || theirs.length > 0 ? (

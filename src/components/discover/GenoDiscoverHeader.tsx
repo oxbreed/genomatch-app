@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     letterSpacing: 0.05,
-    color: 'rgba(11, 12, 14, 0.55)',
+    color: 'rgba(138, 11, 12, 0.55)',
     minWidth: 0,
     flexShrink: 1,
   },

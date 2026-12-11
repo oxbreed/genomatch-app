@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics';
 import { GenoBondMark, GenoSignaturePattern } from '../../brand';
 import MatchCardActions from './MatchCardActions';
 import ProfileAvatar from '../ProfileAvatar';
-import { FONT_FAMILY, COLORS } from '../../theme';
+import { FONT_FAMILY, COLORS, inkAlpha } from '../../theme';
 import type { DiscoveryProfile } from '../../types/database';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -243,7 +243,7 @@ export default function DiscoverMatchCelebration({
     <Modal visible={visible} transparent animationType="none" statusBarTranslucent>
       <Animated.View style={[styles.backdrop, { opacity: backdrop }]}>
         <LinearGradient
-          colors={['#061810', 'rgba(11, 12, 14, 0.96)', COLORS.ink]}
+          colors={[COLORS.brandBlack, inkAlpha(0.96), COLORS.brandBlack]}
           locations={[0, 0.45, 1]}
           style={StyleSheet.absoluteFill}
         />
@@ -256,11 +256,9 @@ export default function DiscoverMatchCelebration({
         </View>
 
         <View style={styles.patternWrap} pointerEvents="none">
-          <GenoSignaturePattern width={SCREEN_WIDTH} height={220} opacity={0.28} />
         </View>
 
         <View style={styles.patternWrapBottom} pointerEvents="none">
-          <GenoSignaturePattern width={SCREEN_WIDTH * 0.85} height={160} opacity={0.18} />
         </View>
 
         <Animated.View
@@ -280,13 +278,12 @@ export default function DiscoverMatchCelebration({
           >
             <View style={styles.cardInner}>
               <LinearGradient
-                colors={['#C62222', '#8A0B0C', COLORS.ink]}
+                colors={['#C62222', '#C62222', COLORS.ink]}
                 start={{ x: 0.2, y: 0 }}
                 end={{ x: 0.8, y: 1 }}
                 style={styles.cardGradient}
               >
                 <View style={styles.cardPattern} pointerEvents="none">
-                  <GenoSignaturePattern width={300} height={140} opacity={0.22} />
                 </View>
 
                 <View style={styles.crownRow}>
@@ -347,7 +344,7 @@ export default function DiscoverMatchCelebration({
 
                     <Animated.View style={[styles.bondCenter, { transform: [{ scale: bondPulse }] }]}>
                       <LinearGradient
-                        colors={['rgba(201, 154, 75, 0.35)', 'rgba(11, 12, 14, 0.2)']}
+                        colors={['rgba(201, 154, 75, 0.35)', 'rgba(138, 11, 12, 0.2)']}
                         style={styles.bondGlow}
                       >
                         <GenoBondMark size={56} opacity={1} />
@@ -582,7 +579,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     borderWidth: 2,
     borderColor: 'rgba(201, 154, 75, 0.5)',
-    backgroundColor: 'rgba(11, 12, 14, 0.6)',
+    backgroundColor: 'rgba(138, 11, 12, 0.6)',
   },
   youRing: {
     width: 68,
@@ -640,7 +637,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.gold,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(11, 12, 14, 0.5)',
+    backgroundColor: 'rgba(138, 11, 12, 0.5)',
   },
   compatPercent: {
     fontFamily: FONT_FAMILY.gothamBold,

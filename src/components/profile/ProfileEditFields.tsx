@@ -1,6 +1,5 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { GenoHelixField } from '../../brand/graphics';
 import { FONT_FAMILY, COLORS } from '../../theme';
 import { PROFILE } from './profileTokens';
 
@@ -51,10 +50,6 @@ export default function ProfileEditFields({
 }: Props) {
   return (
     <View style={styles.wrap}>
-      <View style={styles.pattern} pointerEvents="none">
-        <GenoHelixField width={140} height={56} opacity={0.1} />
-      </View>
-
       {!hideHint && (showBio || showInterests) ? (
         <Text style={styles.hint}>Refine how matches see your bond profile</Text>
       ) : null}
@@ -90,7 +85,7 @@ export default function ProfileEditFields({
                 <Pressable key={item} onPress={() => onToggleInterest(item)}>
                   {active ? (
                     <LinearGradient
-                      colors={[COLORS.gold, '#96651F']}
+                      colors={[COLORS.glossyRedHot, COLORS.logoRed]}
                       style={styles.chipActive}
                     >
                       <Text style={styles.chipTextActive}>{item}</Text>
@@ -116,7 +111,7 @@ export default function ProfileEditFields({
               return (
                 <Pressable key={g.id} onPress={() => onSelectGoal(g.id)}>
                   {selected ? (
-                    <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.goalChipActive}>
+                    <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.goalChipActive}>
                       <Text style={styles.goalTextActive}>{g.label}</Text>
                     </LinearGradient>
                   ) : (
@@ -165,7 +160,7 @@ const styles = StyleSheet.create({
     color: COLORS.label,
   },
   counterWarn: {
-    color: COLORS.goldDeep,
+    color: COLORS.text,
     fontFamily: FONT_FAMILY.gothamBold,
   },
   labelSpaced: { marginTop: 14, marginBottom: 8 },

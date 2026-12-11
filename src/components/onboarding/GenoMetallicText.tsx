@@ -14,10 +14,8 @@ import {
   CREAM,
   LOGO_GOLD,
   LOGO_GOLD_BRIGHT,
-  LOGO_GOLD_DEEP,
   LOGO_RED,
   LOGO_RED_BRIGHT,
-  LOGO_RED_DEEP,
   creamAlpha,
 } from '../../theme';
 import { useMetallicShimmer } from './useMetallicShimmer';
@@ -34,8 +32,8 @@ type Props = {
 };
 
 const GRADIENTS: Record<GenoMetallicTone, readonly [string, string, string]> = {
-  gold: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD_DEEP],
-  red: [LOGO_RED_BRIGHT, LOGO_RED, LOGO_RED_DEEP],
+  gold: [LOGO_GOLD_BRIGHT, LOGO_GOLD, LOGO_GOLD],
+  red: [LOGO_RED_BRIGHT, LOGO_RED, LOGO_RED],
   charcoal: ['#C8C2BA', CREAM, '#A8A29C'],
   trust: ['#B8B0A6', creamAlpha(0.85), '#7A746E'],
   white: ['#FFFFFF', '#FFF9F2', '#F2EBE2'],

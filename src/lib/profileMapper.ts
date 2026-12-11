@@ -1,4 +1,6 @@
+import { COLORS, LOGO_GOLD, LOGO_RED } from '../theme';
 import type { DiscoveryProfile, DistanceBand, Genotype, ProfileRow } from '../types/database';
+import { isGenotypeVerified } from './genotypeVerified';
 import { computeLifestyleMatch } from './lifestyleMatch';
 import { isNewMember, resolvePresenceState } from './presence';
 import { ageFromDateOfBirth } from './validation';
@@ -6,11 +8,11 @@ import { ageFromDateOfBirth } from './validation';
 export { ageFromDateOfBirth };
 
 const GRADIENTS: [string, string][] = [
-  ['#C62222', '#0B0C0E'],
-  ['#C99A4B', '#15171A'],
-  ['#185FA5', '#0D47A1'],
-  ['#6A4C93', '#4A2C6A'],
-  ['#C99A4B', '#8B6914'],
+  [LOGO_RED, COLORS.brandBlack],
+  [LOGO_GOLD, COLORS.blackSoft],
+  [LOGO_RED, COLORS.brandBlack],
+  [LOGO_GOLD, COLORS.blackSoft],
+  [LOGO_RED, COLORS.hero],
 ];
 
 export function gradientFromId(id: string): [string, string] {
@@ -21,28 +23,34 @@ export function gradientFromId(id: string): [string, string] {
   return GRADIENTS[hash % GRADIENTS.length];
 }
 
+/** Stock demo portraits must not render in preview or release. */
+function isDemoPortrait(url: string): boolean {
+  return url.includes('genomatch.app/demo/');
+}
+
 /** Ordered gallery URLs; avatar_url is always first when present. */
 export function resolveProfilePhotos(
   avatarUrl: string | null,
   photos: string[] | null | undefined
 ): string[] {
-  const fromColumn = (photos ?? []).map((u) => u?.trim()).filter(Boolean) as string[];
+  const fromColumn = (photos ?? [])
+    .map((u) => u?.trim())
+    .filter((u): u is string => Boolean(u) && !isDemoPortrait(u));
   const avatar = avatarUrl?.trim();
+  const safeAvatar = avatar && !isDemoPortrait(avatar) ? avatar : '';
 
   if (fromColumn.length > 0) {
-    if (avatar && fromColumn[0] !== avatar) {
-      const rest = fromColumn.filter((u) => u !== avatar);
-      return [avatar, ...rest];
+    if (safeAvatar && fromColumn[0] !== safeAvatar) {
+      const rest = fromColumn.filter((u) => u !== safeAvatar);
+      return [safeAvatar, ...rest];
     }
     return fromColumn;
   }
 
-  return avatar ? [avatar] : [];
+  return safeAvatar ? [safeAvatar] : [];
 }
 
-export function isGenotypeVerified(row: Pick<ProfileRow, 'genotype_verified' | 'verification_status'>): boolean {
-  return row.genotype_verified === true || row.verification_status === 'verified';
-}
+export { isGenotypeVerified } from './genotypeVerified';
 
 export function mapProfileRow(
   row: ProfileRow,

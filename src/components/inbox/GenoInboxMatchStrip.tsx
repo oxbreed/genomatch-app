@@ -49,7 +49,7 @@ export default function GenoInboxMatchStrip({ matches, onOpenMatch }: Props) {
                 {item.profile.name.split(' ')[0]}
               </Text>
               {isNew ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.newDot}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.newDot}>
                   <View style={styles.newDotInner} />
                 </LinearGradient>
               ) : null}

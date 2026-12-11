@@ -1,119 +1,70 @@
 import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, StyleSheet, View } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { BRAND_BLACK, LOGO_GOLD, MOTION } from '../../theme';
-import {
-  ONBOARDING_LOGO_HEIGHT,
-  ONBOARDING_LOGO_WIDTH,
-} from './onboardingLayout';
-import { RIBBON_POSTER } from '../../brand/ribbonPoster';
+import { StatusBar } from 'expo-status-bar';
+import { GenoMatchName } from './GenoWordmark';
+import { SPLASH_BLACK } from '../../theme';
 
-const MIN_DISPLAY_MS = 1200;
-const ABSOLUTE_CAP_MS = 12000;
-const FADE_OUT_MS = 240;
+const FADE_MS = 400;
+const LOGO_SIZE = 200;
 
 type Props = {
-  /** Keep the splash up (with spinner) until fonts/session are ready. */
-  hold?: boolean;
-  bootstrapping?: boolean;
-  onFinish: () => void;
+  ready: boolean;
+  onLayout: () => void;
+  onFinished: () => void;
 };
 
-/** Cold open — crisp transparent ribbon (expo-image for sharper decode) */
-export default function GenoSplashScreen({ hold = false, bootstrapping, onFinish }: Props) {
-  const finished = useRef(false);
-  const pendingExit = useRef(false);
-  const beginExitRef = useRef<() => void>(() => {});
-  const holdRef = useRef(hold);
-  const onFinishRef = useRef(onFinish);
+/** Black field matching the native splash, then one fade into the next screen. */
+export default function GenoSplashScreen({ ready, onLayout, onFinished }: Props) {
   const opacity = useRef(new Animated.Value(1)).current;
-  const scale = useRef(new Animated.Value(0.985)).current;
-
-  holdRef.current = hold;
-
-  useEffect(() => {
-    onFinishRef.current = onFinish;
-  }, [onFinish]);
+  const scale = useRef(new Animated.Value(1)).current;
+  const finished = useRef(false);
 
   useEffect(() => {
-    Animated.spring(scale, {
-      toValue: 1,
-      friction: 9,
-      tension: 80,
-      useNativeDriver: true,
-    }).start();
-  }, [scale]);
-
-  useEffect(() => {
-    const beginExit = (force = false) => {
-      if (finished.current) return;
-      if (!force && holdRef.current) {
-        pendingExit.current = true;
-        return;
-      }
-      finished.current = true;
-      pendingExit.current = false;
+    if (!ready || finished.current) return;
+    finished.current = true;
+    Animated.parallel([
       Animated.timing(opacity, {
         toValue: 0,
-        duration: FADE_OUT_MS,
-        easing: MOTION.easing.out,
+        duration: FADE_MS,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
-      }).start(() => {
-        onFinishRef.current();
-      });
-    };
-
-    beginExitRef.current = () => beginExit(false);
-    const minTimer = setTimeout(() => beginExit(false), MIN_DISPLAY_MS);
-    const capTimer = setTimeout(() => beginExit(true), ABSOLUTE_CAP_MS);
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(capTimer);
-    };
-  }, [opacity]);
-
-  useEffect(() => {
-    if (!hold && pendingExit.current) {
-      beginExitRef.current();
-    }
-  }, [hold]);
+      }),
+      Animated.timing(scale, {
+        toValue: 1.06,
+        duration: FADE_MS,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start(({ finished: done }) => {
+      if (done) onFinished();
+    });
+  }, [onFinished, opacity, ready, scale]);
 
   return (
-    <View style={styles.root}>
-      <Animated.View style={[styles.layer, { opacity, transform: [{ scale }] }]}>
+    <Animated.View onLayout={onLayout} pointerEvents="none" style={[styles.root, { opacity }]}>
+      <StatusBar style="light" />
+      <Animated.View style={[styles.mark, { transform: [{ scale }] }]}>
         <Image
-          source={RIBBON_POSTER}
-          style={{
-            width: ONBOARDING_LOGO_WIDTH,
-            height: ONBOARDING_LOGO_HEIGHT,
-          }}
+          source={require('../../../assets/splash-icon.png')}
+          style={styles.logo}
           contentFit="contain"
           transition={0}
-          cachePolicy="none"
-          accessibilityLabel="GenoMatch logo"
+          accessibilityLabel="GenoMatch"
         />
-
-        {bootstrapping ? (
-          <ActivityIndicator style={styles.spinner} size="small" color={LOGO_GOLD} />
-        ) : null}
+        <GenoMatchName size={22} />
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
-    flex: 1,
-    backgroundColor: BRAND_BLACK,
-  },
-  layer: {
-    flex: 1,
+    ...StyleSheet.absoluteFill,
+    backgroundColor: SPLASH_BLACK,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 24,
   },
-  spinner: {
-    position: 'absolute',
-    bottom: '14%',
-  },
+  mark: { alignItems: 'center' },
+  logo: { width: LOGO_SIZE, height: LOGO_SIZE },
 });

@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import EmptyState from '../src/components/EmptyState';
 import { GenoPremiumChrome, GenoLogoCeremony } from '../src/brand/graphics';
@@ -22,7 +23,7 @@ import MatchListCard, { isRecentMatch } from '../src/components/matches/MatchLis
 import { logAuthState } from '../src/lib/auth';
 import { pickNewMatches } from '../src/lib/inboxMatches';
 import { fetchConversations } from '../src/lib/messages';
-import { TAB_SCENE_BOTTOM_PADDING } from '../src/components/navigation/tabBarLayout';
+import { tabSceneBottomPadding } from '../src/components/navigation/tabBarLayout';
 import { FONT_FAMILY, COLORS, MOTION } from '../src/theme';
 import type {
   ConversationPreview,
@@ -39,6 +40,7 @@ type MatchesProps = {
 };
 
 export default function Matches({ isActive, onStartChat, onImmersiveChange }: MatchesProps) {
+  const insets = useSafeAreaInsets();
   const [matches, setMatches] = useState<MatchWithProfile[]>([]);
   const [conversations, setConversations] = useState<ConversationPreview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -175,7 +177,10 @@ export default function Matches({ isActive, onStartChat, onImmersiveChange }: Ma
           <FlatList
             data={sortedMatches}
             keyExtractor={(item) => item.matchId}
-            contentContainerStyle={matches.length === 0 ? styles.emptyList : styles.list}
+            contentContainerStyle={[
+              matches.length === 0 ? styles.emptyList : styles.list,
+              { paddingBottom: tabSceneBottomPadding(insets.bottom) },
+            ]}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -223,6 +228,6 @@ const styles = StyleSheet.create({
     color: COLORS.label,
   },
   listWrap: { flex: 1 },
-  list: { paddingTop: 4, paddingBottom: TAB_SCENE_BOTTOM_PADDING },
+  list: { paddingTop: 4 },
   emptyList: { flexGrow: 1 },
 });

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
-import { COLORS, LOGO_GOLD, TYPOGRAPHY, creamAlpha } from '../../theme';
+import { COLORS, TYPOGRAPHY } from '../../theme';
 import type { GenoOnboardingSlide } from './onboardingSlides';
 import GenoOnboardingHeroCluster from './GenoOnboardingHeroCluster';
 import GenoOnboardingSlideIcon from './GenoOnboardingSlideIcon';
@@ -23,7 +23,7 @@ function FeatureList({ items }: { items: readonly [string, string] }) {
     <View style={styles.featureCard}>
       {items.map((line) => (
         <View key={line} style={styles.featureRow}>
-          <Ionicons name="checkmark" size={14} color={LOGO_GOLD} />
+          <Ionicons name="checkmark" size={14} color={COLORS.logoRed} />
           <Text style={styles.featureText}>{line}</Text>
         </View>
       ))}
@@ -87,21 +87,21 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.marketingKicker,
     fontSize: 11,
     letterSpacing: 1.8,
-    color: LOGO_GOLD,
+    color: COLORS.logoRed,
     textAlign: 'center',
   },
   title: {
     ...TYPOGRAPHY.serifTitle,
     fontSize: 26,
     lineHeight: 32,
-    color: COLORS.textOnDark,
+    color: COLORS.text,
     textAlign: 'center',
   },
   body: {
     ...TYPOGRAPHY.body,
     fontSize: 15,
     lineHeight: 23,
-    color: creamAlpha(0.72),
+    color: COLORS.textMuted,
     textAlign: 'center',
     maxWidth: 320,
   },
@@ -112,8 +112,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 12,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: creamAlpha(0.1),
-    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+    borderColor: 'rgba(201, 154, 75, 0.45)',
+    backgroundColor: COLORS.white,
   },
   featureRow: {
     flexDirection: 'row',
@@ -125,6 +125,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 20,
-    color: creamAlpha(0.88),
+    color: COLORS.text,
   },
 });

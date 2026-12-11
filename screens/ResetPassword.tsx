@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
-import { GenoLogoCeremony, GenoPremiumChrome } from '../src/brand/graphics';
+import { GenoLogoCeremony, GenoMirrorRedFill, GenoPremiumChrome } from '../src/brand/graphics';
 import { AuthFormCard } from '../src/components/auth';
 import { COLORS, RADIUS, SHADOWS } from '../src/theme';
 import { FONT_FAMILY, GLASS } from '../src/theme';
@@ -222,8 +222,8 @@ export default function ResetPassword({
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <GenoPremiumChrome variant="ink" />
-      <StatusBar style="light" />
+      <GenoPremiumChrome variant="linen" />
+      <StatusBar style="dark" />
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
@@ -273,7 +273,7 @@ export default function ResetPassword({
                 hitSlop={8}
               >
                 {resending ? (
-                  <ActivityIndicator color={COLORS.hero} size="small" />
+                  <ActivityIndicator color={COLORS.logoRed} size="small" />
                 ) : (
                   <Text
                     style={[
@@ -340,14 +340,16 @@ export default function ResetPassword({
               onPress={() => void handleSubmit()}
               disabled={loading || (sessionExpired && !requiresOtp)}
             >
-              {loading ? (
-                <View style={styles.submitContent}>
-                  <ActivityIndicator color={COLORS.hero} size="small" />
-                  <Text style={styles.submitText}>Updating…</Text>
-                </View>
-              ) : (
-                <Text style={styles.submitText}>Submit</Text>
-              )}
+              <GenoMirrorRedFill style={styles.submitFill}>
+                {loading ? (
+                  <View style={styles.submitContent}>
+                    <ActivityIndicator color={COLORS.white} size="small" />
+                    <Text style={styles.submitText}>Updating…</Text>
+                  </View>
+                ) : (
+                  <Text style={styles.submitText}>Submit</Text>
+                )}
+              </GenoMirrorRedFill>
             </Pressable>
           </Animated.View>
 
@@ -365,7 +367,7 @@ export default function ResetPassword({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.cream,
   },
   scroll: {
     paddingHorizontal: 20,
@@ -409,7 +411,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.textOnDark,
+    color: COLORS.text,
     fontSize: 34,
     lineHeight: 39,
     letterSpacing: -0.7,
@@ -417,14 +419,14 @@ const styles = StyleSheet.create({
     maxWidth: '95%',
   },
   subtitle: {
-    color: COLORS.textMutedOnDark,
+    color: COLORS.textMuted,
     fontSize: 15,
     lineHeight: 24,
     fontWeight: '500',
     maxWidth: '96%',
   },
   hint: {
-    color: 'rgba(198, 34, 34, 0.65)',
+    color: COLORS.textMuted,
     fontSize: 13,
     lineHeight: 18,
     fontWeight: '500',
@@ -432,7 +434,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   label: {
-    color: COLORS.hero,
+    color: COLORS.text,
     fontSize: 14,
     fontWeight: '700',
     marginBottom: 8,
@@ -446,7 +448,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(198, 34, 34, 0.18)',
     backgroundColor: GLASS.insetFill,
     paddingHorizontal: 14,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: 8,
@@ -460,12 +462,12 @@ const styles = StyleSheet.create({
   },
   resendText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: '#8C6A00',
+    color: COLORS.logoRed,
     fontSize: 13,
     letterSpacing: 0.1,
   },
   resendTextDisabled: {
-    color: 'rgba(198, 34, 34, 0.45)',
+    color: COLORS.textMuted,
   },
   input: {
     height: 54,
@@ -474,7 +476,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(198, 34, 34, 0.18)',
     backgroundColor: GLASS.insetFill,
     paddingHorizontal: 14,
-    color: '#1D2B23',
+    color: COLORS.ink,
     fontSize: 16,
     fontWeight: '500',
   },
@@ -488,7 +490,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   togglePassText: {
-    color: COLORS.hero,
+    fontFamily: FONT_FAMILY.gothamBold,
+    color: COLORS.logoRed,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 8,
@@ -496,7 +499,7 @@ const styles = StyleSheet.create({
   },
   error: {
     marginTop: 12,
-    color: '#A32D2D',
+    color: COLORS.logoRed,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -504,7 +507,10 @@ const styles = StyleSheet.create({
     marginTop: 18,
     height: 56,
     borderRadius: 15,
-    backgroundColor: COLORS.gold,
+    overflow: 'hidden',
+  },
+  submitFill: {
+    height: 56,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -517,7 +523,8 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   submitText: {
-    color: COLORS.hero,
+    fontFamily: FONT_FAMILY.gothamBold,
+    color: COLORS.white,
     fontSize: 17,
     fontWeight: '700',
     letterSpacing: 0.1,
@@ -528,11 +535,11 @@ const styles = StyleSheet.create({
   },
   createText: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: 'rgba(198, 34, 34, 0.65)',
+    color: COLORS.textMuted,
     fontSize: 14,
   },
   createBold: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.hero,
+    color: COLORS.logoRed,
   },
 });

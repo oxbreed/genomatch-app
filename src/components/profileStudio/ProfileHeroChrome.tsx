@@ -17,7 +17,7 @@ export default function ProfileHeroChrome({ studio, height, children }: Props) {
         <View style={[styles.viewHero, { height }, SHADOWS.cardElevated]}>
           {children}
           <LinearGradient
-            colors={['transparent', 'rgba(11, 12, 14, 0.28)']}
+            colors={['transparent', 'rgba(138, 11, 12, 0.28)']}
             style={styles.viewVignette}
             pointerEvents="none"
           />
@@ -44,7 +44,7 @@ export default function ProfileHeroChrome({ studio, height, children }: Props) {
             pointerEvents="none"
           />
           <LinearGradient
-            colors={['transparent', 'rgba(11, 12, 14, 0.35)']}
+            colors={['transparent', 'rgba(138, 11, 12, 0.35)']}
             style={styles.bottomVignette}
             pointerEvents="none"
           />
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
     borderRadius: RADIUS.xl,
-    backgroundColor: 'rgba(11, 12, 14, 0.82)',
+    backgroundColor: 'rgba(138, 11, 12, 0.82)',
   },
   viewVignette: {
     position: 'absolute',
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
     borderRadius: RADIUS.xl - 1.5,
-    backgroundColor: 'rgba(11, 12, 14, 0.82)',
+    backgroundColor: 'rgba(138, 11, 12, 0.82)',
   },
   topAccent: {
     position: 'absolute',

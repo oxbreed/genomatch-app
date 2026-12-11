@@ -32,7 +32,6 @@ export default function MatchListCard({
   onUnmatch,
 }: Props) {
   const { profile } = item;
-  const compatHigh = profile.lifestyleMatch >= 80;
   const isNew = isRecentMatch(item.matchedAt);
   const summaryText = profile.city
     ? formatLocationLine(profile.city, profile.distanceBand)
@@ -70,18 +69,6 @@ export default function MatchListCard({
               isNewMember={profile.isNewMember}
               compact
             />
-            <LinearGradient
-              colors={
-                compatHigh
-                  ? ['rgba(201, 154, 75, 0.35)', 'rgba(201, 154, 75, 0.12)']
-                  : ['rgba(255, 255, 255, 0.65)', 'rgba(255, 255, 255, 0.35)']
-              }
-              style={styles.compatPill}
-            >
-              <Text style={[styles.pct, compatHigh && styles.pctHigh]}>
-                {profile.lifestyleMatch}%
-              </Text>
-            </LinearGradient>
           </View>
           {summaryText ? (
             <Text style={styles.summary} numberOfLines={1}>

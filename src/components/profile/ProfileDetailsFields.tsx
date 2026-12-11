@@ -1,7 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { GenoHelixField } from '../../brand/graphics';
 import {
   EDUCATION_OPTIONS,
   HABIT_OPTIONS,
@@ -59,7 +58,7 @@ function HabitSection({
               onPress={() => onSelect(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (
@@ -91,10 +90,6 @@ export default function ProfileDetailsFields({
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.pattern} pointerEvents="none">
-        <GenoHelixField width={140} height={56} opacity={0.1} />
-      </View>
-
       <View style={styles.fieldHeader}>
         <View style={styles.iconRing}>
           <Ionicons name="resize-outline" size={16} color={COLORS.gold} />
@@ -121,7 +116,7 @@ export default function ProfileDetailsFields({
           return (
             <Pressable key={cm} onPress={() => onSelectHeight(active ? null : cm)}>
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.heightChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.heightChipActive}>
                   <Text style={styles.heightChipTextActive}>{label}</Text>
                 </LinearGradient>
               ) : (
@@ -175,7 +170,7 @@ export default function ProfileDetailsFields({
               onPress={() => onSelectReligion(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (
@@ -224,7 +219,7 @@ export default function ProfileDetailsFields({
               onPress={() => onSelectEducation(active ? '' : opt.id)}
             >
               {active ? (
-                <LinearGradient colors={[COLORS.gold, '#96651F']} style={styles.religionChipActive}>
+                <LinearGradient colors={[COLORS.glossyRedHot, COLORS.logoRed]} style={styles.religionChipActive}>
                   <Text style={styles.religionTextActive}>{opt.label}</Text>
                 </LinearGradient>
               ) : (

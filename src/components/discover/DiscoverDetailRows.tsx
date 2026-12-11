@@ -22,7 +22,7 @@ export default function DiscoverDetailRows({ rows }: Props) {
         return (
           <View key={`${row.icon}-${row.label}`} style={[styles.row, !isLast && styles.rowBorder]}>
             <View style={styles.iconRing}>
-              <Ionicons name={row.icon} size={17} color={COLORS.goldDeep} />
+              <Ionicons name={row.icon} size={17} color={COLORS.text} />
             </View>
             <Text style={styles.label}>{row.label}</Text>
           </View>
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   rowBorder: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(11, 12, 14, 0.10)',
+    borderBottomColor: 'rgba(138, 11, 12, 0.10)',
   },
   iconRing: {
     width: 38,

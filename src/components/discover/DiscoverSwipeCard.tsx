@@ -118,13 +118,13 @@ export default function DiscoverSwipeCard({
       />
 
       <LinearGradient
-        colors={['rgba(11, 12, 14, 0.22)', 'transparent']}
+        colors={['rgba(138, 11, 12, 0.22)', 'transparent']}
         style={styles.cardTopShade}
         pointerEvents="none"
       />
 
       <LinearGradient
-        colors={['transparent', 'rgba(11, 12, 14, 0.5)', 'rgba(11, 12, 14, 0.88)']}
+        colors={['transparent', 'rgba(138, 11, 12, 0.5)', 'rgba(138, 11, 12, 0.88)']}
         locations={[0, 0.45, 1]}
         style={styles.cardBottomShade}
         pointerEvents="none"
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.4,
     flexShrink: 1,
     minWidth: 0,
-    textShadowColor: 'rgba(11, 12, 14, 0.45)',
+    textShadowColor: 'rgba(138, 11, 12, 0.45)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
   },
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(11, 12, 14, 0.5)',
+    backgroundColor: 'rgba(138, 11, 12, 0.5)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.28)',
     alignItems: 'center',

@@ -148,9 +148,9 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 999,
     // The card is opaque paper now, so a white-on-white pill has no edge.
-    backgroundColor: 'rgba(11, 12, 14, 0.04)',
+    backgroundColor: 'rgba(138, 11, 12, 0.04)',
     borderWidth: 1,
-    borderColor: 'rgba(11, 12, 14, 0.12)',
+    borderColor: 'rgba(138, 11, 12, 0.12)',
   },
   chipText: {
     ...PROFILE_TYPE.chip,
@@ -165,9 +165,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 11,
     borderRadius: 12,
-    backgroundColor: 'rgba(11, 12, 14, 0.04)',
+    backgroundColor: 'rgba(138, 11, 12, 0.04)',
     borderWidth: 1,
-    borderColor: 'rgba(11, 12, 14, 0.12)',
+    borderColor: 'rgba(138, 11, 12, 0.12)',
   },
   goalText: {
     ...PROFILE_TYPE.goal,

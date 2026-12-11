@@ -13,10 +13,13 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import About from './About';
+import KnowYourGenotype from './KnowYourGenotype';
 import CommunityGuidelines from './CommunityGuidelines';
 import PrivacyPolicy from './PrivacyPolicy';
 import TermsOfService from './TermsOfService';
 import IdentityVerification from './IdentityVerification';
+import { identityReviewState, type IdentityReviewState } from '../src/lib/identityReview';
+import { getMyIdentityStatus } from '../src/lib/identityVerification';
 import { GenoPremiumChrome, GenoLogoCeremony } from '../src/brand/graphics';
 import EmptyState from '../src/components/EmptyState';
 import { GenoInboxHeader, GenoInboxIconButton, GenoInboxRetryPanel } from '../src/components/inbox';
@@ -33,6 +36,7 @@ import {
   ProfileStudioCTA,
   ProfileViewSections,
   ProfileIdentityFields,
+  GenotypePreferencesPanel,
 } from '../src/components/profile';
 import {
   ProfileHeroChrome,
@@ -57,6 +61,7 @@ import {
   updateVerifiedCityFromDevice,
   type CityUpdateEligibility,
 } from '../src/lib/cityUpdate';
+import { countVisibleLikesReceived } from '../src/lib/likes';
 import { fetchMatches } from '../src/lib/matches';
 import {
   getCurrentProfile,
@@ -74,7 +79,7 @@ const HERO_HEIGHT = 288;
 const HERO_HEIGHT_STUDIO = 200;
 const AUTOSAVE_MS = 1200;
 
-type ProfileProps = { onSignOut?: () => void };
+type ProfileProps = { onSignOut?: () => void; onImmersiveChange?: (immersive: boolean) => void };
 
 type EditableProfile = {
   displayName: string;
@@ -163,7 +168,7 @@ function buildVerificationInput(
   };
 }
 
-export default function Profile({ onSignOut }: ProfileProps) {
+export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) {
   const [profile, setProfile] = useState<EditableProfile | null>(null);
   const [draft, setDraft] = useState<EditableProfile | null>(null);
   const [editing, setEditing] = useState(false);
@@ -174,10 +179,17 @@ export default function Profile({ onSignOut }: ProfileProps) {
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [showEducation, setShowEducation] = useState(false);
   const [showCommunityGuidelines, setShowCommunityGuidelines] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showPhotoReview, setShowPhotoReview] = useState(false);
+  const [selfieReview, setSelfieReview] = useState<IdentityReviewState | 'unknown'>('unknown');
+
+  useEffect(() => {
+    onImmersiveChange?.(showPhotoReview);
+    return () => onImmersiveChange?.(false);
+  }, [onImmersiveChange, showPhotoReview]);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [locatingCity, setLocatingCity] = useState(false);
@@ -238,6 +250,13 @@ export default function Profile({ onSignOut }: ProfileProps) {
       setProfile(loaded);
       setDraft(loaded);
 
+      try {
+        const identity = await getMyIdentityStatus();
+        setSelfieReview(identityReviewState(identity.status));
+      } catch {
+        setSelfieReview('none');
+      }
+
       if (loaded.genotypeVerified) {
         try {
           setCityUpdateEligibility(await fetchCityUpdateEligibility());
@@ -254,11 +273,11 @@ export default function Profile({ onSignOut }: ProfileProps) {
         try {
           const [matchResult, likesResult] = await Promise.all([
             fetchMatches(),
-            supabase.from('likes').select('id', { count: 'exact', head: true }).eq('liked_id', userId),
+            countVisibleLikesReceived(userId),
           ]);
           setStats({
             matches: matchResult.matches.length,
-            likesReceived: likesResult.count ?? 0,
+            likesReceived: likesResult,
             profileViews: 0,
           });
         } catch {
@@ -689,6 +708,9 @@ export default function Profile({ onSignOut }: ProfileProps) {
     );
   }
 
+  if (showEducation) {
+    return <KnowYourGenotype onBack={() => setShowEducation(false)} />;
+  }
   if (showAbout) {
     return <About onBack={() => setShowAbout(false)} />;
   }
@@ -701,11 +723,28 @@ export default function Profile({ onSignOut }: ProfileProps) {
   if (showTerms) {
     return <TermsOfService onBack={() => setShowTerms(false)} />;
   }
+  const handleSelfieSubmitted = () => {
+    void (async () => {
+      try {
+        const identity = await getMyIdentityStatus();
+        setSelfieReview(identityReviewState(identity.status));
+      } catch {
+        setSelfieReview('pending');
+      }
+      setShowPhotoReview(false);
+    })();
+  };
+
   if (showPhotoReview) {
     return (
-      <IdentityVerification onClose={() => setShowPhotoReview(false)} />
+      <IdentityVerification
+        onClose={() => setShowPhotoReview(false)}
+        onSubmitted={handleSelfieSubmitted}
+      />
     );
   }
+
+  const selfieActionable = selfieReview === 'none' || selfieReview === 'rejected';
 
   const heroPhotoUri = data.photos[0] ?? data.avatarUrl ?? null;
 
@@ -881,17 +920,23 @@ export default function Profile({ onSignOut }: ProfileProps) {
                 hint="A photo check. Not a passport or government ID."
               >
                 <Text style={styles.photoReviewHint}>
-                  Take a new photo with the camera. Gallery pictures are not accepted.
+                  {selfieReview === 'pending'
+                    ? 'Under review'
+                    : selfieReview === 'verified'
+                      ? 'Verified'
+                      : 'Take a new photo with the camera. Gallery pictures are not accepted.'}
                 </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Start live selfie"
-                  style={({ pressed }) => [styles.photoReviewBtn, pressed && styles.photoReviewPressed]}
-                  onPress={() => setShowPhotoReview(true)}
-                >
-                  <Ionicons name="camera-outline" size={18} color={COLORS.cream} />
-                  <Text style={styles.photoReviewText}>Start live selfie</Text>
-                </Pressable>
+                {selfieActionable ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Start live selfie"
+                    style={({ pressed }) => [styles.photoReviewBtn, pressed && styles.photoReviewPressed]}
+                    onPress={() => setShowPhotoReview(true)}
+                  >
+                    <Ionicons name="camera-outline" size={18} color={COLORS.cream} />
+                    <Text style={styles.photoReviewText}>Start live selfie</Text>
+                  </Pressable>
+                ) : null}
               </ProfileSectionCard>
               {data.genotypeVerified ? (
                 <ProfileVerifiedCityCard
@@ -943,6 +988,14 @@ export default function Profile({ onSignOut }: ProfileProps) {
                   religion={data.religion}
                   pronouns={data.gender || null}
                 />
+              </ProfileSectionCard>
+
+              <ProfileSectionCard
+                kicker="PREFERENCES"
+                label="Genotypes you'd like to meet"
+                hint="Your choice. Saved on your profile and applied on the server."
+              >
+                <GenotypePreferencesPanel onGetTested={() => setShowEducation(true)} />
               </ProfileSectionCard>
 
               <ProfileSectionCard

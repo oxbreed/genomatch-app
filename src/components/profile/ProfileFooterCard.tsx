@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { GenoGlassSurface } from '../../brand/graphics';
-import { GENOMATCH_ABOUT_LINE, GENOMATCH_PARENT_LINE } from '../../constants/company';
 import { FONT_FAMILY, COLORS, RADIUS } from '../../theme';
 
 type Props = {
@@ -57,8 +56,6 @@ export default function ProfileFooterCard({
       <View style={styles.divider} />
       <FooterLink label="Delete Account" onPress={onDeleteAccount} destructive />
       <View style={styles.divider} />
-      <Text style={styles.aboutLine}>{GENOMATCH_ABOUT_LINE}</Text>
-      <Text style={styles.parentLine}>{GENOMATCH_PARENT_LINE}</Text>
       <Pressable
         style={({ pressed }) => [
           styles.signOutWrap,
