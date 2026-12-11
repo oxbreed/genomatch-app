@@ -1,4 +1,5 @@
--- Run after 20261205120000_genotype_preferences.sql, against a disposable database.
+-- Run after 20261205120000_genotype_preferences.sql and
+-- 20261211140000_testing_centres_west_africa.sql, against a disposable database.
 -- Not applied to the live project.
 -- psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/genotype_preference_filter.sql
 

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { centreMatchesQuery, isCentreFresh, sortCentresByCity, type TestingCentre } from './testingCentres';
+import {
+  centreMatchesQuery,
+  groupTestingCentres,
+  isCentreFresh,
+  sortCentresByCity,
+  type TestingCentre,
+} from './testingCentres';
 
 const lagos: TestingCentre = {
   id: '1',
@@ -13,13 +19,22 @@ const lagos: TestingCentre = {
   last_verified_at: '2026-12-05',
 };
 
-const london: TestingCentre = {
+const accra: TestingCentre = {
   ...lagos,
   id: '2',
-  name: 'London centre',
-  city: 'London',
-  country: 'GB',
-  address: 'Hornsey Street',
+  name: 'Accra centre',
+  city: 'Accra',
+  country: 'GH',
+  address: 'Korle Bu',
+};
+
+const dakar: TestingCentre = {
+  ...lagos,
+  id: '3',
+  name: 'Dakar centre',
+  city: 'Dakar',
+  country: 'SN',
+  address: null,
 };
 
 describe('testing centres', () => {
@@ -29,12 +44,20 @@ describe('testing centres', () => {
   });
 
   it('sorts the viewer city ahead of a distant city', () => {
-    const sorted = sortCentresByCity([london, lagos], 'Lagos');
-    expect(sorted.map((row) => row.city)).toEqual(['Lagos', 'London']);
+    const sorted = sortCentresByCity([accra, lagos], 'Lagos');
+    expect(sorted.map((row) => row.city)).toEqual(['Lagos', 'Accra']);
+  });
+
+  it('puts Nigeria first and groups the other countries by name', () => {
+    const grouped = groupTestingCentres([dakar, accra, lagos], 'Lagos');
+    expect(grouped.nigeria.map((row) => row.city)).toEqual(['Lagos']);
+    expect(grouped.westAfrica.map((group) => group.title)).toEqual(['Ghana', 'Senegal']);
+    expect(grouped.westAfrica[0]?.centres.map((row) => row.city)).toEqual(['Accra']);
   });
 
   it('matches free-text search on name and address', () => {
     expect(centreMatchesQuery(lagos, 'idi-araba')).toBe(true);
     expect(centreMatchesQuery(lagos, 'manchester')).toBe(false);
+    expect(centreMatchesQuery(accra, 'ghana')).toBe(true);
   });
 });

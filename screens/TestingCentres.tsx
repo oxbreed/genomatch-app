@@ -15,15 +15,50 @@ import { fetchTestingCentres } from '../src/lib/fetchTestingCentres';
 import {
   centreMatchesQuery,
   cityDistanceKm,
-  sortCentresByCity,
+  groupTestingCentres,
   type TestingCentre,
 } from '../src/lib/testingCentres';
-import PaleGoldSurface from '../src/components/PaleGoldSurface';
 import { getCurrentProfile } from '../src/lib/profiles';
 import { FONT_FAMILY, COLORS, SPACING } from '../src/theme';
 
 const REPORT_URL =
   'mailto:hello@genomatch.app?subject=Testing%20centre%20correction';
+
+function CentreCard({ centre, viewerCity }: { centre: TestingCentre; viewerCity: string | null }) {
+  const km = cityDistanceKm(viewerCity, centre.city);
+  const directionsQuery = centre.address ?? `${centre.name}, ${centre.city}`;
+  return (
+    <View style={styles.card}>
+      <View style={styles.cardTop}>
+        <Text style={styles.name}>{centre.name}</Text>
+        {km != null ? <Text style={styles.km}>{km} km</Text> : null}
+      </View>
+      <Text style={styles.meta}>{centre.city}</Text>
+      {centre.tier ? <Text style={styles.tier}>{centre.tier}</Text> : null}
+      {centre.notes ? <Text style={styles.body}>{centre.notes}</Text> : null}
+      <View style={styles.actions}>
+        {centre.phone ? (
+          <Pressable
+            onPress={() => void Linking.openURL(`tel:${centre.phone}`)}
+            style={styles.call}
+            accessibilityRole="button"
+          >
+            <Text style={styles.callText}>Call</Text>
+          </Pressable>
+        ) : null}
+        <Pressable
+          onPress={() =>
+            void Linking.openURL(`https://maps.google.com/?q=${encodeURIComponent(directionsQuery)}`)
+          }
+          accessibilityRole="button"
+          style={styles.directions}
+        >
+          <Text style={styles.link}>Directions →</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
 
 type Props = {
   onBack: () => void;
@@ -33,7 +68,6 @@ export default function TestingCentres({ onBack }: Props) {
   const [rows, setRows] = useState<TestingCentre[]>([]);
   const [city, setCity] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  const [country, setCountry] = useState<'NG' | 'GB'>('NG');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -61,14 +95,11 @@ export default function TestingCentres({ onBack }: Props) {
     };
   }, []);
 
-  const visible = useMemo(
-    () =>
-      sortCentresByCity(
-        rows.filter((row) => row.country === country && centreMatchesQuery(row, query)),
-        city
-      ),
-    [rows, query, city, country]
+  const grouped = useMemo(
+    () => groupTestingCentres(rows.filter((row) => centreMatchesQuery(row, query)), city),
+    [rows, query, city]
   );
+  const hasCentres = grouped.nigeria.length > 0 || grouped.westAfrica.length > 0;
 
   return (
     <View style={styles.root}>
@@ -89,69 +120,37 @@ export default function TestingCentres({ onBack }: Props) {
           style={styles.search}
           accessibilityLabel="Search testing centres"
         />
-        <View style={styles.toggle}>
-          <Pressable onPress={() => setCountry('NG')} accessibilityRole="button" style={styles.toggleHit}>
-            {country === 'NG' ? (
-              <PaleGoldSurface style={styles.toggleOn}>
-                <Text style={styles.toggleOnText}>Nigeria</Text>
-              </PaleGoldSurface>
-            ) : (
-              <Text style={styles.toggleOffText}>Nigeria</Text>
-            )}
-          </Pressable>
-          <Pressable onPress={() => setCountry('GB')} accessibilityRole="button" style={styles.toggleHit}>
-            {country === 'GB' ? (
-              <PaleGoldSurface style={styles.toggleOn}>
-                <Text style={styles.toggleOnText}>UK</Text>
-              </PaleGoldSurface>
-            ) : (
-              <Text style={styles.toggleOffText}>UK</Text>
-            )}
-          </Pressable>
-        </View>
+        <Text style={styles.confirm}>Call to confirm genotype testing before you go.</Text>
         {loading ? <ActivityIndicator color={COLORS.ink} /> : null}
         {error ? <Text style={styles.error}>{error}</Text> : null}
-        {!loading && !error && visible.length === 0 ? (
+        {!loading && !error && !hasCentres ? (
           <Text style={styles.empty}>
-            Not listed? Ask your GP or a haematology unit.
+            {query.trim()
+              ? 'No centres match that search.'
+              : 'No testing centres are listed right now.'}
           </Text>
         ) : null}
-        {visible.map((centre) => {
-          const km = cityDistanceKm(city, centre.city);
-          const directionsQuery = centre.address ?? `${centre.name}, ${centre.city}`;
-          return (
-            <View key={centre.id} style={styles.card}>
-              <View style={styles.cardTop}>
-                <Text style={styles.name}>{centre.name}</Text>
-                {km != null ? <Text style={styles.km}>{km} km</Text> : null}
+        {grouped.nigeria.length > 0 ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Nigeria</Text>
+            {grouped.nigeria.map((centre) => (
+              <CentreCard key={centre.id} centre={centre} viewerCity={city} />
+            ))}
+          </View>
+        ) : null}
+        {grouped.westAfrica.length > 0 ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>West Africa</Text>
+            {grouped.westAfrica.map((group) => (
+              <View key={group.country} style={styles.countryBlock}>
+                <Text style={styles.countryTitle}>{group.title}</Text>
+                {group.centres.map((centre) => (
+                  <CentreCard key={centre.id} centre={centre} viewerCity={city} />
+                ))}
               </View>
-              <Text style={styles.meta}>{centre.city}</Text>
-              <View style={styles.actions}>
-                {centre.phone ? (
-                  <Pressable
-                    onPress={() => void Linking.openURL(`tel:${centre.phone}`)}
-                    style={styles.call}
-                    accessibilityRole="button"
-                  >
-                    <Text style={styles.callText}>Call</Text>
-                  </Pressable>
-                ) : null}
-                <Pressable
-                  onPress={() =>
-                    void Linking.openURL(
-                      `https://maps.google.com/?q=${encodeURIComponent(directionsQuery)}`
-                    )
-                  }
-                  accessibilityRole="button"
-                  style={styles.directions}
-                >
-                  <Text style={styles.link}>Directions →</Text>
-                </Pressable>
-              </View>
-            </View>
-          );
-        })}
-        <Text style={styles.empty}>Not listed? Ask your GP or a haematology unit.</Text>
+            ))}
+          </View>
+        ) : null}
         <Pressable onPress={() => void Linking.openURL(REPORT_URL)} accessibilityRole="link">
           <Text style={styles.report}>Report an error →</Text>
         </Pressable>
@@ -202,30 +201,25 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: COLORS.label,
   },
-  toggle: {
-    flexDirection: 'row',
-    backgroundColor: COLORS.mint,
-    borderRadius: 16,
-    padding: 4,
-    gap: 4,
-  },
-  toggleHit: { flex: 1, minHeight: 44, justifyContent: 'center' },
-  toggleOn: {
-    minHeight: 44,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  toggleOnText: {
-    fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 19,
-    color: COLORS.text,
-  },
-  toggleOffText: {
+  confirm: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 16,
-    color: COLORS.textMuted,
-    textAlign: 'center',
+    fontSize: 15,
+    lineHeight: 22,
+    color: COLORS.ink,
+  },
+  section: { gap: SPACING.md },
+  sectionTitle: {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 20,
+    color: COLORS.ink,
+  },
+  countryBlock: { gap: SPACING.sm },
+  countryTitle: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 13,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    color: COLORS.label,
   },
   search: {
     backgroundColor: COLORS.white,
@@ -284,6 +278,11 @@ const styles = StyleSheet.create({
   directions: { minHeight: 44, justifyContent: 'center' },
   name: { fontFamily: FONT_FAMILY.gothamBold, fontSize: 18, color: COLORS.ink, flex: 1 },
   meta: { fontFamily: FONT_FAMILY.gothamMedium, fontSize: 14, color: COLORS.label },
+  tier: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 13,
+    color: COLORS.label,
+  },
   body: { fontFamily: FONT_FAMILY.gothamBook, fontSize: 15, lineHeight: 22, color: COLORS.ink },
   checked: { fontFamily: FONT_FAMILY.gothamMedium, fontSize: 13, color: COLORS.label, marginTop: SPACING.sm },
   link: {
