@@ -2,27 +2,43 @@ import MaskedView from '@react-native-masked-view/masked-view';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 import GenoMatchLogoVector from '../GenoMatchLogoVector';
-import { COLORS, LOGO_RED, TYPOGRAPHY } from '../../theme';
+import { COLORS, FONT_FAMILY, LOGO_RED } from '../../theme';
 
-/** 'Geno' in logo red, 'Match' in glossy logo gold. */
+/** 'Geno' in logo red, 'Match' in flat gold with a white shine. One line. */
 export function GenoMatchName({ size = 19 }: { size?: number }) {
-  const face = [styles.face, { fontSize: size, lineHeight: size + 4 }];
+  const lineHeight = Math.round(size * 1.2);
+  const face = {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: size,
+    lineHeight,
+    letterSpacing: -0.3,
+  };
+
   return (
-    <Text style={styles.word}>
-      <Text style={[styles.red, { fontSize: size, lineHeight: size + 4 }]}>Geno</Text>
-      <View>
-        <Text style={[face, styles.stroke]}>Match</Text>
-        <MaskedView maskElement={<Text style={face}>Match</Text>}>
-          <View style={styles.gold}>
-            <Text style={[face, styles.spacer]}>Match</Text>
-            <LinearGradient
-              colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
-              style={styles.shine}
-            />
-          </View>
-        </MaskedView>
-      </View>
-    </Text>
+    <View style={styles.line}>
+      <Text style={[face, styles.red]} numberOfLines={1}>
+        Geno
+      </Text>
+      <MaskedView
+        style={{ height: lineHeight }}
+        maskElement={
+          <Text style={face} numberOfLines={1}>
+            Match
+          </Text>
+        }
+      >
+        <View style={{ height: lineHeight, backgroundColor: COLORS.goldSurface }}>
+          <Text style={[face, styles.spacer]} numberOfLines={1}>
+            Match
+          </Text>
+          <LinearGradient
+            colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
+            style={styles.shine}
+          />
+          <View style={styles.rim} />
+        </View>
+      </MaskedView>
+    </View>
   );
 }
 
@@ -39,30 +55,17 @@ export default function GenoWordmark() {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
+    flexWrap: 'nowrap',
     alignItems: 'center',
     gap: 8,
   },
-  word: {
-    ...TYPOGRAPHY.bodyStrong,
-    fontSize: 19,
-    letterSpacing: -0.3,
+  line: {
+    flexDirection: 'row',
+    flexWrap: 'nowrap',
+    alignItems: 'center',
   },
   red: {
     color: LOGO_RED,
-  },
-  face: {
-    ...TYPOGRAPHY.bodyStrong,
-    fontSize: 19,
-    letterSpacing: -0.3,
-  },
-  stroke: {
-    position: 'absolute',
-    color: COLORS.text,
-    left: 0.5,
-    top: 0.5,
-  },
-  gold: {
-    backgroundColor: COLORS.goldSurface,
   },
   spacer: { opacity: 0 },
   shine: {
@@ -71,5 +74,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: '55%',
+  },
+  rim: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.9)',
   },
 });

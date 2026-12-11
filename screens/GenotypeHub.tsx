@@ -76,7 +76,9 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.brandRow}>
           <GenoMatchLogo size={36} />
-          <GenoMatchName size={28} />
+          <View style={styles.nameSlot}>
+            <GenoMatchName size={28} />
+          </View>
         </View>
 
         <PaleGoldSurface style={styles.genoCard}>
@@ -147,6 +149,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.cream },
   scroll: { paddingHorizontal: SPACING.xl, paddingTop: 56, paddingBottom: 140, gap: SPACING.lg },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  nameSlot: { flexShrink: 1 },
   genoCard: {
     borderRadius: 22,
     padding: SPACING.lg,

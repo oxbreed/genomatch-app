@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
-import { COLORS, FONT_FAMILY, SPLASH_BLACK } from '../../theme';
+import { GenoMatchName } from './GenoWordmark';
+import { SPLASH_BLACK } from '../../theme';
 
 const FADE_MS = 400;
 const LOGO_SIZE = 200;
@@ -51,7 +52,7 @@ export default function GenoSplashScreen({ ready, onLayout, onFinished }: Props)
           transition={0}
           accessibilityLabel="GenoMatch"
         />
-        <Text style={styles.word}>GenoMatch</Text>
+        <GenoMatchName size={22} />
       </Animated.View>
     </Animated.View>
   );
@@ -66,10 +67,4 @@ const styles = StyleSheet.create({
   },
   mark: { alignItems: 'center' },
   logo: { width: LOGO_SIZE, height: LOGO_SIZE },
-  word: {
-    marginTop: 8,
-    fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 22,
-    color: COLORS.cream,
-  },
 });

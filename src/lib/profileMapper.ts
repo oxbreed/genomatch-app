@@ -22,23 +22,31 @@ export function gradientFromId(id: string): [string, string] {
   return GRADIENTS[hash % GRADIENTS.length];
 }
 
+/** Stock demo portraits must not render in preview or release. */
+function isDemoPortrait(url: string): boolean {
+  return url.includes('genomatch.app/demo/');
+}
+
 /** Ordered gallery URLs; avatar_url is always first when present. */
 export function resolveProfilePhotos(
   avatarUrl: string | null,
   photos: string[] | null | undefined
 ): string[] {
-  const fromColumn = (photos ?? []).map((u) => u?.trim()).filter(Boolean) as string[];
+  const fromColumn = (photos ?? [])
+    .map((u) => u?.trim())
+    .filter((u): u is string => Boolean(u) && !isDemoPortrait(u));
   const avatar = avatarUrl?.trim();
+  const safeAvatar = avatar && !isDemoPortrait(avatar) ? avatar : '';
 
   if (fromColumn.length > 0) {
-    if (avatar && fromColumn[0] !== avatar) {
-      const rest = fromColumn.filter((u) => u !== avatar);
-      return [avatar, ...rest];
+    if (safeAvatar && fromColumn[0] !== safeAvatar) {
+      const rest = fromColumn.filter((u) => u !== safeAvatar);
+      return [safeAvatar, ...rest];
     }
     return fromColumn;
   }
 
-  return avatar ? [avatar] : [];
+  return safeAvatar ? [safeAvatar] : [];
 }
 
 export function isGenotypeVerified(row: Pick<ProfileRow, 'genotype_verified' | 'verification_status'>): boolean {

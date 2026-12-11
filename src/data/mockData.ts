@@ -48,7 +48,6 @@ export const MOCK_MATCHES: MockProfile[] = [
     bio: 'Architect who loves live music and long walks. Looking for someone intentional, kind, and ready for something real.',
     interests: ['Music', 'Travel', 'Art', 'Food'],
     gradient: [LOGO_RED, COLORS.blackSoft],
-    photoUrl: 'https://genomatch.app/demo/demo-amara.png',
     lastMessageAt: '2h ago',
   },
   {
@@ -61,7 +60,6 @@ export const MOCK_MATCHES: MockProfile[] = [
     bio: 'Fitness coach and foodie. I value honesty, good conversation, and building a future with the right person.',
     interests: ['Fitness', 'Food', 'Sports', 'Movies'],
     gradient: [LOGO_RED, LOGO_RED],
-    photoUrl: 'https://genomatch.app/demo/demo-kwame.png',
     lastMessageAt: 'Yesterday',
   },
   {
@@ -74,7 +72,6 @@ export const MOCK_MATCHES: MockProfile[] = [
     bio: 'Medical student and book lover. Building a life filled with purpose, laughter, and deep connection.',
     interests: ['Reading', 'Movies', 'Nature', 'Food'],
     gradient: [COLORS.error, LOGO_RED],
-    photoUrl: 'https://genomatch.app/demo/demo-zainab.png',
     lastMessageAt: 'Mon',
   },
   {
@@ -87,7 +84,6 @@ export const MOCK_MATCHES: MockProfile[] = [
     bio: 'Software engineer who enjoys hiking and photography. Looking for an honest connection built on shared values and laughter.',
     interests: ['Hiking', 'Photography', 'Tech', 'Music'],
     gradient: [LOGO_RED, COLORS.brandBlack],
-    photoUrl: 'https://genomatch.app/demo/demo-amani.png',
     lastMessageAt: '3d ago',
   },
 ];
@@ -134,6 +130,11 @@ export function getFirstName(name: string) {
 }
 
 /** Mock cards shown in Discovery when no real profiles exist yet. */
+/** Demo portraits stay off unless a local dev explicitly opts in. Release and preview never set this. */
+export function allowDemoProfiles(): boolean {
+  return __DEV__ && process.env.EXPO_PUBLIC_USE_MOCK === 'true';
+}
+
 export function getMockDiscoveryProfiles(viewerCity?: string | null): DiscoveryProfile[] {
   const originCity = viewerCity?.trim() || MOCK_CURRENT_USER.city;
   return MOCK_MATCHES.map((p, index) => {
