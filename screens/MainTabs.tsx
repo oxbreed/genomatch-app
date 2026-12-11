@@ -234,7 +234,10 @@ export default function MainTabs({ onSignOut }: MainTabsProps) {
             onImmersiveChange={setImmersiveOverlay}
           />
         )}
-        {tabPane('profile', <Profile onSignOut={onSignOut} />)}
+        {tabPane(
+          'profile',
+          <Profile onSignOut={onSignOut} onImmersiveChange={setImmersiveOverlay} />
+        )}
       </View>
       {!immersiveOverlay ? (
         <View style={styles.tabBarOverlay} pointerEvents="box-none">

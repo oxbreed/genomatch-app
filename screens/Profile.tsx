@@ -76,7 +76,7 @@ const HERO_HEIGHT = 288;
 const HERO_HEIGHT_STUDIO = 200;
 const AUTOSAVE_MS = 1200;
 
-type ProfileProps = { onSignOut?: () => void };
+type ProfileProps = { onSignOut?: () => void; onImmersiveChange?: (immersive: boolean) => void };
 
 type EditableProfile = {
   displayName: string;
@@ -165,7 +165,7 @@ function buildVerificationInput(
   };
 }
 
-export default function Profile({ onSignOut }: ProfileProps) {
+export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) {
   const [profile, setProfile] = useState<EditableProfile | null>(null);
   const [draft, setDraft] = useState<EditableProfile | null>(null);
   const [editing, setEditing] = useState(false);
@@ -181,6 +181,11 @@ export default function Profile({ onSignOut }: ProfileProps) {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showPhotoReview, setShowPhotoReview] = useState(false);
+
+  useEffect(() => {
+    onImmersiveChange?.(showPhotoReview);
+    return () => onImmersiveChange?.(false);
+  }, [onImmersiveChange, showPhotoReview]);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [locatingCity, setLocatingCity] = useState(false);

@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Linking, View, StyleSheet } from 'react-native';
 import { useFonts } from 'expo-font';
-import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import { COLORS, FONTS_TO_LOAD } from './src/theme';
 import { GenoOnboardingFlow, GenoSplashScreen } from './src/components/onboarding';
 import GenoErrorBoundary from './src/components/shell/GenoErrorBoundary';
@@ -37,7 +37,8 @@ function AppInner() {
   const [screen, setScreen] = useState<
     'onboarding' | 'register' | 'signIn' | 'resetPassword' | 'profileSetup' | 'interestedInGate' | 'main'
   >('onboarding');
-  const [splashDone, setSplashDone] = useState(false);
+  const [splashLaidOut, setSplashLaidOut] = useState(false);
+  const [splashVisible, setSplashVisible] = useState(true);
   const [resetPasswordEmail, setResetPasswordEmail] = useState<string | null>(null);
   const screenRef = useRef(screen);
 
@@ -156,21 +157,14 @@ function AppInner() {
     };
   }, []);
 
-  if (!splashDone) {
-    return (
-      <View style={styles.boot}>
-        <StatusBar style="light" />
-        <GenoSplashScreen
-          hold={!appReady}
-          bootstrapping={!appReady}
-          onFinish={() => setSplashDone(true)}
-        />
-      </View>
-    );
-  }
+  useEffect(() => {
+    if (!splashLaidOut || !appReady) return;
+    SplashScreen.hideAsync().catch(() => {});
+  }, [appReady, splashLaidOut]);
 
+  let screenNode: React.ReactNode;
   if (screen === 'register') {
-    return (
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <Register
           onBack={() => setScreen('onboarding')}
@@ -179,10 +173,8 @@ function AppInner() {
         />
       </Suspense>
     );
-  }
-
-  if (screen === 'signIn') {
-    return (
+  } else if (screen === 'signIn') {
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <SignIn
           onBack={() => setScreen('register')}
@@ -195,10 +187,8 @@ function AppInner() {
         />
       </Suspense>
     );
-  }
-
-  if (screen === 'resetPassword') {
-    return (
+  } else if (screen === 'resetPassword') {
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <ResetPassword
           email={resetPasswordEmail ?? undefined}
@@ -217,38 +207,45 @@ function AppInner() {
         />
       </Suspense>
     );
-  }
-
-  if (screen === 'profileSetup') {
-    return (
+  } else if (screen === 'profileSetup') {
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <ProfileSetup onComplete={() => setScreen('interestedInGate')} />
       </Suspense>
     );
-  }
-
-  if (screen === 'interestedInGate') {
-    return (
+  } else if (screen === 'interestedInGate') {
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <InterestedInGate onComplete={() => setScreen('main')} />
       </Suspense>
     );
-  }
-
-  if (screen === 'main') {
-    return (
+  } else if (screen === 'main') {
+    screenNode = (
       <Suspense fallback={<ScreenFallback />}>
         <MainTabs onSignOut={() => setScreen('onboarding')} />
       </Suspense>
     );
-  }
-
-  return (
+  } else {
+    screenNode = (
     <GenoOnboardingFlow
       lastCtaLabel="Create your profile"
       onFinish={() => setScreen('register')}
       onSignIn={() => setScreen('signIn')}
     />
+  );
+  }
+
+  return (
+    <View style={styles.root}>
+      {screenNode}
+      {splashVisible ? (
+        <GenoSplashScreen
+          ready={splashLaidOut && appReady}
+          onLayout={() => setSplashLaidOut(true)}
+          onFinished={() => setSplashVisible(false)}
+        />
+      ) : null}
+    </View>
   );
 }
 
@@ -261,11 +258,11 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  boot: { flex: 1 },
+  root: { flex: 1, backgroundColor: COLORS.cream },
   fallback: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.cream,
   },
 });

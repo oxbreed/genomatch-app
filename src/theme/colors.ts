@@ -18,6 +18,8 @@ export const TEXT_MUTED = '#6B717C';
 export const METALLIC_SILVER = '#B8BCC4';
 export const METALLIC_CHROME = '#D4D8E0';
 export const CREAM = '#FAF8F5';
+/** Splash and the Sign In screen only. Every other surface stays off black. */
+export const SPLASH_BLACK = '#0B0C0E';
 export const CREAM_TINT = '#F0F1F3';
 export const WHITE = '#FFFFFF';
 

@@ -16,9 +16,9 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { GenoLogoCeremony, GenoPremiumChrome } from '../src/brand/graphics';
+import { GenoLogoCeremony } from '../src/brand/graphics';
 import { AuthFormCard } from '../src/components/auth';
-import { COLORS, RADIUS, SHADOWS } from '../src/theme'
+import { COLORS, RADIUS, SHADOWS, SPLASH_BLACK } from '../src/theme'
 import { FONT_FAMILY, GLASS } from '../src/theme';
 import { resolvePostSignInScreen } from '../src/lib/profiles';
 import { sendPasswordResetEmail } from '../src/lib/resetPassword';
@@ -168,8 +168,7 @@ export default function SignIn({
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <GenoPremiumChrome variant="linen" />
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
@@ -325,7 +324,7 @@ export default function SignIn({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.cream,
+    backgroundColor: SPLASH_BLACK,
   },
   scroll: {
     paddingHorizontal: 20,
@@ -358,7 +357,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
   },
   backText: {
-    color: COLORS.ink,
+    color: COLORS.cream,
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 14,
     letterSpacing: 0.1,
@@ -377,7 +376,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   brandChipText: {
-    color: COLORS.text,
+    color: COLORS.cream,
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 10,
     letterSpacing: 1.6,
@@ -388,7 +387,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.text,
+    color: COLORS.cream,
     fontSize: 32,
     lineHeight: 38,
     letterSpacing: -0.8,
@@ -397,14 +396,14 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.textMuted,
+    color: COLORS.metallicSilver,
     fontSize: 15,
     lineHeight: 24,
     maxWidth: '96%',
   },
   label: {
     fontFamily: FONT_FAMILY.gothamBold,
-    color: COLORS.text,
+    color: COLORS.cream,
     fontSize: 14,
     marginBottom: 8,
     marginTop: 14,
@@ -420,7 +419,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(198, 34, 34, 0.16)',
     backgroundColor: GLASS.insetFill,
     paddingHorizontal: 14,
-    color: COLORS.ink,
+    color: COLORS.cream,
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 16,
   },
@@ -477,7 +476,7 @@ const styles = StyleSheet.create({
   trustText: {
     flex: 1,
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.text,
+    color: COLORS.cream,
     fontSize: 12,
     lineHeight: 18,
   },
@@ -521,7 +520,7 @@ const styles = StyleSheet.create({
   },
   createText: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.textMuted,
+    color: COLORS.metallicSilver,
     fontSize: 14,
   },
   createBold: {
@@ -531,7 +530,7 @@ const styles = StyleSheet.create({
   legalText: {
     textAlign: 'center',
     fontFamily: FONT_FAMILY.gothamMedium,
-    color: COLORS.textMuted,
+    color: COLORS.metallicSilver,
     fontSize: 12,
     lineHeight: 18,
     paddingBottom: 4,

@@ -13,6 +13,7 @@ import type { CameraView as CameraViewInstance } from 'expo-camera';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { submitIdentitySelfie } from '../src/lib/identityVerification';
+import { GENO_TAB_BAR_HEIGHT } from '../src/components/navigation/tabBarLayout';
 import { COLORS, FONT_FAMILY, RADIUS, SHADOWS } from '../src/theme';
 
 type ScreenPhase = 'camera' | 'preview' | 'success';
@@ -282,7 +283,7 @@ const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: 16,
     paddingTop: 8,
-    paddingBottom: 40,
+    paddingBottom: GENO_TAB_BAR_HEIGHT + 24,
     gap: 16,
   },
   centered: {
