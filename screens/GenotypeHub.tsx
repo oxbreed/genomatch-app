@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
 import GenoMatchLogo from '../src/components/GenoMatchLogo';
 import { GenoMatchName } from '../src/components/onboarding/GenoWordmark';
+import { GenoCardFrame, GenoLogoCeremony, GenoPremiumChrome } from '../src/brand/graphics';
 import { GENOTYPE_EDUCATION_CARDS } from '../src/content/genotypeEducation';
 import { fetchGenotypeHubStats } from '../src/lib/hubStats';
 import { GENOTYPE_IDS, preferredGenotypesForEditor } from '../src/lib/genotypePreferences';
-import PaleGoldSurface from '../src/components/PaleGoldSurface';
 import { fetchPreferredGenotypes, getCurrentProfile } from '../src/lib/profiles';
+import { TAB_SCENE_BOTTOM_PADDING } from '../src/components/navigation/tabBarLayout';
 import { FONT_FAMILY, COLORS, SPACING } from '../src/theme';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
 import TestingCentres from './TestingCentres';
+
+const WHO_SICKLE_CELL_URL = 'https://www.who.int/news-room/fact-sheets/detail/sickle-cell-disease';
 
 type Props = {
   isActive?: boolean;
@@ -68,20 +72,30 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
   }
 
   const chosen = new Set(preferredGenotypesForEditor(preferences));
-  const countLine = matchCount != null ? `${matchCount} people nearby` : loading ? 'Counting people nearby' : '';
+  const countLine = matchCount != null ? `${matchCount} people nearby` : '';
 
   return (
     <View style={styles.root}>
+      <GenoPremiumChrome variant="linen" />
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.brandRow}>
-          <GenoMatchLogo size={36} />
-          <View style={styles.nameSlot}>
-            <GenoMatchName size={28} />
+        <View style={styles.brandBlock}>
+          <View style={styles.brandRow}>
+            <GenoMatchLogo size={36} />
+            <View style={styles.nameSlot}>
+              <GenoMatchName size={28} />
+            </View>
           </View>
+          <LinearGradient
+            colors={['transparent', COLORS.gold, 'rgba(198, 34, 34, 0.4)', 'transparent']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.rule}
+            pointerEvents="none"
+          />
         </View>
 
-        <PaleGoldSurface style={styles.genoCard}>
+        <View style={styles.genoCard}>
           <View style={styles.letterPlate}>
             <Text style={styles.genotypeLetters}>{genotype ?? '—'}</Text>
           </View>
@@ -92,7 +106,7 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
               <Text style={styles.editText}>Edit</Text>
             </Pressable>
           </View>
-        </PaleGoldSurface>
+        </View>
 
         <Text style={styles.section}>You'd like to meet</Text>
         <View style={styles.chips}>
@@ -100,11 +114,18 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
             const on = chosen.has(id);
             return (
               <View key={id} style={[styles.chip, on ? styles.chipOn : styles.chipOff]}>
-                <Text style={[styles.chipText, on && styles.chipTextOn]}>{on ? `✓ ${id}` : id}</Text>
+                {on ? <Ionicons name="checkmark" size={14} color={COLORS.white} /> : null}
+                <Text style={[styles.chipText, on && styles.chipTextOn]}>{id}</Text>
               </View>
             );
           })}
         </View>
+
+        {loading && matchCount == null ? (
+          <View style={styles.loadingMark}>
+            <GenoLogoCeremony variant="compact" tone="dark" />
+          </View>
+        ) : null}
 
         <Pressable onPress={onFindPeople} style={styles.primary} accessibilityRole="button">
           <LinearGradient
@@ -119,19 +140,21 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
         </Pressable>
 
         <Text style={styles.section}>Learn</Text>
-        <View style={styles.learnCard}>
+        <View style={styles.learnList}>
           {GENOTYPE_EDUCATION_CARDS.slice(0, 3).map((card, index) => (
-            <Pressable
-              key={card.id}
-              onPress={() => setEducationId(card.id)}
-              style={styles.learnLine}
-              accessibilityRole="button"
-            >
-              <PaleGoldSurface style={styles.numWell}>
-                <Text style={styles.learnNum}>{index + 1}</Text>
-              </PaleGoldSurface>
-              <Text style={styles.teaserTitle}>{card.title}</Text>
-            </Pressable>
+            <GenoCardFrame key={card.id} showWatermark={false} style={styles.learnFrame}>
+              <Pressable
+                onPress={() => setEducationId(card.id)}
+                style={styles.learnLine}
+                accessibilityRole="button"
+              >
+                <View style={styles.numWell}>
+                  <Text style={styles.learnNum}>{index + 1}</Text>
+                </View>
+                <Text style={styles.teaserTitle}>{card.title}</Text>
+                <Ionicons name="chevron-forward" size={17} color={COLORS.textMuted} />
+              </Pressable>
+            </GenoCardFrame>
           ))}
         </View>
         <Pressable onPress={() => setEducationId('what')} style={styles.editHit} accessibilityRole="button">
@@ -140,6 +163,18 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
         <Pressable onPress={() => setShowCentres(true)} style={styles.editHit} accessibilityRole="button">
           <Text style={styles.link}>Find a testing centre →</Text>
         </Pressable>
+        <Text style={styles.sourceLine}>
+          Health information summarised from the World Health Organization and the NHS. GenoMatch is not
+          affiliated with or endorsed by WHO or the NHS.
+        </Text>
+        <Pressable
+          onPress={() => void Linking.openURL(WHO_SICKLE_CELL_URL)}
+          style={styles.editHit}
+          accessibilityRole="link"
+          accessibilityLabel="Learn more: WHO fact sheet on sickle-cell disease"
+        >
+          <Text style={styles.link}>Learn more: WHO fact sheet on sickle-cell disease</Text>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -147,21 +182,35 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.cream },
-  scroll: { paddingHorizontal: SPACING.xl, paddingTop: 56, paddingBottom: 140, gap: SPACING.lg },
+  scroll: {
+    paddingHorizontal: SPACING.lg,
+    paddingTop: 56,
+    paddingBottom: TAB_SCENE_BOTTOM_PADDING,
+    gap: SPACING.lg,
+  },
+  brandBlock: { gap: 0 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   nameSlot: { flex: 1, minWidth: 0 },
+  rule: {
+    marginTop: 14,
+    height: 1,
+    borderRadius: 1,
+  },
   genoCard: {
-    borderRadius: 22,
-    padding: SPACING.lg,
+    backgroundColor: COLORS.white,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    padding: SPACING.md,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.lg,
+    gap: SPACING.md,
   },
   letterPlate: {
     width: 108,
     height: 120,
-    borderRadius: 16,
-    backgroundColor: COLORS.white,
+    borderRadius: 14,
+    backgroundColor: COLORS.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -173,69 +222,78 @@ const styles = StyleSheet.create({
   },
   letterCopy: { flex: 1, gap: 4 },
   cardLabel: {
-    fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 19,
-    color: COLORS.text,
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 12,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    color: COLORS.label,
   },
   declared: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 19,
-    lineHeight: 24,
+    fontSize: 17,
+    lineHeight: 22,
     color: COLORS.text,
   },
   editBtn: {
     marginTop: 8,
     alignSelf: 'flex-start',
-    minHeight: 44,
-    minWidth: 72,
-    paddingHorizontal: 16,
-    borderRadius: 12,
+    minHeight: 40,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
     backgroundColor: COLORS.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   editText: {
-    fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 15,
-    color: COLORS.text,
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 14,
+    color: COLORS.logoRed,
   },
   section: {
-    fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 18,
-    color: COLORS.text,
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 12,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    color: COLORS.label,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
   chip: {
-    minHeight: 44,
-    minWidth: 52,
-    paddingHorizontal: 14,
-    borderRadius: 22,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 4,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderRadius: 8,
+    borderWidth: 1,
   },
-  chipOn: { backgroundColor: COLORS.logoRed },
+  chipOn: {
+    backgroundColor: COLORS.logoRed,
+    borderColor: COLORS.logoRed,
+  },
   chipOff: {
     backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.metallicSilver,
   },
   chipText: {
-    fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 15,
-    color: COLORS.text,
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 13,
+    color: COLORS.ink,
   },
   chipTextOn: { color: COLORS.white },
-  primary: { borderRadius: 18, overflow: 'hidden' },
+  loadingMark: { alignItems: 'center' },
+  primary: { borderRadius: 24, overflow: 'hidden' },
   primaryFill: {
-    minHeight: 72,
-    paddingVertical: SPACING.lg,
+    minHeight: 52,
+    paddingVertical: 12,
     paddingHorizontal: SPACING.lg,
     justifyContent: 'center',
   },
   primaryText: {
     fontFamily: FONT_FAMILY.gothamBold,
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 16,
+    lineHeight: 22,
     color: COLORS.white,
   },
   primarySub: {
@@ -244,31 +302,28 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.88)',
     marginTop: 2,
   },
-  learnCard: {
-    backgroundColor: COLORS.white,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    padding: SPACING.md,
-    gap: SPACING.sm,
-  },
+  learnList: { gap: 10 },
+  learnFrame: { marginHorizontal: 0, marginBottom: 0 },
   learnLine: {
     minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
   },
   numWell: {
     width: 36,
     height: 36,
     borderRadius: 12,
+    backgroundColor: COLORS.mint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   learnNum: {
-    fontFamily: FONT_FAMILY.serif,
-    fontSize: 19,
-    lineHeight: 22,
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 15,
+    lineHeight: 18,
     color: COLORS.text,
   },
   teaserTitle: {
@@ -280,7 +335,13 @@ const styles = StyleSheet.create({
   editHit: { minHeight: 44, justifyContent: 'center' },
   link: {
     fontFamily: FONT_FAMILY.gothamMedium,
-    fontSize: 16,
+    fontSize: 15,
     color: COLORS.logoRed,
+  },
+  sourceLine: {
+    fontFamily: FONT_FAMILY.gothamBook,
+    fontSize: 13,
+    lineHeight: 20,
+    color: COLORS.label,
   },
 });
