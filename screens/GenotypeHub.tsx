@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.cream },
   scroll: { paddingHorizontal: SPACING.xl, paddingTop: 56, paddingBottom: 140, gap: SPACING.lg },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
-  nameSlot: { flexShrink: 1 },
+  nameSlot: { flex: 1, minWidth: 0 },
   genoCard: {
     borderRadius: 22,
     padding: SPACING.lg,

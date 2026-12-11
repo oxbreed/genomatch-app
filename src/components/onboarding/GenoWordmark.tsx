@@ -4,14 +4,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import GenoMatchLogoVector from '../GenoMatchLogoVector';
 import { COLORS, FONT_FAMILY, LOGO_RED } from '../../theme';
 
-/** 'Geno' in logo red, 'Match' in flat gold with a white shine. One line. */
+/** 'Geno' in logo red, 'Match' in flat gold with a white shine and slate edge. One line. */
 export function GenoMatchName({ size = 19 }: { size?: number }) {
-  const lineHeight = Math.round(size * 1.2);
+  const lineHeight = size + 4;
   const face = {
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: size,
     lineHeight,
     letterSpacing: -0.3,
+    includeFontPadding: false as const,
   };
 
   return (
@@ -19,25 +20,30 @@ export function GenoMatchName({ size = 19 }: { size?: number }) {
       <Text style={[face, styles.red]} numberOfLines={1}>
         Geno
       </Text>
-      <MaskedView
-        style={{ height: lineHeight }}
-        maskElement={
-          <Text style={face} numberOfLines={1}>
-            Match
-          </Text>
-        }
-      >
-        <View style={{ height: lineHeight, backgroundColor: COLORS.goldSurface }}>
-          <Text style={[face, styles.spacer]} numberOfLines={1}>
-            Match
-          </Text>
-          <LinearGradient
-            colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
-            style={styles.shine}
-          />
-          <View style={styles.rim} />
-        </View>
-      </MaskedView>
+      <View style={{ height: lineHeight }}>
+        <Text style={[face, styles.stroke]} numberOfLines={1}>
+          Match
+        </Text>
+        <MaskedView
+          style={{ height: lineHeight }}
+          maskElement={
+            <Text style={face} numberOfLines={1}>
+              Match
+            </Text>
+          }
+        >
+          <View style={{ height: lineHeight, backgroundColor: COLORS.goldSurface }}>
+            <Text style={[face, styles.spacer]} numberOfLines={1}>
+              Match
+            </Text>
+            <LinearGradient
+              colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
+              style={styles.shine}
+            />
+            <View style={styles.rim} />
+          </View>
+        </MaskedView>
+      </View>
     </View>
   );
 }
@@ -63,9 +69,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'nowrap',
     alignItems: 'center',
+    flexShrink: 1,
   },
   red: {
     color: LOGO_RED,
+  },
+  stroke: {
+    position: 'absolute',
+    left: 0.5,
+    top: 0.5,
+    color: COLORS.text,
   },
   spacer: { opacity: 0 },
   shine: {
