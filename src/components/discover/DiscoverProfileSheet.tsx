@@ -414,7 +414,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   mainScrollContent: {
-    paddingBottom: 120,
+    // Clears the like row (60) plus its 12/6 padding, sitting above the real tab pill.
+    paddingBottom: GENO_TAB_BAR_HEIGHT + 94,
   },
   hero: {
     height: HERO_HEIGHT,

@@ -16,7 +16,13 @@ import { GENO_VISUAL } from '../../brand/graphics/genoVisualTokens';
 import PaleGoldSurface from '../PaleGoldSurface';
 import { FONT_FAMILY, COLORS, MOTION, TYPOGRAPHY } from '../../theme';
 import TabLineIcon, { type TabIconName } from './TabLineIcon';
-import { GENO_TAB_BAR_BOTTOM_MARGIN, GENO_TAB_BAR_HEIGHT } from './tabBarLayout';
+import {
+  GENO_TAB_BAR_BOTTOM_MARGIN,
+  GENO_TAB_BAR_HEIGHT,
+  GENO_TAB_BAR_PILL_HEIGHT,
+  GENO_TAB_BAR_PILL_PAD_V,
+  GENO_TAB_BAR_TABS_ROW_HEIGHT,
+} from './tabBarLayout';
 
 const TAB_BAR_H_MARGIN = 16;
 const TAB_BAR_RADIUS = 22;
@@ -166,14 +172,14 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   barInner: {
-    paddingVertical: 6,
+    paddingVertical: GENO_TAB_BAR_PILL_PAD_V,
     paddingHorizontal: 4,
-    minHeight: 72,
+    minHeight: GENO_TAB_BAR_PILL_HEIGHT,
   },
   tabsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 60,
+    minHeight: GENO_TAB_BAR_TABS_ROW_HEIGHT,
     position: 'relative',
   },
   indicator: {

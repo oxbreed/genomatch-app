@@ -1,14 +1,14 @@
-import { Platform } from 'react-native';
-
 /** Clears the home indicator. The v2 bar sits 34px above the screen bottom. */
 export const GENO_TAB_BAR_BOTTOM_MARGIN = 34;
 
-/** Visual height of the floating tab pill itself. */
-export const GENO_TAB_BAR_PILL_HEIGHT = Platform.select({
-  ios: 52,
-  android: 46,
-  default: 50,
-}) as number;
+/** Icon-and-label row inside the pill. GenoTabBar tabsRow uses this. */
+export const GENO_TAB_BAR_TABS_ROW_HEIGHT = 60;
+
+/** Padding above and below that row. GenoTabBar barInner uses this. */
+export const GENO_TAB_BAR_PILL_PAD_V = 6;
+
+/** Rendered pill height: 60 + 6 + 6. Same number as GenoTabBar barInner minHeight. */
+export const GENO_TAB_BAR_PILL_HEIGHT = GENO_TAB_BAR_TABS_ROW_HEIGHT + GENO_TAB_BAR_PILL_PAD_V * 2;
 
 /** Footprint of GenoTabBar — pill + bottom margin; main content must clear this zone. */
 export const GENO_TAB_BAR_HEIGHT =
