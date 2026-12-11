@@ -25,7 +25,7 @@ Privacy Policy: https://www.genomatch.app/privacy
 Support: https://www.genomatch.app/support  
 Delete account: https://www.genomatch.app/delete-account
 
-GenoMatch is operated by Olusegun Ayodele Adedoyin. 18+ only. Educational, not medical advice.
+GenoMatch is operated by GENOMATCH LTD. 18+ only. Educational, not medical advice.
 
 **Keywords:**  
 dating,genotype,compatible,match,Nigeria,West Africa,singles,relationship,AA,AS

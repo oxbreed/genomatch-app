@@ -12,7 +12,7 @@ export const LEGAL_UPDATED = 'December 2026';
 export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
   {
     title: 'Introduction',
-    body: `${GENOMATCH_OPERATOR_INTRO}, collects and processes your personal data to run the GenoMatch dating service. This policy explains what we collect, how we use it, and your rights.`,
+    body: `${GENOMATCH_OPERATOR_INTRO} collects and processes your personal data to run the GenoMatch dating service. This policy explains what we collect, how we use it, and your rights.`,
   },
   {
     title: 'Data We Collect',

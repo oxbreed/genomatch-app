@@ -1,8 +1,8 @@
-/** The person who operates GenoMatch on the App Store and Google Play. */
-export const GENOMATCH_OPERATOR_NAME = 'Olusegun Ayodele Adedoyin';
+/** Legal operator of the GenoMatch app. The product name stays GenoMatch. */
+export const GENOMATCH_OPERATOR_NAME = 'GENOMATCH LTD';
 
 /**
- * Older screens imported a parent company. The operator is the individual above.
+ * Older screens imported a parent company. The operator is GENOMATCH LTD.
  * This alias stays so those imports compile.
  */
 export const OXBREED_PARENT = {
