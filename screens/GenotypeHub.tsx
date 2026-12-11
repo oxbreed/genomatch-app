@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import GenoMatchLogo from '../src/components/GenoMatchLogo';
+import { GenoMatchName } from '../src/components/onboarding/GenoWordmark';
 import { GENOTYPE_EDUCATION_CARDS } from '../src/content/genotypeEducation';
 import { fetchGenotypeHubStats } from '../src/lib/hubStats';
 import { GENOTYPE_IDS, preferredGenotypesForEditor } from '../src/lib/genotypePreferences';
@@ -75,7 +76,7 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.brandRow}>
           <GenoMatchLogo size={36} />
-          <Text style={styles.wordmark}>Genotype Hub</Text>
+          <GenoMatchName size={28} />
         </View>
 
         <PaleGoldSurface style={styles.genoCard}>
@@ -146,11 +147,6 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.cream },
   scroll: { paddingHorizontal: SPACING.xl, paddingTop: 56, paddingBottom: 140, gap: SPACING.lg },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
-  wordmark: {
-    fontFamily: FONT_FAMILY.serif,
-    fontSize: 28,
-    color: COLORS.text,
-  },
   genoCard: {
     borderRadius: 22,
     padding: SPACING.lg,

@@ -4,26 +4,34 @@ import { StyleSheet, Text, View } from 'react-native';
 import GenoMatchLogoVector from '../GenoMatchLogoVector';
 import { COLORS, LOGO_RED, TYPOGRAPHY } from '../../theme';
 
+/** 'Geno' in logo red, 'Match' in glossy logo gold. */
+export function GenoMatchName({ size = 19 }: { size?: number }) {
+  const face = [styles.face, { fontSize: size, lineHeight: size + 4 }];
+  return (
+    <Text style={styles.word}>
+      <Text style={[styles.red, { fontSize: size, lineHeight: size + 4 }]}>Geno</Text>
+      <View>
+        <Text style={[face, styles.stroke]}>Match</Text>
+        <MaskedView maskElement={<Text style={face}>Match</Text>}>
+          <View style={styles.gold}>
+            <Text style={[face, styles.spacer]}>Match</Text>
+            <LinearGradient
+              colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
+              style={styles.shine}
+            />
+          </View>
+        </MaskedView>
+      </View>
+    </Text>
+  );
+}
+
 /** Header lockup — vector mark + wordmark (no raster / ribbonLogo imports) */
 export default function GenoWordmark() {
   return (
     <View style={styles.row}>
       <GenoMatchLogoVector size={22} />
-      <Text style={styles.word}>
-        <Text style={styles.red}>Geno</Text>
-        <View>
-          <Text style={[styles.face, styles.stroke]}>Match</Text>
-          <MaskedView maskElement={<Text style={styles.face}>Match</Text>}>
-            <View style={styles.gold}>
-              <Text style={[styles.face, styles.spacer]}>Match</Text>
-              <LinearGradient
-                colors={['rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']}
-                style={styles.shine}
-              />
-            </View>
-          </MaskedView>
-        </View>
-      </Text>
+      <GenoMatchName />
     </View>
   );
 }
