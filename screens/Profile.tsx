@@ -61,6 +61,7 @@ import {
   updateVerifiedCityFromDevice,
   type CityUpdateEligibility,
 } from '../src/lib/cityUpdate';
+import { countVisibleLikesReceived } from '../src/lib/likes';
 import { fetchMatches } from '../src/lib/matches';
 import {
   getCurrentProfile,
@@ -272,11 +273,11 @@ export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) 
         try {
           const [matchResult, likesResult] = await Promise.all([
             fetchMatches(),
-            supabase.from('likes').select('id', { count: 'exact', head: true }).eq('liked_id', userId),
+            countVisibleLikesReceived(userId),
           ]);
           setStats({
             matches: matchResult.matches.length,
-            likesReceived: likesResult.count ?? 0,
+            likesReceived: likesResult,
             profileViews: 0,
           });
         } catch {

@@ -12,6 +12,7 @@ import type { DiscoveryInterest } from './discoveryInterest';
 import { orderDiscoveryInterests } from './discoveryInterest';
 import { preferredGenotypesForStorage } from './genotypePreferences';
 import { isSchemaFeatureUnavailable } from './schemaFeature';
+import { filterHiddenDemoProfiles, isAppReviewAccount, isDemoProfile } from './demoProfiles';
 
 const CORE_PROFILE_FIELDS =
   'id, email, genotype, display_name, avatar_url, photos, bio, date_of_birth, city, country, gender, interests, relationship_goal, onboarding_completed, verification_status, genotype_verified, created_at, updated_at';
@@ -23,7 +24,7 @@ const PROFILE_FIELDS = `${CORE_PROFILE_FIELDS}, ${EXTENDED_PROFILE_FIELDS}`;
 
 /** Public profile fields for discovery — excludes email and other private columns. */
 const CORE_PUBLIC_PROFILE_FIELDS =
-  'id, display_name, date_of_birth, city, country, gender, genotype, genotype_verified, photos, bio, interests, relationship_goal, verification_status, created_at';
+  'id, display_name, avatar_url, date_of_birth, city, country, gender, genotype, genotype_verified, photos, bio, interests, relationship_goal, verification_status, created_at';
 
 const EXTENDED_PUBLIC_PROFILE_FIELDS =
   'height_cm, religion, drinking_status, smoking_status, education_status, last_active_at';
@@ -150,7 +151,8 @@ export async function fetchPublicProfilesByIds(ids: string[]): Promise<ProfileRo
   );
 
   if (error) throw error;
-  return data;
+  const review = await isAppReviewAccount();
+  return filterHiddenDemoProfiles(data, review);
 }
 
 export async function getCurrentUserId(): Promise<string | null> {
@@ -420,6 +422,10 @@ export async function fetchDiscoveryProfiles(query: DiscoveryQuery = {}): Promis
     };
   });
 
+  const review = await isAppReviewAccount();
+  const visibleRows = review ? rows : rows.filter(({ row }) => !isDemoProfile(row));
+  const hiddenDemoCount = rows.length - visibleRows.length;
+
   const toCards = (source: { row: ProfileRow; distanceBand: DistanceBand | null }[]) =>
     source
       .filter(({ row }) => !seenSet.has(row.id) && !blockedSet.has(row.id))
@@ -431,8 +437,11 @@ export async function fetchDiscoveryProfiles(query: DiscoveryQuery = {}): Promis
         })
       );
 
-  const profiles = toCards(rows);
+  const profiles = toCards(visibleRows);
   const deckStats = profiles.length === 0 ? await fetchDiscoveryDeckStats().catch(() => null) : null;
+  if (deckStats && !review) {
+    deckStats.eligible = Math.max(0, deckStats.eligible - hiddenDemoCount);
+  }
 
   return { profiles, viewerGenotype, deckStats };
 }

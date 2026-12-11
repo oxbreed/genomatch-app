@@ -24,6 +24,7 @@ import { getAuthenticatedUserId, peekUserId } from '../src/lib/auth';
 import { setOpenChatMatchId } from '../src/lib/activeChat';
 import { subscribeToLiveMatch } from '../src/lib/chatLive';
 import type { DiscoveryProfile, Genotype, MatchWithProfile } from '../src/types/database';
+import { isAppReviewAccount, isDemoProfile } from '../src/lib/demoProfiles';
 import { getCurrentProfile } from '../src/lib/profiles';
 import { formatSecurityError } from '../src/lib/security';
 import { rateLimitAction } from '../src/lib/rateLimit';
@@ -51,6 +52,12 @@ type ChatScreenProps = {
 };
 
 export default function ChatScreen({ matchId, profile, userId: userIdProp, onBack }: ChatScreenProps) {
+  const demo = isDemoProfile({
+    name: profile.name,
+    avatarUrl: profile.avatarUrl,
+    photos: profile.photos,
+  });
+  const [hiddenDemo, setHiddenDemo] = useState(demo);
   const initialCache = peekCachedMessages(matchId);
   const [messages, setMessages] = useState<ChatMessage[]>(initialCache ?? []);
   const [draft, setDraft] = useState('');
@@ -73,6 +80,20 @@ export default function ChatScreen({ matchId, profile, userId: userIdProp, onBac
     profile,
     matchedAt: new Date().toISOString(),
   };
+
+  useEffect(() => {
+    if (!demo) {
+      setHiddenDemo(false);
+      return;
+    }
+    let cancelled = false;
+    void isAppReviewAccount().then((review) => {
+      if (!cancelled) setHiddenDemo(!review);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [demo]);
 
   const scrollToEnd = useCallback((animated = false) => {
     requestAnimationFrame(() => {
@@ -251,6 +272,22 @@ export default function ChatScreen({ matchId, profile, userId: userIdProp, onBac
     [lastMineId]
   );
 
+  if (hiddenDemo) {
+    return (
+      <View style={styles.container}>
+        <GenoPremiumChrome variant="linen" />
+        <StatusBar style="dark" />
+        <View style={styles.missing}>
+          <Text style={styles.missingTitle}>Profile not found</Text>
+          <Text style={styles.missingBody}>This profile is not available.</Text>
+          <Pressable onPress={onBack} accessibilityRole="button">
+            <Text style={styles.missingBack}>Back</Text>
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
+
   if (showProfile) {
     return (
       <MatchProfile
@@ -416,6 +453,30 @@ export default function ChatScreen({ matchId, profile, userId: userIdProp, onBac
 }
 
 const styles = StyleSheet.create({
+  missing: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    gap: 8,
+  },
+  missingTitle: {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 20,
+    color: COLORS.ink,
+  },
+  missingBody: {
+    fontFamily: FONT_FAMILY.gothamMedium,
+    fontSize: 16,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+  },
+  missingBack: {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 16,
+    color: COLORS.logoRed,
+    marginTop: 8,
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.cream,

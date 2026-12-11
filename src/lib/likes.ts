@@ -1,5 +1,6 @@
 import { sendLocalNotification } from './notifications';
 import { getAuthenticatedUserId } from './auth';
+import { isAppReviewAccount, isDemoProfile } from './demoProfiles';
 import { rateLimitAction } from './rateLimit';
 import { supabase } from './supabase';
 
@@ -119,6 +120,25 @@ export async function getSeenProfileIds(userId: string): Promise<Set<string>> {
   for (const row of passes ?? []) seen.add(row.passed_id);
 
   return seen;
+}
+
+/** Likes received, excluding Apple-review demo profiles for regular members. */
+export async function countVisibleLikesReceived(userId: string): Promise<number> {
+  const { data, error } = await supabase.from('likes').select('liker_id').eq('liked_id', userId);
+  if (error) throw error;
+  const ids = (data ?? []).map((row) => row.liker_id).filter((id): id is string => Boolean(id));
+  if (!ids.length) return 0;
+  if (await isAppReviewAccount()) return ids.length;
+
+  const { data: people, error: peopleError } = await supabase
+    .from('public_profiles')
+    .select('id, display_name, avatar_url, photos')
+    .in('id', ids);
+  if (peopleError) throw peopleError;
+  const demoIds = new Set(
+    (people ?? []).filter((row) => isDemoProfile(row)).map((row) => row.id as string)
+  );
+  return ids.filter((id) => !demoIds.has(id)).length;
 }
 
 /** Undo all passes so previously skipped profiles can appear in Discovery again. */
