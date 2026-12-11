@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -12,7 +12,8 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import type { CameraView as CameraViewInstance } from 'expo-camera';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
-import { submitIdentitySelfie } from '../src/lib/identityVerification';
+import { canCaptureIdentitySelfie, identityReviewState } from '../src/lib/identityReview';
+import { getMyIdentityStatus, submitIdentitySelfie } from '../src/lib/identityVerification';
 import { GENO_TAB_BAR_HEIGHT } from '../src/components/navigation/tabBarLayout';
 import { COLORS, FONT_FAMILY, RADIUS, SHADOWS } from '../src/theme';
 
@@ -25,8 +26,16 @@ type Props = {
   onSubmitted?: () => void;
 };
 
+const SUCCESS_CLOSE_MS = 1200;
+
 export default function IdentityVerification({ onClose, onSubmitted }: Props) {
   const cameraRef = useRef<CameraViewInstance>(null);
+  const onCloseRef = useRef(onClose);
+  const onSubmittedRef = useRef(onSubmitted);
+  const finished = useRef(false);
+  onCloseRef.current = onClose;
+  onSubmittedRef.current = onSubmitted;
+
   const [permission, requestPermission] = useCameraPermissions();
   const [cameraReady, setCameraReady] = useState(false);
   const [phase, setPhase] = useState<ScreenPhase>('camera');
@@ -34,6 +43,41 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
   const [capturing, setCapturing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [statusReady, setStatusReady] = useState(false);
+  const [reviewState, setReviewState] = useState<'none' | 'pending' | 'verified' | 'rejected'>('none');
+  const [rejectionReason, setRejectionReason] = useState<string | null>(null);
+
+  const finishSubmitted = () => {
+    if (finished.current) return;
+    finished.current = true;
+    if (onSubmittedRef.current) onSubmittedRef.current();
+    else onCloseRef.current();
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const result = await getMyIdentityStatus();
+        if (cancelled) return;
+        setReviewState(identityReviewState(result.status));
+        setRejectionReason(result.rejectionReason);
+      } catch {
+        if (!cancelled) setReviewState('none');
+      } finally {
+        if (!cancelled) setStatusReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'success') return;
+    const timer = setTimeout(finishSubmitted, SUCCESS_CLOSE_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
   const handleCapture = async () => {
     if (!cameraRef.current || !cameraReady || capturing) return;
@@ -67,8 +111,8 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
     setError('');
     try {
       await submitIdentitySelfie(capturedUri);
+      setCapturedUri(null);
       setPhase('success');
-      onSubmitted?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not submit your selfie. Please try again.');
     } finally {
@@ -76,7 +120,7 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
     }
   };
 
-  if (!permission) {
+  if (!statusReady || !permission) {
     return (
       <View style={styles.container}>
         <StatusBar style="dark" />
@@ -84,6 +128,34 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={COLORS.ink} />
         </View>
+      </View>
+    );
+  }
+
+  if (!canCaptureIdentitySelfie(reviewState)) {
+    const verified = reviewState === 'verified';
+    return (
+      <View style={styles.container}>
+        <StatusBar style="dark" />
+        <ScreenHeader onClose={onClose} title="Live selfie" />
+        <ScrollView contentContainerStyle={styles.scroll}>
+          <CopyCard
+            title={verified ? 'Verified' : 'Under review'}
+            body={
+              verified
+                ? 'Your live selfie has been accepted. This is a photo check, not a government ID.'
+                : 'Your selfie is with the trust team. You will be notified when the review is complete. This is a photo check, not a government ID.'
+            }
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Done"
+            style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
+            onPress={onClose}
+          >
+            <Text style={styles.primaryBtnText}>Done</Text>
+          </Pressable>
+        </ScrollView>
       </View>
     );
   }
@@ -115,7 +187,7 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
     return (
       <View style={styles.container}>
         <StatusBar style="dark" />
-        <ScreenHeader onClose={onClose} title="Live selfie" />
+        <ScreenHeader onClose={finishSubmitted} title="Live selfie" />
         <ScrollView contentContainerStyle={styles.scroll}>
           <CopyCard
             title="Submitted"
@@ -125,7 +197,7 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
             accessibilityRole="button"
             accessibilityLabel="Done"
             style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
-            onPress={onClose}
+            onPress={finishSubmitted}
           >
             <Text style={styles.primaryBtnText}>Done</Text>
           </Pressable>
@@ -141,42 +213,42 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
         <ScreenHeader onClose={onClose} title="Live selfie" />
         <ScrollView contentContainerStyle={styles.scroll}>
           <CopyCard
-            title="Review your selfie"
-            body="Check that your face is clear and well lit. If it is not, retake the photo before you submit."
+            title={submitting ? 'Uploading…' : 'Review your selfie'}
+            body={
+              submitting
+                ? 'Your selfie is being sent. Please wait.'
+                : 'Check that your face is clear and well lit. If it is not, retake the photo before you submit.'
+            }
           />
-          <View style={styles.previewFrame}>
+          <View style={styles.previewFrame} pointerEvents="none">
             <Image source={{ uri: capturedUri }} style={styles.previewImage} resizeMode="cover" />
           </View>
           {error ? <Text style={styles.error}>{error}</Text> : null}
-          <View style={styles.actionsRow}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Retake"
-              style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
-              onPress={handleRetake}
-              disabled={submitting}
-            >
-              <Text style={styles.secondaryBtnText}>Retake</Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Submit selfie"
-              style={({ pressed }) => [
-                styles.primaryBtn,
-                styles.submitBtn,
-                pressed && styles.pressed,
-                submitting && styles.disabled,
-              ]}
-              onPress={() => void handleSubmit()}
-              disabled={submitting}
-            >
-              {submitting ? (
-                <ActivityIndicator color={COLORS.cream} />
-              ) : (
+          {submitting ? (
+            <View style={styles.uploadingRow} accessibilityRole="text" accessibilityLabel="Uploading">
+              <ActivityIndicator color={COLORS.glossyRed} />
+              <Text style={styles.uploadingText}>Uploading…</Text>
+            </View>
+          ) : (
+            <View style={styles.actionsRow}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Retake"
+                style={({ pressed }) => [styles.secondaryBtn, pressed && styles.pressed]}
+                onPress={handleRetake}
+              >
+                <Text style={styles.secondaryBtnText}>Retake</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Submit selfie"
+                style={({ pressed }) => [styles.primaryBtn, styles.submitBtn, pressed && styles.pressed]}
+                onPress={() => void handleSubmit()}
+              >
                 <Text style={styles.primaryBtnText}>Submit</Text>
-              )}
-            </Pressable>
-          </View>
+              </Pressable>
+            </View>
+          )}
         </ScrollView>
       </View>
     );
@@ -189,7 +261,11 @@ export default function IdentityVerification({ onClose, onSubmitted }: Props) {
       <ScrollView contentContainerStyle={styles.scroll}>
         <CopyCard
           title="Take a live selfie"
-          body="Hold the phone in front of your face so it fills the frame. Take the photo with the camera on this screen. Do not choose a picture from your gallery. This is a photo check, not a passport or government ID."
+          body={
+            rejectionReason
+              ? `The last selfie was not accepted (${rejectionReason}). Hold the phone in front of your face so it fills the frame. Take the photo with the camera on this screen. Do not choose a picture from your gallery.`
+              : 'Hold the phone in front of your face so it fills the frame. Take the photo with the camera on this screen. Do not choose a picture from your gallery. This is a photo check, not a passport or government ID.'
+          }
         />
         <View style={styles.cameraFrame}>
           <CameraView
@@ -366,6 +442,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     alignItems: 'center',
+  },
+  uploadingRow: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  uploadingText: {
+    fontFamily: FONT_FAMILY.gothamBold,
+    fontSize: 17,
+    color: COLORS.ink,
   },
   secondaryBtn: {
     flex: 1,

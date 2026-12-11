@@ -18,6 +18,8 @@ import CommunityGuidelines from './CommunityGuidelines';
 import PrivacyPolicy from './PrivacyPolicy';
 import TermsOfService from './TermsOfService';
 import IdentityVerification from './IdentityVerification';
+import { identityReviewState, type IdentityReviewState } from '../src/lib/identityReview';
+import { getMyIdentityStatus } from '../src/lib/identityVerification';
 import { GenoPremiumChrome, GenoLogoCeremony } from '../src/brand/graphics';
 import EmptyState from '../src/components/EmptyState';
 import { GenoInboxHeader, GenoInboxIconButton, GenoInboxRetryPanel } from '../src/components/inbox';
@@ -181,6 +183,7 @@ export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) 
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const [showPhotoReview, setShowPhotoReview] = useState(false);
+  const [selfieReview, setSelfieReview] = useState<IdentityReviewState | 'unknown'>('unknown');
 
   useEffect(() => {
     onImmersiveChange?.(showPhotoReview);
@@ -245,6 +248,13 @@ export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) 
       };
       setProfile(loaded);
       setDraft(loaded);
+
+      try {
+        const identity = await getMyIdentityStatus();
+        setSelfieReview(identityReviewState(identity.status));
+      } catch {
+        setSelfieReview('none');
+      }
 
       if (loaded.genotypeVerified) {
         try {
@@ -712,11 +722,28 @@ export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) 
   if (showTerms) {
     return <TermsOfService onBack={() => setShowTerms(false)} />;
   }
+  const handleSelfieSubmitted = () => {
+    void (async () => {
+      try {
+        const identity = await getMyIdentityStatus();
+        setSelfieReview(identityReviewState(identity.status));
+      } catch {
+        setSelfieReview('pending');
+      }
+      setShowPhotoReview(false);
+    })();
+  };
+
   if (showPhotoReview) {
     return (
-      <IdentityVerification onClose={() => setShowPhotoReview(false)} />
+      <IdentityVerification
+        onClose={() => setShowPhotoReview(false)}
+        onSubmitted={handleSelfieSubmitted}
+      />
     );
   }
+
+  const selfieActionable = selfieReview === 'none' || selfieReview === 'rejected';
 
   const heroPhotoUri = data.photos[0] ?? data.avatarUrl ?? null;
 
@@ -892,17 +919,23 @@ export default function Profile({ onSignOut, onImmersiveChange }: ProfileProps) 
                 hint="A photo check. Not a passport or government ID."
               >
                 <Text style={styles.photoReviewHint}>
-                  Take a new photo with the camera. Gallery pictures are not accepted.
+                  {selfieReview === 'pending'
+                    ? 'Under review'
+                    : selfieReview === 'verified'
+                      ? 'Verified'
+                      : 'Take a new photo with the camera. Gallery pictures are not accepted.'}
                 </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Start live selfie"
-                  style={({ pressed }) => [styles.photoReviewBtn, pressed && styles.photoReviewPressed]}
-                  onPress={() => setShowPhotoReview(true)}
-                >
-                  <Ionicons name="camera-outline" size={18} color={COLORS.cream} />
-                  <Text style={styles.photoReviewText}>Start live selfie</Text>
-                </Pressable>
+                {selfieActionable ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Start live selfie"
+                    style={({ pressed }) => [styles.photoReviewBtn, pressed && styles.photoReviewPressed]}
+                    onPress={() => setShowPhotoReview(true)}
+                  >
+                    <Ionicons name="camera-outline" size={18} color={COLORS.cream} />
+                    <Text style={styles.photoReviewText}>Start live selfie</Text>
+                  </Pressable>
+                ) : null}
               </ProfileSectionCard>
               {data.genotypeVerified ? (
                 <ProfileVerifiedCityCard
