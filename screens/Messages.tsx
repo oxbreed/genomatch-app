@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import EmptyState from '../src/components/EmptyState';
 import { GenoPremiumChrome, GenoLogoCeremony } from '../src/brand/graphics';
@@ -23,7 +24,7 @@ import { pickNewMatches } from '../src/lib/inboxMatches';
 import { getOpenChatMatchId } from '../src/lib/activeChat';
 import { logAuthState, getAuthenticatedUserId, peekUserId } from '../src/lib/auth';
 import { sendLocalNotification } from '../src/lib/notifications';
-import { TAB_SCENE_BOTTOM_PADDING } from '../src/components/navigation/tabBarLayout';
+import { tabSceneBottomPadding } from '../src/components/navigation/tabBarLayout';
 import { FONT_FAMILY, COLORS, MOTION } from '../src/theme';
 import {
   applyInboxMessageToConversations,
@@ -58,6 +59,7 @@ export default function Messages({
   onChatOpened,
   onImmersiveChange,
 }: MessagesProps) {
+  const insets = useSafeAreaInsets();
   const [conversations, setConversations] = useState<ConversationPreview[]>([]);
   const [allMatches, setAllMatches] = useState<MatchWithProfile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -274,7 +276,10 @@ export default function Messages({
           <FlatList
             data={sortedConversations}
           keyExtractor={(item) => item.matchId}
-          contentContainerStyle={conversations.length === 0 ? styles.emptyList : styles.list}
+          contentContainerStyle={[
+            conversations.length === 0 ? styles.emptyList : styles.list,
+            { paddingBottom: tabSceneBottomPadding(insets.bottom) },
+          ]}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -329,6 +334,6 @@ const styles = StyleSheet.create({
     color: COLORS.label,
   },
   listWrap: { flex: 1 },
-  list: { paddingTop: 4, paddingBottom: TAB_SCENE_BOTTOM_PADDING },
+  list: { paddingTop: 4 },
   emptyList: { flexGrow: 1 },
 });

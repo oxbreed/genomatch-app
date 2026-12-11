@@ -72,5 +72,14 @@ export const DISCOVERY_CARD_ACTIONS_HEIGHT = DISCOVERY_CARD_ACTIONS_OVERLAY;
 export const DISCOVERY_ACTIONS_ROW_HEIGHT = DISCOVERY_CARD_ACTIONS_OVERLAY;
 export const DISCOVERY_TAB_BAR_INSET = GENO_TAB_BAR_HEIGHT + 2;
 
-/** Extra list padding so last rows clear the tab bar comfortably. */
-export const TAB_SCENE_BOTTOM_PADDING = GENO_TAB_BAR_HEIGHT + 8;
+/**
+ * Scroll and list padding that clears the floating tab pill, its shadow, and
+ * the system inset. Never shorter than the 140 the Hub used before 6052925.
+ */
+export function tabSceneBottomPadding(safeBottom: number): number {
+  const inset = Number.isFinite(safeBottom) ? Math.max(0, safeBottom) : 0;
+  return Math.max(140, GENO_TAB_BAR_HEIGHT + GENO_TAB_BAR_FLOAT_LIFT + 32 + inset);
+}
+
+/** Floor used when a scene cannot read the safe-area inset. */
+export const TAB_SCENE_BOTTOM_PADDING = tabSceneBottomPadding(0);

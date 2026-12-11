@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,7 +11,7 @@ import { GENOTYPE_EDUCATION_CARDS } from '../src/content/genotypeEducation';
 import { fetchGenotypeHubStats } from '../src/lib/hubStats';
 import { GENOTYPE_IDS, preferredGenotypesForEditor } from '../src/lib/genotypePreferences';
 import { fetchPreferredGenotypes, getCurrentProfile } from '../src/lib/profiles';
-import { TAB_SCENE_BOTTOM_PADDING } from '../src/components/navigation/tabBarLayout';
+import { tabSceneBottomPadding } from '../src/components/navigation/tabBarLayout';
 import { FONT_FAMILY, COLORS, SPACING } from '../src/theme';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export default function GenotypeHub({ isActive = true, onFindPeople, onEditPreferences }: Props) {
+  const insets = useSafeAreaInsets();
   const [genotype, setGenotype] = useState<Genotype | null>(null);
   const [preferences, setPreferences] = useState<string[] | null>(null);
   const [declared, setDeclared] = useState(false);
@@ -78,7 +80,12 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
     <View style={styles.root}>
       <GenoPremiumChrome variant="linen" />
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingBottom: tabSceneBottomPadding(insets.bottom) },
+        ]}
+      >
         <View style={styles.brandBlock}>
           <View style={styles.brandRow}>
             <GenoMatchLogo size={36} />
@@ -185,7 +192,6 @@ const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: SPACING.lg,
     paddingTop: 56,
-    paddingBottom: TAB_SCENE_BOTTOM_PADDING,
     gap: SPACING.lg,
   },
   brandBlock: { gap: 0 },
@@ -220,10 +226,11 @@ const styles = StyleSheet.create({
     lineHeight: 54,
     color: COLORS.logoRed,
   },
-  letterCopy: { flex: 1, gap: 4 },
+  letterCopy: { flex: 1, flexShrink: 1, minWidth: 0, gap: 4 },
   cardLabel: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 12,
+    lineHeight: 16,
     letterSpacing: 0.6,
     textTransform: 'uppercase',
     color: COLORS.label,
@@ -294,6 +301,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 16,
     lineHeight: 22,
+    flexShrink: 1,
     color: COLORS.white,
   },
   primarySub: {
@@ -328,14 +336,19 @@ const styles = StyleSheet.create({
   },
   teaserTitle: {
     flex: 1,
+    flexShrink: 1,
+    minWidth: 0,
     fontFamily: FONT_FAMILY.gothamBold,
     fontSize: 16,
+    lineHeight: 22,
     color: COLORS.text,
   },
   editHit: { minHeight: 44, justifyContent: 'center' },
   link: {
     fontFamily: FONT_FAMILY.gothamMedium,
     fontSize: 15,
+    lineHeight: 22,
+    flexShrink: 1,
     color: COLORS.logoRed,
   },
   sourceLine: {

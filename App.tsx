@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Linking, View, StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { COLORS, FONTS_TO_LOAD } from './src/theme';
@@ -251,9 +252,11 @@ function AppInner() {
 
 export default function App() {
   return (
-    <GenoErrorBoundary>
-      <AppInner />
-    </GenoErrorBoundary>
+    <SafeAreaProvider>
+      <GenoErrorBoundary>
+        <AppInner />
+      </GenoErrorBoundary>
+    </SafeAreaProvider>
   );
 }
 
