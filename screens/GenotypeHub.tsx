@@ -7,7 +7,11 @@ import { Ionicons } from '@expo/vector-icons';
 import GenoMatchLogo from '../src/components/GenoMatchLogo';
 import { GenoMatchName } from '../src/components/onboarding/GenoWordmark';
 import { GenoCardFrame, GenoLogoCeremony, GenoPremiumChrome } from '../src/brand/graphics';
-import { GENOTYPE_EDUCATION_CARDS } from '../src/content/genotypeEducation';
+import {
+  EDUCATION_ATTRIBUTION,
+  GENOTYPE_EDUCATION_CARDS,
+  WHO_FACT_SHEET_URL,
+} from '../src/content/genotypeEducation';
 import { fetchGenotypeHubStats } from '../src/lib/hubStats';
 import { GENOTYPE_IDS, preferredGenotypesForEditor } from '../src/lib/genotypePreferences';
 import { fetchPreferredGenotypes, getCurrentProfile } from '../src/lib/profiles';
@@ -16,8 +20,6 @@ import { FONT_FAMILY, COLORS, SPACING } from '../src/theme';
 import type { Genotype } from '../src/types/database';
 import KnowYourGenotype from './KnowYourGenotype';
 import TestingCentres from './TestingCentres';
-
-const WHO_SICKLE_CELL_URL = 'https://www.who.int/news-room/fact-sheets/detail/sickle-cell-disease';
 
 type Props = {
   isActive?: boolean;
@@ -170,12 +172,9 @@ export default function GenotypeHub({ isActive = true, onFindPeople, onEditPrefe
         <Pressable onPress={() => setShowCentres(true)} style={styles.editHit} accessibilityRole="button">
           <Text style={styles.link}>Find a testing centre →</Text>
         </Pressable>
-        <Text style={styles.sourceLine}>
-          Health information summarised from the World Health Organization and the NHS. GenoMatch is not
-          affiliated with or endorsed by WHO or the NHS.
-        </Text>
+        <Text style={styles.sourceLine}>{EDUCATION_ATTRIBUTION}</Text>
         <Pressable
-          onPress={() => void Linking.openURL(WHO_SICKLE_CELL_URL)}
+          onPress={() => void Linking.openURL(WHO_FACT_SHEET_URL)}
           style={styles.editHit}
           accessibilityRole="link"
           accessibilityLabel="Learn more: WHO fact sheet on sickle-cell disease"
