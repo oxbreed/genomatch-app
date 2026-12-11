@@ -1,5 +1,6 @@
 import { COLORS, LOGO_GOLD, LOGO_RED } from '../theme';
 import type { DiscoveryProfile, DistanceBand, Genotype, ProfileRow } from '../types/database';
+import { isGenotypeVerified } from './genotypeVerified';
 import { computeLifestyleMatch } from './lifestyleMatch';
 import { isNewMember, resolvePresenceState } from './presence';
 import { ageFromDateOfBirth } from './validation';
@@ -49,9 +50,7 @@ export function resolveProfilePhotos(
   return safeAvatar ? [safeAvatar] : [];
 }
 
-export function isGenotypeVerified(row: Pick<ProfileRow, 'genotype_verified' | 'verification_status'>): boolean {
-  return row.genotype_verified === true || row.verification_status === 'verified';
-}
+export { isGenotypeVerified } from './genotypeVerified';
 
 export function mapProfileRow(
   row: ProfileRow,

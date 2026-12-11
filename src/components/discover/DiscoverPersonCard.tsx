@@ -31,6 +31,7 @@ export default function DiscoverPersonCard({ profile, onOpen, onLike, onPass, bu
         )}
         <View style={styles.badge}>
           <GenotypeBadge genotype={profile.genotype} />
+          {profile.genotypeVerified ? <VerifiedBadge label="Genotype declared" /> : null}
         </View>
       </View>
       <View style={styles.footer}>
@@ -40,7 +41,6 @@ export default function DiscoverPersonCard({ profile, onOpen, onLike, onPass, bu
             {profile.age != null ? ` ${profile.age}` : ''}
           </Text>
           <Text style={styles.meta}>{profile.city}</Text>
-          {profile.genotypeVerified ? <VerifiedBadge label="Genotype declared" /> : null}
         </View>
         <Pressable
           onPress={onLike}
@@ -92,6 +92,11 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 12,
     left: 12,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
+    maxWidth: '88%',
   },
   footer: {
     flexDirection: 'row',

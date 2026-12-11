@@ -1,6 +1,6 @@
 import * as Location from 'expo-location';
 import * as SecureStore from 'expo-secure-store';
-import { isGenotypeVerified } from './profileMapper';
+import { isGenotypeVerified } from './genotypeVerified';
 import { getCurrentProfile } from './profiles';
 import { supabase } from './supabase';
 
